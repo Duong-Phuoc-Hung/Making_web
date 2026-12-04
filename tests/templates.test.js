@@ -9,7 +9,10 @@ const publicRoot = path.resolve(__dirname, "..", "public");
 const templates = [
   { file: "interior.html", title: "FORME Studio", sections: ["projects", "approach", "process"] },
   { file: "store.html", title: "LÁ & HẠT", sections: ["collection", "story", "values"] },
-  { file: "wellness.html", title: "An Yên Studio", sections: ["about", "services", "space"] }
+  { file: "wellness.html", title: "An Yên Studio", sections: ["about", "services", "space"] },
+  { file: "cafe.html", title: "NÂU ROASTERY", sections: ["menu", "roast", "space"] },
+  { file: "saas.html", title: "KHOÁI FLOW", sections: ["features", "workflow", "plans"] },
+  { file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] }
 ];
 
 test("each design sample is a full multi-section static website concept", () => {

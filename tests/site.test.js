@@ -8,7 +8,16 @@ const test = require("node:test");
 
 const projectRoot = path.resolve(__dirname, "..");
 const publicRoot = path.join(projectRoot, "public");
-const htmlFiles = ["index.html", "privacy.html", "demos/interior.html", "demos/store.html", "demos/wellness.html"];
+const htmlFiles = [
+  "index.html",
+  "privacy.html",
+  "demos/interior.html",
+  "demos/store.html",
+  "demos/wellness.html",
+  "demos/cafe.html",
+  "demos/saas.html",
+  "demos/restaurant.html"
+];
 
 function readPublicFile(fileName) {
   return fs.readFileSync(path.join(publicRoot, fileName), "utf8");
@@ -104,19 +113,26 @@ test("main site retains its service, design, pricing and information sections", 
   const html = readPublicFile("index.html");
   for (const id of ["dich-vu", "mau-thiet-ke", "bang-gia", "quy-trinh", "cau-hoi", "brief"]) assert.match(html, new RegExp(`\\bid="${id}"`), `missing section #${id}`);
   for (const price of ["5,9", "9,9", "18,9", "40 triệu"]) assert.ok(html.includes(price), `missing displayed price ${price}`);
-  for (const fileName of ["interior.html", "store.html", "wellness.html"]) assert.ok(html.includes(`./demos/${fileName}`), `missing design page ${fileName}`);
+  for (const fileName of ["interior.html", "store.html", "wellness.html", "cafe.html", "saas.html", "restaurant.html"]) assert.ok(html.includes(`./demos/${fileName}`), `missing design page ${fileName}`);
 });
 
-test("homepage portfolio shows relevant local photos without decorative demo overlays", () => {
+test("homepage portfolio shows 6 design styles in a horizontal carousel without decorative demo overlays", () => {
   const html = readPublicFile("index.html");
   const styles = readPublicFile("styles.css");
+  const script = readPublicFile("script.js");
   assert.doesNotMatch(html, /hero-art|preview-photo|work-design-ui|visual-corner-label|demo-stamp/);
   assert.doesNotMatch(styles, /\.thank-you-page|\.thank-you-card/);
   assert.doesNotMatch(readPublicFile("robots.txt"), /thank-you\.html/);
-  for (const imagePath of ["interior-modern.jpg", "food-preserves.jpg", "spa-room.jpg"]) {
+  assert.match(html, /id="work-carousel"/);
+  assert.match(html, /data-work-scroll="prev"/);
+  assert.match(html, /data-work-scroll="next"/);
+  assert.match(styles, /\.work-carousel\s*\{[^}]*overflow-x:\s*auto/s);
+  assert.match(styles, /\.work-carousel\s*\{[^}]*scroll-snap-type:\s*x mandatory/s);
+  assert.match(script, /workCarousel\.scrollBy/);
+  for (const imagePath of ["interior-modern.jpg", "food-preserves.jpg", "spa-room.jpg", "cafe-espresso.jpg", "saas-workspace.jpg", "restaurant-wine.jpg"]) {
     assert.ok(html.includes(`./images/${imagePath}`), `the corresponding sample needs its local photo ${imagePath}`);
   }
-  for (const demoPath of ["./demos/interior.html", "./demos/store.html", "./demos/wellness.html"]) {
+  for (const demoPath of ["./demos/interior.html", "./demos/store.html", "./demos/wellness.html", "./demos/cafe.html", "./demos/saas.html", "./demos/restaurant.html"]) {
     assert.ok(html.includes(`<a class="work-visual" href="${demoPath}"`), `photo container should link directly to ${demoPath}`);
   }
 });

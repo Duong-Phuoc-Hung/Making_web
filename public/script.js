@@ -119,3 +119,32 @@ function selectPlan(selectedCard) {
 for (const card of planSelectionCards) {
   if (card instanceof HTMLAnchorElement) card.addEventListener("click", () => selectPlan(card));
 }
+
+const workCarousel = document.querySelector("#work-carousel");
+const workPrevButton = document.querySelector('[data-work-scroll="prev"]');
+const workNextButton = document.querySelector('[data-work-scroll="next"]');
+
+if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonElement && workNextButton instanceof HTMLButtonElement) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const updateCarouselButtons = () => {
+    const maxScrollLeft = Math.max(0, workCarousel.scrollWidth - workCarousel.clientWidth - 4);
+    workPrevButton.disabled = workCarousel.scrollLeft <= 4;
+    workNextButton.disabled = workCarousel.scrollLeft >= maxScrollLeft;
+  };
+
+  const scrollByCard = (direction) => {
+    const firstCard = workCarousel.querySelector(".work-card");
+    const step = firstCard instanceof HTMLElement ? firstCard.getBoundingClientRect().width + 20 : 340;
+    workCarousel.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion.matches ? "auto" : "smooth"
+    });
+  };
+
+  workPrevButton.addEventListener("click", () => scrollByCard(-1));
+  workNextButton.addEventListener("click", () => scrollByCard(1));
+  workCarousel.addEventListener("scroll", updateCarouselButtons, { passive: true });
+  window.addEventListener("resize", updateCarouselButtons, { passive: true });
+  updateCarouselButtons();
+}

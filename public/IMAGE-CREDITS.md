@@ -15,5 +15,11 @@ All listed assets were sourced from Pexels and are used under the [Pexels Licens
 | `images/spa-room.jpg` | [Photo 6628520](https://www.pexels.com/photo/6628520/) | Massage therapy room setup |
 | `images/spa-treatment.jpg` | [Photo 9146381](https://www.pexels.com/photo/9146381/) | Person receiving a foot massage · Ron Lach |
 | `images/spa-massage.jpg` | [Photo 7233264](https://www.pexels.com/photo/7233264/) | Wellness treatment session |
+| `images/cafe-latte.jpg` | [Photo 6747870](https://www.pexels.com/photo/6747870/) | Cappuccino with latte art on saucer |
+| `images/cafe-espresso.jpg` | [Photo 19252265](https://www.pexels.com/photo/19252265/) | Steaming espresso in cozy cafe setting |
+| `images/saas-workspace.jpg` | [Photo 4218883](https://www.pexels.com/photo/4218883/) | Modern software developer desk setup |
+| `images/saas-team.jpg` | [Photo 6803551](https://www.pexels.com/photo/6803551/) | Tech team member working on laptop |
+| `images/restaurant-dish.jpg` | [Photo 17173297](https://www.pexels.com/photo/17173297/) | Plated grilled steak and pasta dish |
+| `images/restaurant-wine.jpg` | [Photo 15967756](https://www.pexels.com/photo/15967756/) | Steak with pasta and red wine at dining table |
 
 The images are stored locally so the site does not depend on a third-party image host at runtime. The preview layouts may crop photos with CSS; the source JPEGs are retained unchanged.

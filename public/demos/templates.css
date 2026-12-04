@@ -393,6 +393,111 @@ a,button {
   font-weight:400;
   letter-spacing:-.02em
 }
+.theme-cafe {
+  --ink:#f4ede2;
+  --muted:#b5a899;
+  --paper:#171412;
+  --line:#322a24;
+  --white:#221d19;
+  --accent:#d89b52;
+  --deep:#27201b;
+  background:#171412
+}
+.theme-cafe .sample-banner {
+  background:#0f0d0b;
+  color:#e4d3bd
+}
+.theme-cafe .sample-header {
+  border-bottom-color:rgb(244 237 226 / 10%);
+  background:rgb(23 20 18 / 92%)
+}
+.theme-cafe .sample-button {
+  border-color:#d89b52;
+  color:#18130f;
+  background:#d89b52
+}
+.theme-cafe .sample-button:hover {
+  background:#e5ae6c
+}
+.theme-cafe .sample-contact {
+  background:#211c18
+}
+.theme-cafe .sample-footer {
+  background:#0f0d0b
+}
+.theme-saas {
+  --ink:#0f172a;
+  --muted:#475569;
+  --paper:#f3f6fb;
+  --line:#d9e2f0;
+  --white:#ffffff;
+  --accent:#2563eb;
+  --deep:#0f172a;
+  background:#f3f6fb
+}
+.theme-saas .sample-banner {
+  background:#0f172a;
+  color:#dbeafe
+}
+.theme-saas .sample-button {
+  border-color:#2563eb;
+  background:#2563eb
+}
+.theme-saas .sample-button:hover {
+  background:#1d4ed8
+}
+.theme-saas .sample-stat strong {
+  color:#93c5fd
+}
+.theme-saas .sample-contact {
+  background:#e6eefb
+}
+.theme-saas .sample-footer {
+  background:#0b1220
+}
+.theme-restaurant {
+  --ink:#231916;
+  --muted:#6d5952;
+  --paper:#fbf7f2;
+  --line:#e8dbd0;
+  --white:#ffffff;
+  --accent:#9a3412;
+  --deep:#3b1610;
+  background:#fbf7f2
+}
+.theme-restaurant .sample-banner {
+  background:#3b1610;
+  color:#fde7dc
+}
+.theme-restaurant .sample-hero h1,
+.theme-restaurant .sample-section-head h2 {
+  font-family:"Cambria","Times New Roman",serif;
+  font-weight:500;
+  letter-spacing:-.02em
+}
+.theme-restaurant .sample-button {
+  border-color:#7c2d12;
+  background:#7c2d12
+}
+.theme-restaurant .sample-button:hover {
+  background:#9a3412
+}
+.theme-restaurant .sample-stat strong {
+  color:#fdba74
+}
+.theme-restaurant .sample-contact {
+  background:#f2e6db
+}
+.theme-restaurant .sample-footer {
+  background:#24110d
+}
+.sample-card .service-meta {
+  display:block;
+  margin-top:14px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700
+}
 .service-card {
   padding:0;
   overflow:hidden
