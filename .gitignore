@@ -1,0 +1,15 @@
+# Local tooling & generated graphs
+graphify-out/
+.security-audit/
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+
+# OS metadata
+.DS_Store
+Thumbs.db

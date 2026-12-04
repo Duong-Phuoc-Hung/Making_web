@@ -1,0 +1,121 @@
+"use strict";
+
+document.documentElement.classList.add("js");
+
+const menuButton = document.querySelector(".menu-toggle");
+const menuCloseButton = document.querySelector(".menu-close");
+const menuShell = document.querySelector("#mobile-menu-dialog");
+const navigation = document.querySelector("#primary-navigation");
+const mobileNavigation = window.matchMedia("(max-width: 760px)");
+const mainContent = document.querySelector("main");
+const pageFooter = document.querySelector(".site-footer");
+const skipLink = document.querySelector(".skip-link");
+const headerBrand = document.querySelector(".header-inner > .brand");
+
+function setMenuOpen(open, restoreFocus = false) {
+  if (!(menuButton instanceof HTMLButtonElement) || !(menuCloseButton instanceof HTMLButtonElement) || !(menuShell instanceof HTMLElement) || !(navigation instanceof HTMLElement)) return;
+
+  const isMobile = mobileNavigation.matches;
+  const shouldOpen = open && isMobile;
+  menuButton.setAttribute("aria-expanded", String(shouldOpen));
+  menuButton.setAttribute("aria-label", shouldOpen ? "Đóng menu" : "Mở menu");
+  menuShell.classList.toggle("is-open", shouldOpen);
+  menuShell.setAttribute("aria-hidden", String(isMobile && !shouldOpen));
+  if (shouldOpen) {
+    menuShell.setAttribute("role", "dialog");
+    menuShell.setAttribute("aria-modal", "true");
+    menuShell.setAttribute("aria-label", "Menu điều hướng");
+  } else {
+    menuShell.removeAttribute("role");
+    menuShell.removeAttribute("aria-modal");
+    menuShell.removeAttribute("aria-label");
+  }
+
+  document.body.classList.toggle("menu-open", shouldOpen);
+  for (const background of [mainContent, pageFooter, skipLink, headerBrand, menuButton]) {
+    if (background instanceof HTMLElement) background.inert = shouldOpen;
+  }
+
+  if (restoreFocus && !shouldOpen) menuButton.focus();
+}
+
+if (menuButton instanceof HTMLButtonElement && menuCloseButton instanceof HTMLButtonElement && menuShell instanceof HTMLElement && navigation instanceof HTMLElement) {
+  setMenuOpen(false);
+
+  menuCloseButton.addEventListener("click", () => setMenuOpen(false, true));
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+    if (!isOpen && mobileNavigation.matches) navigation.querySelector("a")?.focus();
+  });
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false, true);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (menuButton.getAttribute("aria-expanded") !== "true" || !mobileNavigation.matches) return;
+
+    if (event.key === "Escape") {
+      setMenuOpen(false, true);
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusableControls = [menuCloseButton, ...navigation.querySelectorAll("a[href]")];
+    const firstControl = focusableControls[0];
+    const lastControl = focusableControls[focusableControls.length - 1];
+    if (event.shiftKey && document.activeElement === firstControl) {
+      event.preventDefault();
+      lastControl.focus();
+    } else if (!event.shiftKey && document.activeElement === lastControl) {
+      event.preventDefault();
+      firstControl.focus();
+    }
+  });
+
+  mobileNavigation.addEventListener("change", () => setMenuOpen(false));
+}
+
+for (const yearElement of document.querySelectorAll("[data-year]")) {
+  yearElement.textContent = String(new Date().getFullYear());
+}
+
+const planSelectionCards = document.querySelectorAll("[data-plan-select]");
+const planSelectionStatus = document.querySelector("#plan-selection-status");
+const contactPlanSummary = document.querySelector("#contact-selected-plan");
+const contactOpenButton = document.querySelector("[data-open-contact]");
+
+function selectPlan(selectedCard) {
+  if (!(selectedCard instanceof HTMLAnchorElement) || !(planSelectionStatus instanceof HTMLElement)) return;
+  const planName = selectedCard.dataset.planSelect?.trim();
+  if (!planName) return;
+
+  for (const card of planSelectionCards) {
+    if (!(card instanceof HTMLAnchorElement)) continue;
+    const isSelected = card === selectedCard;
+    card.classList.toggle("is-selected", isSelected);
+    if (isSelected) card.setAttribute("aria-current", "true");
+    else card.removeAttribute("aria-current");
+    const ctaLabel = card.querySelector(".price-card-cta > span:first-child");
+    if (ctaLabel instanceof HTMLElement) {
+      ctaLabel.textContent = isSelected ? "Đang chọn · Tới liên hệ" : "Chọn gói này";
+    }
+  }
+
+  if (contactPlanSummary instanceof HTMLElement) {
+    contactPlanSummary.textContent = `Gói bạn đang quan tâm: ${planName}`;
+    contactPlanSummary.hidden = false;
+  }
+  if (contactOpenButton instanceof HTMLAnchorElement) {
+    contactOpenButton.dataset.contactPlan = planName;
+    window.setTimeout(() => contactOpenButton.focus({ preventScroll: true }), 0);
+  }
+
+  planSelectionStatus.textContent = `Đã chọn gói ${planName}. Đang chuyển tới phần liên hệ.`;
+}
+
+for (const card of planSelectionCards) {
+  if (card instanceof HTMLAnchorElement) card.addEventListener("click", () => selectPlan(card));
+}

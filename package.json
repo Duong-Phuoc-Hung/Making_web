@@ -1,0 +1,12 @@
+{
+  "name": "mo-web-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang giới thiệu dịch vụ thiết kế website - HTML, CSS, JavaScript thuần.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
