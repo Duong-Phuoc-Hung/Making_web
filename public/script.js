@@ -147,4 +147,52 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
   workCarousel.addEventListener("scroll", updateCarouselButtons, { passive: true });
   window.addEventListener("resize", updateCarouselButtons, { passive: true });
   updateCarouselButtons();
+
+  const hoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let glideVelocity = 0;
+  let glideFrameId = 0;
+
+  const stopGlide = () => {
+    glideVelocity = 0;
+    if (glideFrameId) {
+      window.cancelAnimationFrame(glideFrameId);
+      glideFrameId = 0;
+    }
+    workCarousel.classList.remove("is-gliding");
+  };
+
+  const stepGlide = () => {
+    if (Math.abs(glideVelocity) < 0.15) {
+      stopGlide();
+      return;
+    }
+    workCarousel.scrollLeft += glideVelocity;
+    glideFrameId = window.requestAnimationFrame(stepGlide);
+  };
+
+  workCarousel.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !hoverPointer.matches || reducedMotion.matches) return;
+    const rect = workCarousel.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = (event.clientX - rect.left) / rect.width;
+    const maxSpeed = 7.5;
+
+    if (ratio > 0.62) {
+      glideVelocity = ((ratio - 0.62) / 0.38) * maxSpeed;
+    } else if (ratio < 0.38) {
+      glideVelocity = -((0.38 - ratio) / 0.38) * maxSpeed;
+    } else {
+      glideVelocity = 0;
+    }
+
+    if (Math.abs(glideVelocity) >= 0.15) {
+      workCarousel.classList.add("is-gliding");
+      if (!glideFrameId) glideFrameId = window.requestAnimationFrame(stepGlide);
+    } else {
+      stopGlide();
+    }
+  });
+
+  workCarousel.addEventListener("pointerleave", stopGlide);
+  workCarousel.addEventListener("pointerdown", stopGlide);
 }

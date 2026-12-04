@@ -128,7 +128,10 @@ test("homepage portfolio shows 6 design styles in a horizontal carousel without 
   assert.match(html, /data-work-scroll="next"/);
   assert.match(styles, /\.work-carousel\s*\{[^}]*overflow-x:\s*auto/s);
   assert.match(styles, /\.work-carousel\s*\{[^}]*scroll-snap-type:\s*x mandatory/s);
+  assert.match(styles, /\.work-carousel\.is-gliding/);
   assert.match(script, /workCarousel\.scrollBy/);
+  assert.match(script, /pointermove/);
+  assert.match(script, /requestAnimationFrame/);
   for (const imagePath of ["interior-modern.jpg", "food-preserves.jpg", "spa-room.jpg", "cafe-espresso.jpg", "saas-workspace.jpg", "restaurant-wine.jpg"]) {
     assert.ok(html.includes(`./images/${imagePath}`), `the corresponding sample needs its local photo ${imagePath}`);
   }

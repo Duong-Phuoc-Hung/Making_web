@@ -15,16 +15,20 @@ const templates = [
   { file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] }
 ];
 
-test("each design sample is a full multi-section static website concept", () => {
+test("each design sample is a full multi-section static website concept without a top warning banner", () => {
   for (const template of templates) {
     const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
     assert.match(html, /<main\b/, `${template.file} should have main content`);
-    assert.match(html, /MẪU WEBSITE/, `${template.file} should identify its concept status`);
+    assert.doesNotMatch(html, /class="sample-banner"/, `${template.file} should not render the removed top warning banner`);
+    assert.match(html, /concept website/i, `${template.file} should keep transparent concept disclosure in footer`);
     assert.match(html, new RegExp(template.title, "i"), `${template.file} should expose its concept brand`);
     for (const id of template.sections) assert.match(html, new RegExp(`\\bid="${id}"`), `${template.file} should include #${id}`);
     assert.match(html, /href="\.\.\/index\.html#brief"/, `${template.file} should link back to studio contact`);
     assert.match(html, /templates\.css/);
   }
+  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "cafe.html"), "utf8"), /class="menu-board"/);
+  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "saas.html"), "utf8"), /class="bento-grid"/);
+  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "restaurant.html"), "utf8"), /class="tasting-sheet"/);
 });
 
 test("samples contain no transaction, booking, lead form or JavaScript workflow", () => {

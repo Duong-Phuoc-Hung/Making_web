@@ -144,6 +144,7 @@ h1, h2, h3, p { margin-top: 0; }
 .carousel-btn:hover:not(:disabled) { border-color: var(--ink); background: var(--accent); transform: translateY(-1px); }
 .carousel-btn:disabled { opacity: .38; cursor: not-allowed; }
 .work-carousel { display: flex; gap: 20px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #b7c2ac transparent; -webkit-overflow-scrolling: touch; }
+.work-carousel.is-gliding { scroll-snap-type: none; scroll-behavior: auto; }
 .work-carousel::-webkit-scrollbar { height: 7px; }
 .work-carousel::-webkit-scrollbar-track { background: transparent; }
 .work-carousel::-webkit-scrollbar-thumb { border-radius: 999px; background: #c2cbb8; }
