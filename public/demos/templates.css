@@ -1057,10 +1057,14 @@ a,button {
   line-height:1.9
 }
 .wellness-intro {
+  min-width:0;
   display:grid;
   grid-template-columns:.8fr 1.2fr;
   gap:30px;
   align-items:end
+}
+.wellness-intro > * {
+  min-width:0
 }
 .wellness-intro p {
   max-width:600px;
@@ -1069,19 +1073,29 @@ a,button {
   line-height:1.9
 }
 .wellness-quote-wrap {
+  width:min(100%,1180px);
+  max-width:100%;
+  min-width:0;
   margin-top:42px
 }
 .wellness-quote {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
   padding:clamp(28px,5vw,55px);
   border-radius:24px;
   background:#e7dfd1
 }
 .wellness-quote p {
-  max-width:850px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
   margin:0;
   font-family:"Cambria","Times New Roman",serif;
-  font-size:clamp(24px,3.6vw,38px);
-  line-height:1.35
+  font-size:clamp(23px,3.2vw,36px);
+  line-height:1.45;
+  overflow-wrap:anywhere
 }
 .legal-note {
   margin-top:14px;

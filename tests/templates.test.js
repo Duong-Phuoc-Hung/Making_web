@@ -55,6 +55,14 @@ test("photo containers use stable responsive sizing so local images fill their d
   assert.match(homepageCss, /\.work-photo\s*\{[^}]*\binset:\s*0/s);
 });
 
+test("wellness quote stays within its container at tablet widths", () => {
+  const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
+
+  assert.match(sampleCss, /\.wellness-quote\s*\{[^}]*\bmax-width:\s*100%/s);
+  assert.match(sampleCss, /\.wellness-quote\s*\{[^}]*\bmin-width:\s*0/s);
+  assert.match(sampleCss, /\.wellness-quote p\s*\{[^}]*\boverflow-wrap:\s*anywhere/s);
+});
+
 test("homepage and sample pages use real local JPEG photos with accessible descriptions", () => {
   const pages = ["index.html", ...templates.map((template) => `demos/${template.file}`)];
   for (const page of pages) {

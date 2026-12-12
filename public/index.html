@@ -11,7 +11,7 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <script src="./script.js?v=7" defer></script>
   <script type="module" src="./contact.mjs?v=7"></script>
 </head>
@@ -43,12 +43,12 @@
     <section class="hero section" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Thiết kế · Lập trình · Bàn giao trọn gói</p>
-          <h1 id="hero-title">Thiết kế website <span class="title-accent">giúp bạn phát triển.</span></h1>
-          <p class="hero-lead">Từ landing page chuyển đổi cao đến cửa hàng trực tuyến — thiết kế riêng theo thương hiệu, rõ chi phí ngay từ đầu và bàn giao trọn vẹn mã nguồn.</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO <span aria-hidden="true">/</span> THIẾT KẾ CÓ CHỦ ĐÍCH</p>
+          <h1 id="hero-title">Không làm theo khuôn. <span class="title-accent">Mở lối riêng cho thương hiệu.</span></h1>
+          <p class="hero-lead">Từ cấu trúc nội dung đến giao diện và mã nguồn — mỗi website được thiết kế theo cách thương hiệu của bạn cần xuất hiện, sử dụng và phát triển.</p>
           <div class="hero-actions">
-            <a class="button button-accent" href="#brief">Nhận tư vấn &amp; báo giá <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="#mau-thiet-ke">Xem mẫu thiết kế <span aria-hidden="true">↓</span></a>
+            <a class="button button-accent" href="#brief">Trao đổi về website <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#mau-thiet-ke">Xem các hướng thiết kế <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="hero-metrics" aria-label="Điểm nổi bật dịch vụ">
             <div>
@@ -69,8 +69,8 @@
         <div class="hero-showcase" aria-label="Các phong cách thiết kế tiêu biểu">
           <div class="showcase-shell">
             <div class="showcase-header">
-              <span class="showcase-label">PHONG CÁCH THIẾT KẾ</span>
-              <a class="showcase-all" href="#mau-thiet-ke">6 lĩnh vực ↗</a>
+              <span class="showcase-label">BỘ SƯU TẬP CONCEPT · 01—06</span>
+              <a class="showcase-all" href="#mau-thiet-ke">Xem cả bộ ↗</a>
             </div>
             <a class="showcase-feature" href="./demos/interior.html">
               <img class="showcase-photo" src="./images/interior-modern.jpg" alt="Mẫu website studio nội thất FORME với ảnh phòng khách hiện đại" fetchpriority="high" decoding="async">
@@ -137,9 +137,9 @@
     <section class="work section" id="mau-thiet-ke" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading work-heading">
-          <div><p class="eyebrow">02 / Hướng thiết kế</p><h2 id="work-title">Website cho nhiều<br><span class="text-muted">ngành nghề khác nhau.</span></h2></div>
+          <div><p class="eyebrow">02 / Hướng thiết kế</p><h2 id="work-title">Mỗi ngành nghề,<br><span class="text-muted">một ngôn ngữ riêng.</span></h2></div>
           <div class="work-heading-side">
-            <p class="section-intro">Sáu mẫu website nhiều phần theo 6 phong cách khác nhau. Lướt ngang hoặc bấm mũi tên để xem trọn bộ concept minh họa.</p>
+            <p class="section-intro">Sáu concept, sáu ngôn ngữ hình ảnh riêng — từ cửa hàng biên tập đến trải nghiệm SaaS. Lướt ngang, rê chuột hoặc dùng nút điều hướng để khám phá.</p>
             <div class="carousel-controls" aria-label="Điều hướng danh sách mẫu thiết kế">
               <button class="carousel-btn" type="button" data-work-scroll="prev" aria-label="Xem mẫu trước">←</button>
               <button class="carousel-btn" type="button" data-work-scroll="next" aria-label="Xem mẫu tiếp theo">→</button>
@@ -147,7 +147,7 @@
           </div>
         </div>
         <div class="work-carousel" id="work-carousel" tabindex="0" aria-label="Danh sách 6 mẫu thiết kế website, có thể lướt ngang">
-          <article class="work-card">
+          <article class="work-card work-card--portrait">
             <a class="work-visual" href="./demos/interior.html" aria-label="Xem website mẫu Không gian nội thất">
               <img class="work-photo" src="./images/interior-modern.jpg" alt="Ảnh chụp thật một phòng khách hiện đại với tường nhấn tối và nội thất tối giản" loading="lazy" decoding="async">
             </a>
@@ -158,7 +158,7 @@
               <a class="demo-card-link" href="./demos/interior.html">Xem website mẫu <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card">
+          <article class="work-card work-card--landscape">
             <a class="work-visual" href="./demos/store.html" aria-label="Xem website mẫu Cửa hàng thực phẩm">
               <img class="work-photo" src="./images/food-preserves.jpg" alt="Ảnh chụp các hũ thực phẩm bảo quản trên kệ, dùng minh họa website cửa hàng" loading="lazy" decoding="async">
             </a>
@@ -169,7 +169,7 @@
               <a class="demo-card-link" href="./demos/store.html">Xem website mẫu <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card">
+          <article class="work-card work-card--portrait work-card--offset">
             <a class="work-visual" href="./demos/wellness.html" aria-label="Xem website mẫu Studio chăm sóc sức khỏe">
               <img class="work-photo" src="./images/spa-room.jpg" alt="Ảnh chụp thật một phòng trị liệu thư giãn, dùng minh họa website wellness" loading="lazy" decoding="async">
             </a>
@@ -180,7 +180,7 @@
               <a class="demo-card-link" href="./demos/wellness.html">Xem website mẫu <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card">
+          <article class="work-card work-card--landscape">
             <a class="work-visual" href="./demos/cafe.html" aria-label="Xem website mẫu Quán cà phê rang xay NÂU ROASTERY">
               <img class="work-photo" src="./images/cafe-espresso.jpg" alt="Ảnh chụp thật ly espresso nóng tại không gian quán cà phê ấm cúng" loading="lazy" decoding="async">
             </a>
@@ -191,7 +191,7 @@
               <a class="demo-card-link" href="./demos/cafe.html">Xem website mẫu <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card">
+          <article class="work-card work-card--wide">
             <a class="work-visual" href="./demos/saas.html" aria-label="Xem website mẫu Công nghệ & SaaS KHOÁI FLOW">
               <img class="work-photo" src="./images/saas-workspace.jpg" alt="Ảnh chụp thật bàn làm việc lập trình viên và không gian phát triển phần mềm hiện đại" loading="lazy" decoding="async">
             </a>
@@ -202,7 +202,7 @@
               <a class="demo-card-link" href="./demos/saas.html">Xem website mẫu <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card">
+          <article class="work-card work-card--portrait">
             <a class="work-visual" href="./demos/restaurant.html" aria-label="Xem website mẫu Nhà hàng ẩm thực BẾP MÙA">
               <img class="work-photo" src="./images/restaurant-wine.jpg" alt="Ảnh chụp thật món bít tết kèm mì Ý và ly rượu vang đỏ trên bàn ăn nhà hàng" loading="lazy" decoding="async">
             </a>

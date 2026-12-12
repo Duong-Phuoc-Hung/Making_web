@@ -140,6 +140,20 @@ test("homepage portfolio shows 6 design styles in a horizontal carousel without 
   }
 });
 
+test("homepage uses an editorial masthead and intentionally varied portfolio rail", () => {
+  const html = readPublicFile("index.html");
+  const styles = readPublicFile("styles.css");
+
+  assert.match(html, /Không làm theo khuôn/);
+  assert.match(html, /Mở lối riêng cho thương hiệu/);
+  assert.match(html, /class="work-card work-card--portrait"/);
+  assert.match(html, /class="work-card work-card--landscape"/);
+  assert.match(styles, /\.hero h1\s*\{[^}]*font-family:\s*"Cambria"/s);
+  assert.match(styles, /\.work-card--portrait\s+\.work-visual/);
+  assert.match(styles, /\.work-card\s*\{[^}]*background:\s*transparent/s);
+  assert.match(styles, /\.work-carousel\s*\{[^}]*align-items:\s*flex-start/s);
+});
+
 test("pricing cards select, highlight and navigate directly to contact", () => {
   const html = readPublicFile("index.html");
   const script = readPublicFile("script.js");
