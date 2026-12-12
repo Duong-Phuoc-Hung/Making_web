@@ -140,18 +140,122 @@ test("homepage portfolio shows 6 design styles in a horizontal carousel without 
   }
 });
 
-test("homepage uses an editorial masthead and intentionally varied portfolio rail", () => {
+test("homepage presents a distinctive interactive Design Atlas and varied portfolio rail", () => {
   const html = readPublicFile("index.html");
   const styles = readPublicFile("styles.css");
+  const atlas = readPublicFile("design-atlas.mjs");
 
-  assert.match(html, /Không làm theo khuôn/);
-  assert.match(html, /Mở lối riêng cho thương hiệu/);
+  assert.match(html, /Website của bạn <span class="title-accent">không nên mặc đồng phục\.<\/span>/);
+  assert.match(html, /id="design-lab" data-design-atlas data-theme="interior"/);
+  assert.match(html, /role="group" aria-label="Chọn một trong sáu hướng thiết kế"/);
   assert.match(html, /class="work-card work-card--portrait"/);
   assert.match(html, /class="work-card work-card--landscape"/);
-  assert.match(styles, /\.hero h1\s*\{[^}]*font-family:\s*"Cambria"/s);
-  assert.match(styles, /\.work-card--portrait\s+\.work-visual/);
-  assert.match(styles, /\.work-card\s*\{[^}]*background:\s*transparent/s);
+  for (const concept of ["interior", "store", "wellness", "cafe", "saas", "restaurant"]) {
+    assert.match(html, new RegExp(`data-concept-trigger="${concept}"`), `missing Design Atlas control ${concept}`);
+    assert.match(atlas, new RegExp(`\\n  ${concept}: Object\\.freeze\\(\\{`), `missing allowlisted concept ${concept}`);
+  }
+  assert.match(styles, /\.hero\s*\{[^}]*background:\s*var\(--accent-strong\)/s);
+  assert.match(styles, /\.design-lab-choice:focus-visible/);
+  assert.match(styles, /\.design-lab-choice\[aria-pressed="true"\]/);
+  assert.match(styles, /\.design-lab-controls\s*\{\s*display:\s*none/s);
+  assert.match(styles, /\.design-lab\[data-ready="true"\]\s+\.design-lab-controls\s*\{\s*display:\s*grid/s);
+  assert.match(styles, /prefers-reduced-motion:\s*reduce/);
+  assert.match(styles, /\.work-card\s*\{[^}]*background:\s*var\(--white\)/s);
   assert.match(styles, /\.work-carousel\s*\{[^}]*align-items:\s*flex-start/s);
+});
+
+test("design atlas updates only to known concepts and exposes its state accessibly", async () => {
+  class MockElement extends EventTarget {
+    constructor(dataset = {}) {
+      super();
+      this.dataset = dataset;
+      this.attributes = {};
+      this.textContent = "";
+      this.src = "";
+      this.alt = "";
+      this.href = "";
+      this.elements = new Map();
+      this.controls = [];
+    }
+
+    querySelector(selector) {
+      return this.elements.get(selector) ?? null;
+    }
+
+    querySelectorAll(selector) {
+      return selector === "button[data-concept-trigger]" ? this.controls : [];
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+    }
+  }
+
+  const globalNames = ["document", "HTMLElement", "HTMLImageElement", "HTMLAnchorElement", "HTMLButtonElement"];
+  const originalGlobals = new Map(globalNames.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
+  try {
+    const root = new MockElement({ theme: "interior" });
+    const image = new MockElement();
+    const category = new MockElement();
+    const name = new MockElement();
+    const index = new MockElement();
+    const description = new MockElement();
+    const link = new MockElement();
+    const counter = new MockElement();
+    const status = new MockElement();
+    const controls = ["interior", "store", "wellness", "cafe", "saas", "restaurant"].map(
+      (conceptId) => new MockElement({ conceptTrigger: conceptId })
+    );
+    root.controls = controls;
+    root.elements = new Map([
+      ["#design-lab-image", image],
+      ["#design-lab-category", category],
+      ["#design-lab-name", name],
+      ["#design-lab-index", index],
+      ["#design-lab-description", description],
+      ["#design-lab-link", link],
+      ["#design-lab-counter", counter],
+      ["#design-lab-status", status]
+    ]);
+
+    globalThis.HTMLElement = MockElement;
+    globalThis.HTMLImageElement = MockElement;
+    globalThis.HTMLAnchorElement = MockElement;
+    globalThis.HTMLButtonElement = MockElement;
+    globalThis.document = { querySelector: (selector) => selector === "[data-design-atlas]" ? root : null };
+
+    const { DESIGN_CONCEPTS, getDesignConcept } = await import("../public/design-atlas.mjs?runtime-test=1");
+    assert.deepEqual(Object.keys(DESIGN_CONCEPTS), ["interior", "store", "wellness", "cafe", "saas", "restaurant"]);
+    assert.equal(Object.isFrozen(DESIGN_CONCEPTS), true);
+    assert.equal(getDesignConcept("restaurant").href, "./demos/restaurant.html");
+    assert.equal(getDesignConcept("../external"), null);
+    assert.equal(getDesignConcept(null), null);
+    assert.equal(getDesignConcept(42), null);
+    assert.equal(root.dataset.theme, "interior");
+    assert.equal(root.dataset.ready, "true", "selection controls are exposed only after the module mounts");
+    assert.equal(controls[0].attributes["aria-pressed"], "true");
+
+    controls[5].dispatchEvent(new Event("click"));
+    assert.equal(root.dataset.theme, "restaurant");
+    assert.equal(image.src, "./images/restaurant-wine.jpg");
+    assert.equal(image.alt, "Ảnh minh họa concept website nhà hàng BẾP MÙA");
+    assert.equal(name.textContent, "BẾP MÙA");
+    assert.equal(index.textContent, "06");
+    assert.equal(link.href, "./demos/restaurant.html");
+    assert.equal(counter.textContent, "06 / 06");
+    assert.match(status.textContent, /BẾP MÙA, nhà hàng và ẩm thực/);
+    assert.deepEqual(controls.map((control) => control.attributes["aria-pressed"]), ["false", "false", "false", "false", "false", "true"]);
+
+    controls[5].dataset.conceptTrigger = "https://example.invalid";
+    controls[5].dispatchEvent(new Event("click"));
+    assert.equal(root.dataset.theme, "restaurant", "unknown identifiers must not alter the selected concept");
+    assert.equal(link.href, "./demos/restaurant.html", "unknown identifiers must not navigate to external URLs");
+  } finally {
+    for (const [name, descriptor] of originalGlobals) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  }
 });
 
 test("pricing cards select, highlight and navigate directly to contact", () => {
@@ -197,7 +301,7 @@ test("Netlify continues to publish only public files with security headers", () 
 });
 
 test("only the small site/contact scripts are present and syntax-valid", () => {
-  for (const relativePath of ["script.js", "contact.mjs", "contact-utils.mjs"]) {
+  for (const relativePath of ["script.js", "design-atlas.mjs", "contact.mjs", "contact-utils.mjs"]) {
     const scriptPath = path.join(publicRoot, relativePath);
     const script = fs.readFileSync(scriptPath, "utf8");
     const result = spawnSync(process.execPath, ["--check", scriptPath], { encoding: "utf8" });

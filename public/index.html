@@ -11,9 +11,10 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=8">
-  <script src="./script.js?v=7" defer></script>
-  <script type="module" src="./contact.mjs?v=7"></script>
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <script src="./script.js?v=8" defer></script>
+  <script type="module" src="./design-atlas.mjs?v=1"></script>
+  <script type="module" src="./contact.mjs?v=8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -43,12 +44,12 @@
     <section class="hero section" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO <span aria-hidden="true">/</span> THIẾT KẾ CÓ CHỦ ĐÍCH</p>
-          <h1 id="hero-title">Không làm theo khuôn. <span class="title-accent">Mở lối riêng cho thương hiệu.</span></h1>
-          <p class="hero-lead">Từ cấu trúc nội dung đến giao diện và mã nguồn — mỗi website được thiết kế theo cách thương hiệu của bạn cần xuất hiện, sử dụng và phát triển.</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO <span aria-hidden="true">/</span> DIGITAL DESIGN LAB</p>
+          <h1 id="hero-title">Website của bạn <span class="title-accent">không nên mặc đồng phục.</span></h1>
+          <p class="hero-lead">Thử sáu ngôn ngữ thiết kế bằng một cú chạm. Chọn hướng hợp với thương hiệu, xem concept thực tế, rồi đi sâu vào mẫu.</p>
           <div class="hero-actions">
-            <a class="button button-accent" href="#brief">Trao đổi về website <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="#mau-thiet-ke">Xem các hướng thiết kế <span aria-hidden="true">↓</span></a>
+            <a class="button button-accent" href="#design-lab">Mở Design Atlas <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#brief">Trao đổi về website <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="hero-metrics" aria-label="Điểm nổi bật dịch vụ">
             <div>
@@ -56,46 +57,42 @@
               <dd>Từ 5,9 triệu</dd>
             </div>
             <div>
-              <dt>Hiển thị</dt>
-              <dd>Chuẩn mobile &amp; SEO</dd>
+              <dt>Trải nghiệm</dt>
+              <dd>Thiết kế cho mobile</dd>
             </div>
             <div>
               <dt>Bàn giao</dt>
-              <dd>100% mã nguồn</dd>
+              <dd>Mã nguồn rõ ràng</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero-showcase" aria-label="Các phong cách thiết kế tiêu biểu">
-          <div class="showcase-shell">
-            <div class="showcase-header">
-              <span class="showcase-label">BỘ SƯU TẬP CONCEPT · 01—06</span>
-              <a class="showcase-all" href="#mau-thiet-ke">Xem cả bộ ↗</a>
+        <div class="hero-showcase">
+          <section class="design-lab" id="design-lab" data-design-atlas data-theme="interior" aria-labelledby="design-lab-label">
+            <div class="design-lab-topline">
+              <h2 id="design-lab-label">DESIGN ATLAS <span>· 06 HƯỚNG THIẾT KẾ</span></h2>
+              <span class="design-lab-counter" id="design-lab-counter">01 / 06</span>
             </div>
-            <a class="showcase-feature" href="./demos/interior.html">
-              <img class="showcase-photo" src="./images/interior-modern.jpg" alt="Mẫu website studio nội thất FORME với ảnh phòng khách hiện đại" fetchpriority="high" decoding="async">
-              <span class="showcase-caption">
-                <span><strong>FORME Studio</strong><small>Nội thất · Portfolio tối giản</small></span>
-                <span class="showcase-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
-            <div class="showcase-row">
-              <a class="showcase-thumb" href="./demos/store.html">
-                <img class="showcase-photo" src="./images/food-preserves.jpg" alt="Mẫu website cửa hàng thực phẩm LÁ & HẠT" decoding="async">
-                <span class="showcase-caption">
-                  <span><strong>LÁ &amp; HẠT</strong><small>Cửa hàng sản phẩm</small></span>
-                  <span class="showcase-arrow" aria-hidden="true">↗</span>
-                </span>
-              </a>
-              <a class="showcase-thumb" href="./demos/wellness.html">
-                <img class="showcase-photo" src="./images/spa-room.jpg" alt="Mẫu website studio chăm sóc sức khỏe An Yên" decoding="async">
-                <span class="showcase-caption">
-                  <span><strong>An Yên Studio</strong><small>Dịch vụ wellness</small></span>
-                  <span class="showcase-arrow" aria-hidden="true">↗</span>
-                </span>
-              </a>
+            <article class="design-lab-stage" aria-label="Bản xem trước concept đang chọn">
+              <img id="design-lab-image" class="design-lab-image" src="./images/interior-modern.jpg" alt="Ảnh minh họa concept website nội thất FORME Studio" fetchpriority="high" decoding="async">
+              <div class="design-lab-overlay">
+                <span class="design-lab-category" id="design-lab-category">NỘI THẤT · KIẾN TRÚC</span>
+                <h3><span id="design-lab-name">FORME</span><small id="design-lab-index">01</small></h3>
+                <p id="design-lab-description">Yên tĩnh, giàu khoảng thở, tập trung vào hình khối.</p>
+                <a class="design-lab-link" id="design-lab-link" href="./demos/interior.html">Mở concept <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="design-lab-stamp" aria-hidden="true">MỞ<br>THỬ</span>
+            </article>
+            <div class="design-lab-controls" role="group" aria-label="Chọn một trong sáu hướng thiết kế">
+              <button class="design-lab-choice" type="button" data-concept-trigger="interior" aria-pressed="true"><span>01</span><strong>FORME</strong></button>
+              <button class="design-lab-choice" type="button" data-concept-trigger="store" aria-pressed="false"><span>02</span><strong>LÁ &amp; HẠT</strong></button>
+              <button class="design-lab-choice" type="button" data-concept-trigger="wellness" aria-pressed="false"><span>03</span><strong>AN YÊN</strong></button>
+              <button class="design-lab-choice" type="button" data-concept-trigger="cafe" aria-pressed="false"><span>04</span><strong>NÂU</strong></button>
+              <button class="design-lab-choice" type="button" data-concept-trigger="saas" aria-pressed="false"><span>05</span><strong>KHOÁI</strong></button>
+              <button class="design-lab-choice" type="button" data-concept-trigger="restaurant" aria-pressed="false"><span>06</span><strong>BẾP MÙA</strong></button>
             </div>
-          </div>
+            <p class="design-lab-status visually-hidden" id="design-lab-status" role="status" aria-live="polite" aria-atomic="true">Đang xem concept 01 trên 06: FORME, nội thất và kiến trúc.</p>
+          </section>
         </div>
       </div>
       <div class="container hero-bottom">
