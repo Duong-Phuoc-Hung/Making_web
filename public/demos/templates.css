@@ -48,15 +48,6 @@ a,button {
   width:min(1180px,calc(100% - 48px));
   margin-inline:auto
 }
-.sample-banner {
-  padding:9px 16px;
-  text-align:center;
-  background:#263127;
-  color:#eef3e9;
-  font-size:12px;
-  font-weight:650;
-  letter-spacing:.025em
-}
 .sample-header {
   position:sticky;
   z-index:10;
@@ -403,10 +394,6 @@ a,button {
   --deep:#27201b;
   background:#171412
 }
-.theme-cafe .sample-banner {
-  background:#0f0d0b;
-  color:#e4d3bd
-}
 .theme-cafe .sample-header {
   border-bottom-color:rgb(244 237 226 / 10%);
   background:rgb(23 20 18 / 92%)
@@ -435,10 +422,6 @@ a,button {
   --deep:#0f172a;
   background:#f3f6fb
 }
-.theme-saas .sample-banner {
-  background:#0f172a;
-  color:#dbeafe
-}
 .theme-saas .sample-button {
   border-color:#2563eb;
   background:#2563eb
@@ -464,10 +447,6 @@ a,button {
   --accent:#9a3412;
   --deep:#3b1610;
   background:#fbf7f2
-}
-.theme-restaurant .sample-banner {
-  background:#3b1610;
-  color:#fde7dc
 }
 .theme-restaurant .sample-hero h1,
 .theme-restaurant .sample-section-head h2 {
@@ -1163,10 +1142,7 @@ a,button {
   }
 }
 @media(max-width:480px) {
-  .sample-banner {
-    font-size:11px
-  }
-  .sample-grid,.shop-feature-grid,.sample-gallery {
+    .sample-grid,.shop-feature-grid,.sample-gallery {
     grid-template-columns:1fr
   }
   .sample-gallery .gallery-card:last-child {
@@ -1200,4 +1176,33 @@ a,button {
     animation-iteration-count:1!important;
     transition-duration:.01ms!important
   }
+}
+
+
+/* Compact disclosures live with each concept hero, never as a site-wide alert bar. */
+.concept-disclosure {
+  width: fit-content;
+  max-width: min(100%, 520px);
+  margin: 16px 0 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--accent, #667a4a);
+  color: var(--muted);
+  background: rgb(255 255 255 / 62%);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.theme-cafe .concept-disclosure {
+  color: #e5d8c8;
+  background: rgb(23 20 18 / 82%);
+}
+.theme-saas .concept-disclosure {
+  color: #334155;
+  background: rgb(255 255 255 / 82%);
+}
+.theme-restaurant .concept-disclosure {
+  color: #5c3930;
+  background: rgb(255 255 255 / 78%);
+}
+@media (max-width: 640px) {
+  .concept-disclosure { font-size: 10px; }
 }

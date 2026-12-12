@@ -19,6 +19,7 @@ test("each design sample is a full multi-section static website concept without 
   for (const template of templates) {
     const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
     assert.match(html, /<main\b/, `${template.file} should have main content`);
+    assert.match(html, /<p class="concept-disclosure">/i, `${template.file} should disclose concept status in the hero`);
     assert.doesNotMatch(html, /class="sample-banner"/, `${template.file} should not render the removed top warning banner`);
     assert.match(html, /concept website/i, `${template.file} should keep transparent concept disclosure in footer`);
     assert.match(html, new RegExp(template.title, "i"), `${template.file} should expose its concept brand`);
@@ -26,6 +27,10 @@ test("each design sample is a full multi-section static website concept without 
     assert.match(html, /href="\.\.\/index\.html#brief"/, `${template.file} should link back to studio contact`);
     assert.match(html, /templates\.css/);
   }
+  const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
+  assert.doesNotMatch(sampleCss, /\.sample-banner\s*\{/);
+  assert.match(sampleCss, /\.concept-disclosure\s*\{/);
+  assert.doesNotMatch(fs.readFileSync(path.join(publicRoot, "demos", "saas.html"), "utf8"), /Phổ biến/);
   assert.match(fs.readFileSync(path.join(publicRoot, "demos", "cafe.html"), "utf8"), /class="menu-board"/);
   assert.match(fs.readFileSync(path.join(publicRoot, "demos", "saas.html"), "utf8"), /class="bento-grid"/);
   assert.match(fs.readFileSync(path.join(publicRoot, "demos", "restaurant.html"), "utf8"), /class="tasting-sheet"/);

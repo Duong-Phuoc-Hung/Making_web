@@ -92,9 +92,38 @@ test("main page uses direct contact instead of a data-submission form", () => {
   assert.match(contactUtils, /protocol !== "https:"/);
   assert.match(contactUtils, /noopener noreferrer/);
   assert.doesNotMatch(contactUtils, /innerHTML|insertAdjacentHTML/);
+  assert.match(html, /data-copy-phone-status[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(contactController, /Trình duyệt không hỗ trợ sao chép tự động/);
+  assert.match(contactUtils, /export async function copyPhoneNumber/);
+  assert.match(contactUtils, /role/);
   assert.match(contactController, /showModal\(\)/);
   assert.match(contactController, /contactDialog\.close\(\)/);
 });
+
+test("phone copying validates input and reports clipboard capability", async () => {
+  const { copyPhoneNumber } = await import("../public/contact-utils.mjs?copy-test=1");
+  let copiedValue = "";
+  let invalidClipboardCalled = false;
+  const clipboard = {
+    async writeText(value) {
+      copiedValue = value;
+    }
+  };
+  const invalidClipboard = {
+    async writeText() {
+      invalidClipboardCalled = true;
+    }
+  };
+
+  assert.equal(await copyPhoneNumber("0818756569", clipboard), "copied");
+  assert.equal(copiedValue, "0818756569");
+  assert.equal(await copyPhoneNumber("+84912345678", clipboard), "copied");
+  assert.equal(await copyPhoneNumber("not-a-phone", invalidClipboard), "invalid");
+  assert.equal(invalidClipboardCalled, false, "invalid input must never reach the Clipboard API");
+  assert.equal(await copyPhoneNumber("0818756569", null), "unavailable");
+  assert.equal(await copyPhoneNumber("0818756569", { writeText: async () => { throw new Error("denied"); } }), "failed");
+});
+
 
 test("mobile menu retains explicit keyboard and focus handling", () => {
   const html = readPublicFile("index.html");
@@ -116,6 +145,17 @@ test("main site retains its service, design, pricing and information sections", 
   for (const fileName of ["interior.html", "store.html", "wellness.html", "cafe.html", "saas.html", "restaurant.html"]) assert.ok(html.includes(`./demos/${fileName}`), `missing design page ${fileName}`);
 });
 
+test("homepage leads with its service and labels self-authored concepts before selling packages", () => {
+  const html = readPublicFile("index.html");
+  assert.ok(html.includes("Thiết kế website để khách hàng hiểu vì sao nên chọn bạn."));
+  const workStart = html.indexOf('<section class="work section"');
+  const servicesStart = html.indexOf('<section class="services section');
+  assert.ok(workStart >= 0 && servicesStart >= 0 && workStart < servicesStart, "portfolio concepts should appear before service packages");
+  assert.match(html, /Mẫu concept tự xây dựng/);
+  assert.doesNotMatch(html, /Trải nghiệm website thật|Xem website thật/);
+  assert.match(html, /Nhắn Zalo/);
+});
+
 test("homepage portfolio shows 6 design styles in a horizontal carousel without decorative demo overlays", () => {
   const html = readPublicFile("index.html");
   const styles = readPublicFile("styles.css");
@@ -132,6 +172,8 @@ test("homepage portfolio shows 6 design styles in a horizontal carousel without 
   assert.match(script, /workCarousel\.scrollBy/);
   assert.match(script, /pointermove/);
   assert.match(script, /requestAnimationFrame/);
+  assert.match(script, /const reachedScrollBoundary = \(glideVelocity < 0 && workCarousel\.scrollLeft <= 0\)/);
+  assert.match(script, /if \(!didScroll \|\| reachedScrollBoundary\) \{\s*stopGlide\(\);\s*return;/);
   for (const imagePath of ["interior-modern.jpg", "food-preserves.jpg", "spa-room.jpg", "cafe-espresso.jpg", "saas-workspace.jpg", "restaurant-wine.jpg"]) {
     assert.ok(html.includes(`./images/${imagePath}`), `the corresponding sample needs its local photo ${imagePath}`);
   }
@@ -140,27 +182,25 @@ test("homepage portfolio shows 6 design styles in a horizontal carousel without 
   }
 });
 
-test("homepage presents a distinctive interactive Design Atlas and varied portfolio rail", () => {
+test("homepage uses a service-first message and a varied concept portfolio", () => {
   const html = readPublicFile("index.html");
   const styles = readPublicFile("styles.css");
   const atlas = readPublicFile("design-atlas.mjs");
 
-  assert.match(html, /Website của bạn <span class="title-accent">không nên mặc đồng phục\.<\/span>/);
-  assert.match(html, /id="design-lab" data-design-atlas data-theme="interior"/);
-  assert.match(html, /role="group" aria-label="Chọn một trong sáu hướng thiết kế"/);
+  assert.match(html, /Thiết kế website để khách hàng hiểu vì sao nên chọn bạn\./);
+  assert.doesNotMatch(html, /data-design-atlas|class="design-lab"/);
+  assert.match(html, /class="hero-mosaic"/);
+  assert.match(html, /href="https:\/\/zalo\.me\/0818756569"[^>]*>Nhắn Zalo/);
   assert.match(html, /class="work-card work-card--portrait"/);
   assert.match(html, /class="work-card work-card--landscape"/);
   for (const concept of ["interior", "store", "wellness", "cafe", "saas", "restaurant"]) {
-    assert.match(html, new RegExp(`data-concept-trigger="${concept}"`), `missing Design Atlas control ${concept}`);
     assert.match(atlas, new RegExp(`\\n  ${concept}: Object\\.freeze\\(\\{`), `missing allowlisted concept ${concept}`);
   }
-  assert.match(styles, /\.hero\s*\{[^}]*background:\s*var\(--accent-strong\)/s);
-  assert.match(styles, /\.design-lab-choice:focus-visible/);
-  assert.match(styles, /\.design-lab-choice\[aria-pressed="true"\]/);
-  assert.match(styles, /\.design-lab-controls\s*\{\s*display:\s*none/s);
-  assert.match(styles, /\.design-lab\[data-ready="true"\]\s+\.design-lab-controls\s*\{\s*display:\s*grid/s);
+  assert.match(styles, /\.hero-mosaic\s*\{/);
+  assert.match(styles, /\.concept-note\s*\{/);
+  assert.match(styles, /\.showroom-status\s*\{/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
-  assert.match(styles, /\.work-card\s*\{[^}]*background:\s*var\(--white\)/s);
+  assert.match(styles, /\.work-card, \.work-card--portrait[^\{]*\{[^}]*background:\s*var\(--white\)/s);
   assert.match(styles, /\.work-carousel\s*\{[^}]*align-items:\s*flex-start/s);
 });
 

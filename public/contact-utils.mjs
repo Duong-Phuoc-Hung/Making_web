@@ -12,7 +12,18 @@ function safeHttpsUrl(value, acceptedHosts = []) {
   }
 }
 
-/** Chỉ tạo kênh liên hệ theo dữ liệu đã được chủ website xác nhận. */
+/** Copy only a validated phone number through the browser Clipboard API. */
+export async function copyPhoneNumber(rawPhone, clipboard = globalThis.navigator?.clipboard) {
+  if (typeof rawPhone !== "string" || !/^\+?[0-9]{9,15}$/.test(rawPhone)) return "invalid";
+  if (!clipboard || typeof clipboard.writeText !== "function") return "unavailable";
+  try {
+    await clipboard.writeText(rawPhone);
+    return "copied";
+  } catch {
+    return "failed";
+  }
+}
+
 export function renderStudioContact(container) {
   if (!(container instanceof HTMLElement)) return;
   container.replaceChildren();
@@ -82,7 +93,14 @@ export function renderStudioContact(container) {
     copyButton.dataset.copyPhone = phone.replace(/[^+\d]/g, "");
     copyButton.textContent = `Sao chép số ${phone}`;
 
-    copyRow.append(copyButton);
+    const copyStatus = document.createElement("p");
+    copyStatus.className = "contact-copy-status";
+    copyStatus.dataset.copyPhoneStatus = "";
+    copyStatus.setAttribute("role", "status");
+    copyStatus.setAttribute("aria-live", "polite");
+    copyStatus.setAttribute("aria-atomic", "true");
+    copyRow.append(copyButton, copyStatus);
+
     container.append(copyRow);
   }
   if (address) {

@@ -11,11 +11,10 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=10">
-  <script src="./script.js?v=8" defer></script>
-  <script type="module" src="./design-atlas.mjs?v=2"></script>
-  <script type="module" src="./showroom.mjs?v=1"></script>
-  <script type="module" src="./contact.mjs?v=9"></script>
+  <link rel="stylesheet" href="./styles.css?v=11">
+  <script src="./script.js?v=9" defer></script>
+  <script type="module" src="./showroom.mjs?v=2"></script>
+  <script type="module" src="./contact.mjs?v=10"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -31,8 +30,8 @@
       <div class="menu-shell" id="mobile-menu-dialog">
         <button class="menu-close" type="button" aria-label="Đóng menu">×</button>
         <nav class="nav-links" id="primary-navigation" aria-label="Điều hướng chính">
+          <a href="#mau-thiet-ke">Concept</a>
           <a href="#dich-vu">Dịch vụ</a>
-          <a href="#mau-thiet-ke">Mẫu thiết kế</a>
           <a href="#bang-gia">Bảng giá</a>
           <a href="#quy-trinh">Quy trình</a>
           <a class="button button-small button-dark nav-cta" href="#brief">Liên hệ <span aria-hidden="true">↗</span></a>
@@ -45,113 +44,65 @@
     <section class="hero section" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO <span aria-hidden="true">/</span> DIGITAL DESIGN LAB</p>
-          <h1 id="hero-title">Website của bạn <span class="title-accent">không nên mặc đồng phục.</span></h1>
-          <p class="hero-lead">Thử sáu ngôn ngữ thiết kế bằng một cú chạm. Chọn hướng hợp với thương hiệu, xem concept thực tế, rồi đi sâu vào mẫu.</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO <span aria-hidden="true">/</span> THIẾT KẾ WEBSITE</p>
+          <h1 id="hero-title">Thiết kế website để khách hàng hiểu vì sao nên chọn bạn.</h1>
+          <p class="hero-lead">Landing page, website doanh nghiệp, cửa hàng trực tuyến và web app — được thiết kế theo mục tiêu, nội dung và cách thương hiệu của bạn cần xuất hiện.</p>
           <div class="hero-actions">
-            <a class="button button-accent" href="#showroom">Trải nghiệm website thật <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="#brief">Trao đổi về website <span aria-hidden="true">↓</span></a>
+            <a class="button button-accent" href="#mau-thiet-ke">Xem các concept <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer">Nhắn Zalo <span aria-hidden="true">↗</span></a>
           </div>
-          <dl class="hero-metrics" aria-label="Điểm nổi bật dịch vụ">
-            <div>
-              <dt>Chi phí khởi điểm</dt>
-              <dd>Từ 5,9 triệu</dd>
-            </div>
-            <div>
-              <dt>Trải nghiệm</dt>
-              <dd>Thiết kế cho mobile</dd>
-            </div>
-            <div>
-              <dt>Bàn giao</dt>
-              <dd>Mã nguồn rõ ràng</dd>
-            </div>
+          <dl class="hero-metrics" aria-label="Thông tin dịch vụ">
+            <div><dt>Chi phí khởi điểm</dt><dd>Từ 5,9 triệu</dd></div>
+            <div><dt>Thiết bị</dt><dd>Responsive trên mobile</dd></div>
+            <div><dt>Bàn giao</dt><dd>Theo phạm vi đã chốt</dd></div>
           </dl>
         </div>
-
         <div class="hero-showcase">
-          <section class="design-lab" id="design-lab" data-design-atlas data-theme="interior" aria-labelledby="design-lab-label">
-            <div class="design-lab-topline">
-              <h2 id="design-lab-label">DESIGN ATLAS <span>· 06 HƯỚNG THIẾT KẾ</span></h2>
-              <span class="design-lab-counter" id="design-lab-counter">01 / 06</span>
-            </div>
-            <article class="design-lab-stage" aria-label="Bản xem trước concept đang chọn">
-              <img id="design-lab-image" class="design-lab-image" src="./images/interior-modern.jpg" alt="Ảnh minh họa concept website nội thất FORME Studio" fetchpriority="high" decoding="async">
-              <div class="design-lab-overlay">
-                <span class="design-lab-category" id="design-lab-category">NỘI THẤT · KIẾN TRÚC</span>
-                <h3><span id="design-lab-name">FORME</span><small id="design-lab-index">01</small></h3>
-                <p id="design-lab-description">Yên tĩnh, giàu khoảng thở, tập trung vào hình khối.</p>
-                <a class="design-lab-link" id="design-lab-link" href="./demos/interior.html">Mở concept <span aria-hidden="true">↗</span></a>
-              </div>
-              <span class="design-lab-stamp" aria-hidden="true">MỞ<br>THỬ</span>
-            </article>
-            <div class="design-lab-controls" role="group" aria-label="Chọn một trong sáu hướng thiết kế">
-              <button class="design-lab-choice" type="button" data-concept-trigger="interior" aria-pressed="true"><span>01</span><strong>FORME</strong></button>
-              <button class="design-lab-choice" type="button" data-concept-trigger="store" aria-pressed="false"><span>02</span><strong>LÁ &amp; HẠT</strong></button>
-              <button class="design-lab-choice" type="button" data-concept-trigger="wellness" aria-pressed="false"><span>03</span><strong>AN YÊN</strong></button>
-              <button class="design-lab-choice" type="button" data-concept-trigger="cafe" aria-pressed="false"><span>04</span><strong>NÂU</strong></button>
-              <button class="design-lab-choice" type="button" data-concept-trigger="saas" aria-pressed="false"><span>05</span><strong>KHOÁI</strong></button>
-              <button class="design-lab-choice" type="button" data-concept-trigger="restaurant" aria-pressed="false"><span>06</span><strong>BẾP MÙA</strong></button>
-            </div>
-            <p class="design-lab-status visually-hidden" id="design-lab-status" role="status" aria-live="polite" aria-atomic="true">Đang xem concept 01 trên 06: FORME, nội thất và kiến trúc.</p>
-          </section>
+          <div class="hero-mosaic" aria-label="Ba ảnh minh họa cho các hướng concept">
+            <a class="hero-photo hero-photo--feature" href="./demos/interior.html" aria-label="Mở concept FORME về nội thất">
+              <img src="./images/interior-modern.jpg" alt="Ảnh stock phòng khách hiện đại, dùng minh họa concept nội thất" fetchpriority="high" decoding="async">
+              <span class="hero-photo-caption"><span>01 / NỘI THẤT</span><strong>FORME Studio</strong></span>
+            </a>
+            <a class="hero-photo hero-photo--saas" href="./demos/saas.html" aria-label="Mở concept KHOÁI FLOW về SaaS">
+              <img src="./images/saas-workspace.jpg" alt="Ảnh stock bàn làm việc công nghệ, dùng minh họa concept SaaS" loading="lazy" decoding="async">
+              <span class="hero-photo-caption"><span>02 / CÔNG NGHỆ</span><strong>KHOÁI FLOW</strong></span>
+            </a>
+            <a class="hero-photo hero-photo--cafe" href="./demos/cafe.html" aria-label="Mở concept NÂU về cà phê">
+              <img src="./images/cafe-espresso.jpg" alt="Ảnh stock tách espresso, dùng minh họa concept cà phê" loading="lazy" decoding="async">
+              <span class="hero-photo-caption"><span>03 / ẨM THỰC</span><strong>NÂU Roastery</strong></span>
+            </a>
+            <div class="hero-mosaic-index" aria-hidden="true"><strong>06</strong><span>concept<br>tự xây dựng</span></div>
+          </div>
+          <p class="hero-mosaic-note">Ảnh stock và thương hiệu trong các concept chỉ dùng để minh họa thiết kế.</p>
         </div>
       </div>
       <div class="container hero-bottom">
-        <p>Đồng hành từ ý tưởng đầu tiên đến khi website hoạt động ổn định.</p>
-        <a class="scroll-cue" href="#dich-vu" aria-label="Cuộn đến mục dịch vụ">↓</a>
-      </div>
-    </section>
-
-    <section class="services section section-soft" id="dich-vu" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow">01 / Dịch vụ</p>
-            <h2 id="services-title">Một website đúng với<br><span class="text-muted">cách bạn kinh doanh.</span></h2>
-          </div>
-          <p class="section-intro">Chọn dạng website phù hợp mục tiêu. Mỗi dự án đều có phạm vi, đầu việc và chi phí được thống nhất trước khi bắt đầu.</p>
-        </div>
-        <div class="service-list">
-          <a class="service-row" href="#brief">
-            <span class="service-number">01</span><span class="service-name">Landing page</span><span class="service-desc">Trang đích tập trung cho chiến dịch, dịch vụ hoặc sản phẩm.</span><span class="service-price">Từ 5,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="service-row" href="#brief">
-            <span class="service-number">02</span><span class="service-name">Website doanh nghiệp</span><span class="service-desc">Giới thiệu thương hiệu, năng lực, dịch vụ và thông tin liên hệ.</span><span class="service-price">Từ 9,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="service-row" href="#brief">
-            <span class="service-number">03</span><span class="service-name">Website bán hàng</span><span class="service-desc">Danh mục sản phẩm, giỏ hàng và luồng đặt hàng thuận tiện.</span><span class="service-price">Từ 18,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="service-row" href="#brief">
-            <span class="service-number">04</span><span class="service-name">Website dịch vụ & đặt lịch</span><span class="service-desc">Cho spa, phòng khám, lưu trú và đơn vị nhận lịch hẹn.</span><span class="service-price">Báo giá theo yêu cầu</span><span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="service-row" href="#brief">
-            <span class="service-number">05</span><span class="service-name">Web app theo yêu cầu</span><span class="service-desc">Cổng khách hàng, dashboard hoặc công cụ nội bộ riêng.</span><span class="service-price">Từ 40 triệu</span><span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="service-footnote"><span aria-hidden="true">↳</span> Chưa chắc nên bắt đầu từ đâu? Liên hệ trực tiếp để cùng xác định phạm vi phù hợp.</div>
+        <p>Phạm vi, chi phí và hạng mục bàn giao được trao đổi trước khi triển khai.</p>
+        <a class="scroll-cue" href="#mau-thiet-ke" aria-label="Cuộn đến bộ sưu tập concept">↓</a>
       </div>
     </section>
 
     <section class="work section" id="mau-thiet-ke" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading work-heading">
-          <div><p class="eyebrow">02 / Hướng thiết kế</p><h2 id="work-title">Mỗi ngành nghề,<br><span class="text-muted">một ngôn ngữ riêng.</span></h2></div>
+          <div><p class="eyebrow">01 / Bộ sưu tập concept</p><h2 id="work-title">Mỗi ngành nghề,<br><span class="text-muted">một ngôn ngữ riêng.</span></h2></div>
           <div class="work-heading-side">
-            <p class="section-intro">Mở preview trực tiếp, đổi kích thước màn hình, so sánh hai concept và dùng gợi ý ngành nghề trước khi liên hệ.</p>
+            <p class="section-intro">Lướt qua sáu hướng thiết kế, sau đó mở preview, đổi kích thước màn hình hoặc so sánh hai concept.</p>
             <div class="carousel-controls" aria-label="Điều hướng danh sách mẫu thiết kế">
               <button class="carousel-btn" type="button" data-work-scroll="prev" aria-label="Xem mẫu trước">←</button>
               <button class="carousel-btn" type="button" data-work-scroll="next" aria-label="Xem mẫu tiếp theo">→</button>
             </div>
           </div>
         </div>
+        <p class="concept-note"><span class="concept-note-mark" aria-hidden="true">i</span><span><strong>Mẫu concept tự xây dựng.</strong> Thương hiệu, nội dung và số liệu trong demo chỉ để minh họa; ảnh stock không đại diện dự án khách hàng.</span></p>
         <section class="showroom" id="showroom" data-showroom data-viewport="desktop" aria-labelledby="showroom-title">
           <div class="showroom-heading">
             <div>
-              <p class="eyebrow">LIVE PREVIEW / 06 CONCEPT</p>
-              <h3 id="showroom-title">Xem website thật.<br><span class="text-muted">Thử trên đúng màn hình.</span></h3>
-              <p>Đổi thiết bị, đặt hai concept cạnh nhau, rồi mở trang mẫu đầy đủ nếu muốn xem sâu hơn.</p>
+              <p class="eyebrow">SHOWROOM / 06 CONCEPT</p>
+              <h3 id="showroom-title">Xem concept tương tác.<br><span class="text-muted">Thử trên từng màn hình.</span></h3>
+              <p>Đổi thiết bị, đặt hai mẫu cạnh nhau, rồi mở từng trang concept nếu muốn xem chi tiết.</p>
             </div>
-            <span class="showroom-live-badge"><span aria-hidden="true"></span> PREVIEW TRỰC TIẾP</span>
+            <span class="showroom-live-badge"><span aria-hidden="true"></span> PREVIEW MẪU</span>
           </div>
 
           <div class="showroom-controls" data-showroom-controls hidden>
@@ -198,7 +149,7 @@
                 <a href="./demos/interior.html" data-showroom-open="primary" target="_blank" rel="noopener noreferrer">Mở toàn trang <span aria-hidden="true">↗</span></a>
               </div>
               <div class="showroom-frame-window">
-                <iframe class="showroom-frame" data-showroom-frame="primary" src="./demos/interior.html" title="Preview trực tiếp website concept FORME nội thất" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+                <iframe class="showroom-frame" data-showroom-frame="primary" src="./demos/interior.html" title="Preview concept FORME nội thất" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
               </div>
             </article>
             <article class="showroom-preview-card showroom-preview-card--secondary" id="showroom-secondary-panel" data-showroom-card="secondary" aria-labelledby="showroom-secondary-heading" hidden>
@@ -207,11 +158,11 @@
                 <a href="./demos/store.html" data-showroom-open="secondary" target="_blank" rel="noopener noreferrer">Mở toàn trang <span aria-hidden="true">↗</span></a>
               </div>
               <div class="showroom-frame-window">
-                <iframe class="showroom-frame" data-showroom-frame="secondary" title="Preview trực tiếp website concept LÁ &amp; HẠT" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+                <iframe class="showroom-frame" data-showroom-frame="secondary" title="Preview concept LÁ &amp; HẠT" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
               </div>
             </article>
           </div>
-          <p class="showroom-status" id="showroom-status" role="status" aria-live="polite" aria-atomic="true">Preview trực tiếp FORME trên chế độ Desktop.</p>
+          <p class="showroom-status" id="showroom-status" role="status" aria-live="polite" aria-atomic="true">Đang tải concept FORME trong khung xem.</p>
 
           <section class="showroom-finder showroom-controls" data-showroom-controls aria-labelledby="showroom-finder-title" hidden>
             <div class="showroom-finder-copy">
@@ -322,7 +273,27 @@
             </div>
           </article>
         </div>
-        <p class="carousel-hint">Di chuột sang trái/phải để lướt mượt, kéo ngang trên điện thoại hoặc dùng nút mũi tên để xem đủ 6 phong cách thiết kế.</p>
+        <p class="carousel-hint">Di chuột sang hai mép để lướt, kéo ngang trên điện thoại hoặc dùng các nút mũi tên để xem đủ sáu concept.</p>
+      </div>
+    </section>
+
+    <section class="services section section-soft" id="dich-vu" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">02 / Dịch vụ</p>
+            <h2 id="services-title">Một website đúng với<br><span class="text-muted">cách bạn kinh doanh.</span></h2>
+          </div>
+          <p class="section-intro">Chọn dạng website phù hợp mục tiêu. Phạm vi, đầu việc và chi phí được trao đổi trước khi bắt đầu.</p>
+        </div>
+        <div class="service-list">
+          <a class="service-row" href="#brief"><span class="service-number">01</span><span class="service-name">Landing page</span><span class="service-desc">Trang đích tập trung cho chiến dịch, dịch vụ hoặc sản phẩm.</span><span class="service-price">Từ 5,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief"><span class="service-number">02</span><span class="service-name">Website doanh nghiệp</span><span class="service-desc">Giới thiệu thương hiệu, năng lực, dịch vụ và thông tin liên hệ.</span><span class="service-price">Từ 9,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief"><span class="service-number">03</span><span class="service-name">Website bán hàng</span><span class="service-desc">Danh mục sản phẩm, giỏ hàng và luồng đặt hàng thuận tiện.</span><span class="service-price">Từ 18,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief"><span class="service-number">04</span><span class="service-name">Website dịch vụ &amp; đặt lịch</span><span class="service-desc">Cho spa, phòng khám, lưu trú và đơn vị nhận lịch hẹn.</span><span class="service-price">Báo giá theo yêu cầu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief"><span class="service-number">05</span><span class="service-name">Web app theo yêu cầu</span><span class="service-desc">Cổng khách hàng, dashboard hoặc công cụ nội bộ riêng.</span><span class="service-price">Từ 40 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="service-footnote"><span aria-hidden="true">↳</span> Chưa chắc nên bắt đầu từ đâu? Liên hệ trực tiếp để cùng xác định phạm vi phù hợp.</div>
       </div>
     </section>
 
@@ -417,6 +388,7 @@
             </div>
             <button type="button" class="contact-copy-pill" data-copy-phone="0818756569">Sao chép</button>
           </div>
+          <p class="contact-copy-status" data-copy-phone-status role="status" aria-live="polite" aria-atomic="true"></p>
           <p class="contact-selected-plan" id="contact-selected-plan" data-selected-plan hidden></p>
           <p class="contact-showroom-summary" id="contact-showroom-summary" hidden></p>
           <div class="contact-card-actions">
@@ -448,7 +420,7 @@
   <footer class="site-footer">
     <div class="container footer-main">
       <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Mở Web<span class="brand-light"> Studio</span></span></a><p class="footer-tagline">Thiết kế website rõ mục tiêu, rõ phạm vi và dễ bàn giao.</p></div>
-      <div class="footer-links"><div><span class="footer-label">Khám phá</span><a href="#dich-vu">Dịch vụ</a><a href="#mau-thiet-ke">Mẫu thiết kế</a><a href="#bang-gia">Bảng giá</a></div><div><span class="footer-label">Bắt đầu</span><a href="#quy-trinh">Quy trình</a><a href="#cau-hoi">Câu hỏi thường gặp</a><a href="#brief">Liên hệ</a></div><div><span class="footer-label">Thông tin</span><a href="./privacy.html">Chính sách bảo mật</a></div></div>
+      <div class="footer-links"><div><span class="footer-label">Khám phá</span><a href="#mau-thiet-ke">Concept</a><a href="#dich-vu">Dịch vụ</a><a href="#bang-gia">Bảng giá</a></div><div><span class="footer-label">Bắt đầu</span><a href="#quy-trinh">Quy trình</a><a href="#cau-hoi">Câu hỏi thường gặp</a><a href="#brief">Liên hệ</a></div><div><span class="footer-label">Thông tin</span><a href="./privacy.html">Chính sách bảo mật</a></div></div>
     </div>
     <div class="container footer-bottom"><p>© <span data-year>2026</span> Mở Web Studio</p><p>Thiết kế và phát triển với sự minh bạch.</p></div>
   </footer>

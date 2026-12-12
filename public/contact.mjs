@@ -1,4 +1,4 @@
-import { renderStudioContact } from "./contact-utils.mjs?v=4";
+import { copyPhoneNumber, renderStudioContact } from "./contact-utils.mjs?v=5";
 
 for (const container of document.querySelectorAll("[data-studio-contact]")) {
   renderStudioContact(container);
@@ -42,16 +42,18 @@ contactDialog?.addEventListener("click", (event) => {
 document.addEventListener("click", async (event) => {
   const button = event.target instanceof Element ? event.target.closest("[data-copy-phone]") : null;
   if (!(button instanceof HTMLButtonElement)) return;
-  const rawPhone = button.dataset.copyPhone?.trim();
-  if (!rawPhone || !navigator.clipboard?.writeText) return;
-  const originalLabel = button.textContent;
-  try {
-    await navigator.clipboard.writeText(rawPhone);
-    button.textContent = button.classList.contains("contact-copy-pill") ? "Đã chép ✓" : "Đã sao chép số Zalo / điện thoại ✓";
-    window.setTimeout(() => {
-      button.textContent = originalLabel;
-    }, 2200);
-  } catch {
-    button.textContent = `Số liên hệ: ${rawPhone}`;
-  }
+
+  const status = button.closest(".contact-card")?.querySelector("[data-copy-phone-status]")
+    ?? button.closest("[data-studio-contact]")?.querySelector("[data-copy-phone-status]");
+  if (!(status instanceof HTMLElement)) return;
+
+  const phone = button.dataset.copyPhone ?? "";
+  const result = await copyPhoneNumber(phone);
+  const messages = {
+    copied: "Đã sao chép số điện thoại.",
+    unavailable: `Trình duyệt không hỗ trợ sao chép tự động. Số điện thoại: ${phone} — hãy sao chép thủ công.`,
+    failed: `Không thể sao chép tự động. Số điện thoại: ${phone} — hãy sao chép thủ công.`,
+    invalid: "Không thể sao chép vì số điện thoại chưa đúng định dạng."
+  };
+  status.textContent = messages[result];
 });

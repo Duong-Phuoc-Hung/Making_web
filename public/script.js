@@ -166,7 +166,19 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
       stopGlide();
       return;
     }
-    workCarousel.scrollLeft += glideVelocity;
+
+    const maxScrollLeft = Math.max(0, workCarousel.scrollWidth - workCarousel.clientWidth);
+    const previousScrollLeft = workCarousel.scrollLeft;
+    workCarousel.scrollLeft = Math.min(maxScrollLeft, Math.max(0, previousScrollLeft + glideVelocity));
+    const didScroll = Math.abs(workCarousel.scrollLeft - previousScrollLeft) >= 0.5;
+    const reachedScrollBoundary = (glideVelocity < 0 && workCarousel.scrollLeft <= 0)
+      || (glideVelocity > 0 && workCarousel.scrollLeft >= maxScrollLeft);
+
+    // Stop instead of scheduling frames forever when the browser clamps scrollLeft at an edge.
+    if (!didScroll || reachedScrollBoundary) {
+      stopGlide();
+      return;
+    }
     glideFrameId = window.requestAnimationFrame(stepGlide);
   };
 

@@ -112,14 +112,90 @@ function mountShowroom() {
 
   let activeViewport = "desktop";
   let isComparing = false;
+  const frameTimeouts = new WeakMap();
+  const previewFrames = [primaryFrame, secondaryFrame];
+
+  const cancelFrameTimeout = (frame) => {
+    const timeoutId = frameTimeouts.get(frame);
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+      frameTimeouts.delete(frame);
+    }
+  };
+
+  const armFrameTimeout = (frame) => {
+    cancelFrameTimeout(frame);
+    const conceptId = frame.dataset.previewConcept;
+    if (frame.dataset.previewNearViewport !== "true" || frame.dataset.previewState !== "loading" || !getDesignConcept(conceptId)) return;
+
+    const timeoutId = setTimeout(() => {
+      if (frame.dataset.previewState !== "loading" || frame.dataset.previewConcept !== conceptId) return;
+      frame.dataset.previewState = "timeout";
+      frameTimeouts.delete(frame);
+      updateStatus();
+    }, 10000);
+    frameTimeouts.set(frame, timeoutId);
+  };
+
+  const isNearViewport = (frame) => {
+    if (typeof window === "undefined" || typeof frame.getBoundingClientRect !== "function") return false;
+    const bounds = frame.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement?.clientHeight || 0;
+    return bounds.bottom >= -256 && bounds.top <= viewportHeight + 256;
+  };
+
+  const markFrameNearViewport = (frame) => {
+    frame.dataset.previewNearViewport = "true";
+    armFrameTimeout(frame);
+  };
+
+  if (typeof IntersectionObserver === "function") {
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && previewFrames.includes(entry.target)) markFrameNearViewport(entry.target);
+      }
+    }, { rootMargin: "240px 0px" });
+    for (const frame of previewFrames) visibilityObserver.observe(frame);
+  } else if (typeof window !== "undefined") {
+    // Keep the timeout useful on older browsers without starting it for an offscreen lazy iframe.
+    const scanPreviewVisibility = () => {
+      for (const frame of previewFrames) {
+        if (frame.dataset.previewNearViewport !== "true" && isNearViewport(frame)) markFrameNearViewport(frame);
+      }
+    };
+    window.addEventListener("scroll", scanPreviewVisibility, { passive: true });
+    window.addEventListener("resize", scanPreviewVisibility, { passive: true });
+    scanPreviewVisibility();
+  }
+
+  const hasLoadedExpectedDocument = (frame, concept) => {
+    try {
+      const expectedUrl = new URL(concept.href, document.baseURI);
+      const loadedDocument = frame.contentDocument;
+      return loadedDocument?.readyState === "complete" && loadedDocument.URL === expectedUrl.href;
+    } catch {
+      // Cross-origin or incomplete documents must never be treated as a successful preview.
+      return false;
+    }
+  };
 
   const setPreview = (conceptId, frame, nameElement, openLink, cardElement) => {
     const concept = getDesignConcept(conceptId);
     if (!concept) return null;
 
-    // Fixed catalog paths are the only allowed iframe and full-page destinations.
-    if (frame.getAttribute("src") !== concept.href) frame.setAttribute("src", concept.href);
-    frame.title = `Preview trực tiếp website concept ${concept.name}`;
+    const currentSource = frame.getAttribute("src");
+    if (currentSource !== concept.href || frame.dataset.previewConcept !== concept.id) {
+      cancelFrameTimeout(frame);
+      frame.dataset.previewState = "loading";
+      frame.dataset.previewConcept = concept.id;
+      armFrameTimeout(frame);
+      if (currentSource !== concept.href) frame.setAttribute("src", concept.href);
+    }
+    if (hasLoadedExpectedDocument(frame, concept)) {
+      cancelFrameTimeout(frame);
+      frame.dataset.previewState = "loaded";
+    }
+    frame.title = `Preview concept ${concept.name}`;
     nameElement.textContent = concept.name;
     openLink.href = concept.href;
     openLink.setAttribute("aria-label", `Mở toàn trang concept ${concept.name} trong tab mới`);
@@ -132,10 +208,37 @@ function mountShowroom() {
     const secondary = getDesignConcept(secondarySelect.value);
     if (!primary) return;
 
-    const viewportName = VIEWPORTS[activeViewport];
-    status.textContent = isComparing && secondary
-      ? `Đang so sánh ${primary.name} với ${secondary.name} trên chế độ ${viewportName}.`
-      : `Preview trực tiếp ${primary.name} trên chế độ ${viewportName}.`;
+    const describeFrame = (concept, frame) => {
+      const state = frame.dataset.previewState || "loading";
+      if (state === "error") {
+        return `Không xác nhận được trạng thái preview concept ${concept.name}; hãy dùng nút Mở toàn trang.`;
+      }
+      if (state === "timeout") {
+        return `Preview concept ${concept.name} chưa phát tín hiệu tải trong thời gian chờ; hãy dùng nút Mở toàn trang.`;
+      }
+      if (state === "loaded") {
+        return `Preview concept ${concept.name} đã phát tín hiệu tải. Nếu nội dung trống, hãy mở toàn trang.`;
+      }
+      return `Đang tải preview concept ${concept.name}.`;
+    };
+
+    const details = isComparing && secondary
+      ? `${describeFrame(primary, primaryFrame)} ${describeFrame(secondary, secondaryFrame)}`
+      : describeFrame(primary, primaryFrame);
+    status.textContent = `${details} Chế độ ${VIEWPORTS[activeViewport]}.`;
+  };
+
+  const setFrameState = (frame, state) => {
+    cancelFrameTimeout(frame);
+    frame.dataset.previewState = state;
+    updateStatus();
+  };
+
+  const handleFrameLoad = (frame) => {
+    const concept = getDesignConcept(frame.dataset.previewConcept);
+    if (!concept || frame.getAttribute("src") !== concept.href) return;
+    if (frame.contentDocument && !hasLoadedExpectedDocument(frame, concept)) return;
+    setFrameState(frame, "loaded");
   };
 
   const setViewport = (viewport) => {
@@ -190,6 +293,11 @@ function mountShowroom() {
     return true;
   };
 
+  primaryFrame.addEventListener("load", () => handleFrameLoad(primaryFrame));
+  primaryFrame.addEventListener("error", () => setFrameState(primaryFrame, "error"));
+  secondaryFrame.addEventListener("load", () => handleFrameLoad(secondaryFrame));
+  secondaryFrame.addEventListener("error", () => setFrameState(secondaryFrame, "error"));
+
   const initialPrimary = getDesignConcept(primarySelect.value) ?? DESIGN_CONCEPTS.interior;
   const initialSecondary = getDesignConcept(secondarySelect.value) ?? DESIGN_CONCEPTS.store;
   primarySelect.value = initialPrimary.id;
@@ -199,7 +307,7 @@ function mountShowroom() {
   secondaryOpen.href = initialSecondary.href;
   secondaryOpen.setAttribute("aria-label", `Mở toàn trang concept ${initialSecondary.name} trong tab mới`);
   secondaryCard.dataset.conceptId = initialSecondary.id;
-  secondaryFrame.title = `Preview trực tiếp website concept ${initialSecondary.name}`;
+  secondaryFrame.title = `Preview concept ${initialSecondary.name}`;
   // Leave the second document unloaded until the visitor explicitly enables comparison.
   setViewport(Object.hasOwn(VIEWPORTS, root.dataset.viewport) ? root.dataset.viewport : "desktop");
   viewportGrid.dataset.comparing = "false";

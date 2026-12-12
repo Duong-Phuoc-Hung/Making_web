@@ -71,17 +71,49 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
     }
   }
 
+  const timers = new Map();
+  const observers = [];
+  let nextTimerId = 1;
+  class MockIntersectionObserver {
+    constructor(callback, options) {
+      this.callback = callback;
+      this.options = options;
+      this.targets = new Set();
+      observers.push(this);
+    }
+
+    observe(target) {
+      this.targets.add(target);
+    }
+
+    notify(target, isIntersecting = true) {
+      assert.ok(this.targets.has(target), "only observed frames should produce visibility events");
+      this.callback([{ target, isIntersecting }], this);
+    }
+  }
+
   const globalNames = [
     "document",
     "HTMLElement",
     "HTMLSelectElement",
     "HTMLIFrameElement",
     "HTMLAnchorElement",
-    "HTMLButtonElement"
+    "HTMLButtonElement",
+    "IntersectionObserver",
+    "setTimeout",
+    "clearTimeout"
   ];
   const originalGlobals = new Map(globalNames.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
 
   try {
+    globalThis.IntersectionObserver = MockIntersectionObserver;
+    globalThis.setTimeout = (callback, delay) => {
+      const timerId = nextTimerId++;
+      timers.set(timerId, { callback, delay });
+      return timerId;
+    };
+    globalThis.clearTimeout = (timerId) => timers.delete(timerId);
+
     const root = new MockElement({ dataset: { viewport: "desktop" } });
     const primarySelect = new MockElement({ value: "interior" });
     const secondarySelect = new MockElement({ value: "store" });
@@ -145,6 +177,7 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
     globalThis.HTMLAnchorElement = MockElement;
     globalThis.HTMLButtonElement = MockElement;
     globalThis.document = {
+      baseURI: "https://studio.example/",
       querySelector(selector) {
         if (selector === "[data-showroom]") return root;
         if (selector === "#contact-showroom-summary") return contactSummary;
@@ -155,6 +188,16 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
     await import("../public/showroom.mjs?dom-test=1");
     assert.equal(root.dataset.ready, "true");
     assert.equal(primaryFrame.getAttribute("src"), "./demos/interior.html");
+    assert.match(status.textContent, /Đang tải preview concept FORME/);
+    assert.equal(observers.length, 1);
+    assert.equal(observers[0].options.rootMargin, "240px 0px");
+    assert.equal(timers.size, 0, "lazy frames must not start a timeout while still offscreen");
+    observers[0].notify(primaryFrame);
+    assert.deepEqual([...timers.values()].map(({ delay }) => delay), [10000]);
+    primaryFrame.dispatchEvent(new Event("load"));
+    assert.equal(timers.size, 0, "load should cancel the watchdog");
+    assert.match(status.textContent, /Preview concept FORME đã phát tín hiệu tải/);
+    assert.match(status.textContent, /Nếu nội dung trống, hãy mở toàn trang/);
     assert.equal(secondaryFrame.getAttribute("src"), null, "comparison must stay unloaded until enabled");
     assert.equal(secondarySelect.disabled, true);
     assert.ok(visibleControls.every((control) => control.hidden === false));
@@ -171,15 +214,36 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
     assert.equal(secondarySelect.disabled, false);
     assert.equal(secondaryCard.hidden, false);
     assert.equal(secondaryFrame.getAttribute("src"), "./demos/store.html");
+    assert.equal(timers.size, 0, "the hidden comparison frame must not start a watchdog");
+    observers[0].notify(secondaryFrame);
+    const [secondaryTimerId, secondaryTimer] = [...timers.entries()][0];
+    assert.equal(secondaryTimer.delay, 10000);
+    timers.delete(secondaryTimerId);
+    secondaryTimer.callback();
+    assert.equal(timers.size, 0);
+    assert.match(status.textContent, /chưa phát tín hiệu tải trong thời gian chờ/);
+    secondaryFrame.dispatchEvent(new Event("load"));
+    assert.match(status.textContent, /Preview concept LÁ & HẠT đã phát tín hiệu tải/);
 
     secondarySelect.value = "restaurant";
     secondarySelect.dispatchEvent(new Event("change"));
     assert.equal(secondaryFrame.getAttribute("src"), "./demos/restaurant.html");
     assert.equal(secondaryOpen.href, "./demos/restaurant.html");
+    assert.equal(timers.size, 1, "changing a visible frame should start a fresh watchdog");
+    secondaryFrame.dispatchEvent(new Event("error"));
+    assert.equal(timers.size, 0, "error should cancel the watchdog");
+    assert.match(status.textContent, /Không xác nhận được trạng thái preview concept BẾP MÙA/);
 
     primarySelect.value = "restaurant";
     primarySelect.dispatchEvent(new Event("change"));
     assert.equal(primaryFrame.getAttribute("src"), "./demos/restaurant.html");
+    assert.equal(timers.size, 2, "reselection while comparing should arm a watchdog for each visible frame");
+    primaryFrame.contentDocument = { readyState: "complete", URL: "https://studio.example/demos/interior.html" };
+    primaryFrame.dispatchEvent(new Event("load"));
+    assert.equal(timers.size, 2, "a late load from the previous concept must not cancel the current watchdog");
+    primaryFrame.contentDocument = { readyState: "complete", URL: "https://studio.example/demos/restaurant.html" };
+    primaryFrame.dispatchEvent(new Event("load"));
+    assert.equal(timers.size, 1, "the matching primary load should cancel only its own watchdog");
     assert.notEqual(secondarySelect.value, primarySelect.value, "comparison must keep two distinct concepts");
 
     industrySelect.value = "food";
@@ -192,6 +256,7 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
     assert.match(contactLink.dataset.contactContext, /trưng bày sản phẩm hoặc menu/);
     assert.equal(contactSummary.hidden, false);
     assert.match(contactSummary.textContent, /BẾP MÙA/);
+    secondaryFrame.dispatchEvent(new Event("load"));
 
     industrySelect.value = "__proto__";
     recommendButton.dispatchEvent(new Event("click"));
