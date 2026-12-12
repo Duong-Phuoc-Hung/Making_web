@@ -20,9 +20,12 @@ for (const link of document.querySelectorAll('a[href="#brief"]:not([data-plan-se
     if (!(contactDialog instanceof HTMLDialogElement) || typeof contactDialog.showModal !== "function") return;
     if (contactDescription instanceof HTMLElement) {
       const planName = link.dataset.contactPlan?.trim();
-      contactDescription.textContent = planName
-        ? `Bạn đang quan tâm gói ${planName}. ${defaultContactDescription}`
-        : defaultContactDescription;
+      const contactContext = link.dataset.contactContext?.trim().slice(0, 220);
+      const contextLines = [];
+      if (planName) contextLines.push(`Bạn đang quan tâm gói ${planName}.`);
+      if (contactContext) contextLines.push(`Bạn đã chọn: ${contactContext}.`);
+      contextLines.push(defaultContactDescription);
+      contactDescription.textContent = contextLines.join(" ");
     }
     event.preventDefault();
     contactDialog.showModal();

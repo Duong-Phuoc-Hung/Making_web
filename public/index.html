@@ -11,10 +11,11 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   <script src="./script.js?v=8" defer></script>
-  <script type="module" src="./design-atlas.mjs?v=1"></script>
-  <script type="module" src="./contact.mjs?v=8"></script>
+  <script type="module" src="./design-atlas.mjs?v=2"></script>
+  <script type="module" src="./showroom.mjs?v=1"></script>
+  <script type="module" src="./contact.mjs?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -48,7 +49,7 @@
           <h1 id="hero-title">Website của bạn <span class="title-accent">không nên mặc đồng phục.</span></h1>
           <p class="hero-lead">Thử sáu ngôn ngữ thiết kế bằng một cú chạm. Chọn hướng hợp với thương hiệu, xem concept thực tế, rồi đi sâu vào mẫu.</p>
           <div class="hero-actions">
-            <a class="button button-accent" href="#design-lab">Mở Design Atlas <span aria-hidden="true">↗</span></a>
+            <a class="button button-accent" href="#showroom">Trải nghiệm website thật <span aria-hidden="true">↗</span></a>
             <a class="button button-ghost" href="#brief">Trao đổi về website <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="hero-metrics" aria-label="Điểm nổi bật dịch vụ">
@@ -136,13 +137,123 @@
         <div class="section-heading work-heading">
           <div><p class="eyebrow">02 / Hướng thiết kế</p><h2 id="work-title">Mỗi ngành nghề,<br><span class="text-muted">một ngôn ngữ riêng.</span></h2></div>
           <div class="work-heading-side">
-            <p class="section-intro">Sáu concept, sáu ngôn ngữ hình ảnh riêng — từ cửa hàng biên tập đến trải nghiệm SaaS. Lướt ngang, rê chuột hoặc dùng nút điều hướng để khám phá.</p>
+            <p class="section-intro">Mở preview trực tiếp, đổi kích thước màn hình, so sánh hai concept và dùng gợi ý ngành nghề trước khi liên hệ.</p>
             <div class="carousel-controls" aria-label="Điều hướng danh sách mẫu thiết kế">
               <button class="carousel-btn" type="button" data-work-scroll="prev" aria-label="Xem mẫu trước">←</button>
               <button class="carousel-btn" type="button" data-work-scroll="next" aria-label="Xem mẫu tiếp theo">→</button>
             </div>
           </div>
         </div>
+        <section class="showroom" id="showroom" data-showroom data-viewport="desktop" aria-labelledby="showroom-title">
+          <div class="showroom-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW / 06 CONCEPT</p>
+              <h3 id="showroom-title">Xem website thật.<br><span class="text-muted">Thử trên đúng màn hình.</span></h3>
+              <p>Đổi thiết bị, đặt hai concept cạnh nhau, rồi mở trang mẫu đầy đủ nếu muốn xem sâu hơn.</p>
+            </div>
+            <span class="showroom-live-badge"><span aria-hidden="true"></span> PREVIEW TRỰC TIẾP</span>
+          </div>
+
+          <div class="showroom-controls" data-showroom-controls hidden>
+            <div class="showroom-control-field">
+              <label for="showroom-primary-select">Concept đang xem</label>
+              <select id="showroom-primary-select" data-showroom-primary>
+                <option value="interior" selected>FORME · Nội thất</option>
+                <option value="store">LÁ &amp; HẠT · Cửa hàng</option>
+                <option value="wellness">AN YÊN · Wellness</option>
+                <option value="cafe">NÂU · Cà phê</option>
+                <option value="saas">KHOÁI FLOW · SaaS</option>
+                <option value="restaurant">BẾP MÙA · Nhà hàng</option>
+              </select>
+            </div>
+            <div class="showroom-control-field">
+              <span class="showroom-control-label" id="showroom-viewport-label">Kích thước xem</span>
+              <div class="showroom-viewport-controls" role="group" aria-labelledby="showroom-viewport-label">
+                <button type="button" data-showroom-viewport="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" data-showroom-viewport="tablet" aria-pressed="false">Tablet</button>
+                <button type="button" data-showroom-viewport="mobile" aria-pressed="false">Mobile</button>
+              </div>
+            </div>
+            <button class="showroom-compare-toggle" type="button" data-showroom-compare aria-pressed="false" aria-controls="showroom-secondary-panel showroom-secondary-control">
+              <span aria-hidden="true">⇆</span> So sánh 2 mẫu
+            </button>
+          </div>
+
+          <div class="showroom-secondary-control" id="showroom-secondary-control" data-showroom-controls hidden>
+            <label for="showroom-secondary-select">So sánh với</label>
+            <select id="showroom-secondary-select" data-showroom-secondary disabled>
+              <option value="interior">FORME · Nội thất</option>
+              <option value="store" selected>LÁ &amp; HẠT · Cửa hàng</option>
+              <option value="wellness">AN YÊN · Wellness</option>
+              <option value="cafe">NÂU · Cà phê</option>
+              <option value="saas">KHOÁI FLOW · SaaS</option>
+              <option value="restaurant">BẾP MÙA · Nhà hàng</option>
+            </select>
+          </div>
+
+          <div class="showroom-preview-grid" data-showroom-preview-grid data-viewport="desktop">
+            <article class="showroom-preview-card" data-showroom-card="primary" aria-labelledby="showroom-primary-heading">
+              <div class="showroom-preview-heading">
+                <h4 id="showroom-primary-heading" data-showroom-name="primary">FORME</h4>
+                <a href="./demos/interior.html" data-showroom-open="primary" target="_blank" rel="noopener noreferrer">Mở toàn trang <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="showroom-frame-window">
+                <iframe class="showroom-frame" data-showroom-frame="primary" src="./demos/interior.html" title="Preview trực tiếp website concept FORME nội thất" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+              </div>
+            </article>
+            <article class="showroom-preview-card showroom-preview-card--secondary" id="showroom-secondary-panel" data-showroom-card="secondary" aria-labelledby="showroom-secondary-heading" hidden>
+              <div class="showroom-preview-heading">
+                <h4 id="showroom-secondary-heading" data-showroom-name="secondary">LÁ &amp; HẠT</h4>
+                <a href="./demos/store.html" data-showroom-open="secondary" target="_blank" rel="noopener noreferrer">Mở toàn trang <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="showroom-frame-window">
+                <iframe class="showroom-frame" data-showroom-frame="secondary" title="Preview trực tiếp website concept LÁ &amp; HẠT" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+              </div>
+            </article>
+          </div>
+          <p class="showroom-status" id="showroom-status" role="status" aria-live="polite" aria-atomic="true">Preview trực tiếp FORME trên chế độ Desktop.</p>
+
+          <section class="showroom-finder showroom-controls" data-showroom-controls aria-labelledby="showroom-finder-title" hidden>
+            <div class="showroom-finder-copy">
+              <p class="eyebrow">TÌM HƯỚNG BẮT ĐẦU</p>
+              <h4 id="showroom-finder-title">Chưa biết chọn mẫu nào?</h4>
+              <p>Chọn ngành và mục tiêu; bộ lọc sẽ ghép với concept gần nhất trong thư viện hiện có.</p>
+            </div>
+            <div class="showroom-finder-controls">
+              <div class="showroom-control-field">
+                <label for="showroom-industry">Ngành nghề</label>
+                <select id="showroom-industry" data-showroom-industry>
+                  <option value="home">Nội thất &amp; kiến trúc</option>
+                  <option value="retail">Bán lẻ &amp; cửa hàng</option>
+                  <option value="wellness">Wellness &amp; chăm sóc</option>
+                  <option value="food">Ẩm thực &amp; đồ uống</option>
+                  <option value="technology">Công nghệ &amp; SaaS</option>
+                  <option value="other">Ngành khác / chưa rõ</option>
+                </select>
+              </div>
+              <div class="showroom-control-field">
+                <label for="showroom-goal">Mục tiêu website</label>
+                <select id="showroom-goal" data-showroom-goal>
+                  <option value="brand">Xây nhận diện thương hiệu</option>
+                  <option value="products">Trưng bày sản phẩm / menu</option>
+                  <option value="contact">Giới thiệu dịch vụ &amp; tạo liên hệ</option>
+                  <option value="solution">Giải thích sản phẩm / quy trình</option>
+                </select>
+              </div>
+              <button class="button button-dark" type="button" data-showroom-recommend>Tìm concept phù hợp <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="showroom-recommendation" data-showroom-recommendation hidden>
+              <div>
+                <p class="showroom-recommendation-label">GỢI Ý TỪ THƯ VIỆN MẪU</p>
+                <p class="showroom-recommendation-text" data-showroom-recommendation-text></p>
+                <p class="showroom-recommendation-note">Đây là gợi ý theo các concept đang có, không phải kết quả AI hay cam kết về hiệu quả kinh doanh.</p>
+              </div>
+              <a class="button button-accent" href="#brief" data-showroom-contact>Trao đổi về lựa chọn này <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="showroom-finder-status visually-hidden" data-showroom-finder-status role="status" aria-live="polite" aria-atomic="true"></p>
+          </section>
+        </section>
+
         <div class="work-carousel" id="work-carousel" tabindex="0" aria-label="Danh sách 6 mẫu thiết kế website, có thể lướt ngang">
           <article class="work-card work-card--portrait">
             <a class="work-visual" href="./demos/interior.html" aria-label="Xem website mẫu Không gian nội thất">
@@ -307,6 +418,7 @@
             <button type="button" class="contact-copy-pill" data-copy-phone="0818756569">Sao chép</button>
           </div>
           <p class="contact-selected-plan" id="contact-selected-plan" data-selected-plan hidden></p>
+          <p class="contact-showroom-summary" id="contact-showroom-summary" hidden></p>
           <div class="contact-card-actions">
             <a class="button button-dark" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer">Nhắn Zalo <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="tel:0818756569">Gọi điện <span aria-hidden="true">↗</span></a>

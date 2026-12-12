@@ -292,16 +292,21 @@ test("privacy page describes the current no-form, static-site behavior", () => {
   assert.doesNotMatch(privacy, /Netlify Forms|form hiện chưa kết nối/i);
 });
 
-test("Netlify continues to publish only public files with security headers", () => {
-  const config = fs.readFileSync(path.join(projectRoot, "netlify.toml"), "utf8");
-  assert.match(config, /publish\s*=\s*"public"/);
-  assert.match(config, /X-Content-Type-Options\s*=\s*"nosniff"/);
-  assert.match(config, /X-Frame-Options\s*=\s*"DENY"/);
-  assert.match(config, /Content-Security-Policy\s*=\s*"default-src 'self'/);
+test("Vercel and Netlify retain security headers and allow same-origin previews only", () => {
+  const netlify = fs.readFileSync(path.join(projectRoot, "netlify.toml"), "utf8");
+  const vercel = fs.readFileSync(path.join(projectRoot, "vercel.json"), "utf8");
+  assert.match(netlify, /publish\s*=\s*"public"/);
+  for (const [name, config] of [["Netlify", netlify], ["Vercel", vercel]]) {
+    assert.match(config, /X-Content-Type-Options[^\n]*nosniff/);
+    assert.match(config, /X-Frame-Options[^\n]*SAMEORIGIN/);
+    assert.match(config, /frame-ancestors 'self'/);
+    assert.doesNotMatch(config, /frame-ancestors 'none'/, `${name} must allow the local showroom to embed demos`);
+    assert.doesNotMatch(config, /frame-ancestors[^;]*https?:\/\//, `${name} must not allow third-party embedding origins`);
+  }
 });
 
 test("only the small site/contact scripts are present and syntax-valid", () => {
-  for (const relativePath of ["script.js", "design-atlas.mjs", "contact.mjs", "contact-utils.mjs"]) {
+  for (const relativePath of ["script.js", "design-atlas.mjs", "showroom.mjs", "contact.mjs", "contact-utils.mjs"]) {
     const scriptPath = path.join(publicRoot, relativePath);
     const script = fs.readFileSync(scriptPath, "utf8");
     const result = spawnSync(process.execPath, ["--check", scriptPath], { encoding: "utf8" });
