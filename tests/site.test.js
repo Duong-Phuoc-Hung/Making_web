@@ -202,10 +202,17 @@ test("homepage uses a service-first message and a varied concept portfolio", () 
   assert.match(styles, /\.scroll-progress\s*\{/);
   assert.match(styles, /\.work-swatches\s*\{/);
   assert.match(styles, /\.footer-wordmark\s*\{/);
+  assert.match(styles, /\.studio-cursor\s*\{/);
+  assert.match(styles, /\.service-preview-lens\s*\{/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
   assert.match(html, /class="studio-marquee"/);
   assert.match(html, /data-scroll-progress/);
   assert.match(html, /data-reveal/);
+  assert.match(html, /data-magnetic/);
+  assert.match(html, /data-tilt/);
+  assert.match(html, /data-studio-cursor/);
+  assert.match(html, /data-service-lens/);
+  assert.doesNotMatch(html, /\bstyle="/i, "strict CSP style-src 'self' requires zero inline style attributes in index.html");
   assert.doesNotMatch(html, /<iframe\b|id="showroom"/, "homepage should stay pure editorial without embedded iframe showroom clutter");
   assert.match(styles, /\.work-card, \.work-card--portrait[^\{]*\{[^}]*background:\s*var\(--white\)/s);
   assert.match(styles, /\.work-carousel\s*\{[^}]*align-items:\s*flex-start/s);
