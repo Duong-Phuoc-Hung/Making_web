@@ -123,14 +123,20 @@ for (const card of planSelectionCards) {
 const workCarousel = document.querySelector("#work-carousel");
 const workPrevButton = document.querySelector('[data-work-scroll="prev"]');
 const workNextButton = document.querySelector('[data-work-scroll="next"]');
+const workProgressBar = document.querySelector("[data-carousel-progress]");
 
 if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonElement && workNextButton instanceof HTMLButtonElement) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const updateCarouselButtons = () => {
-    const maxScrollLeft = Math.max(0, workCarousel.scrollWidth - workCarousel.clientWidth - 4);
+    const scrollableWidth = Math.max(0, workCarousel.scrollWidth - workCarousel.clientWidth);
+    const maxScrollLeft = Math.max(0, scrollableWidth - 4);
     workPrevButton.disabled = workCarousel.scrollLeft <= 4;
     workNextButton.disabled = workCarousel.scrollLeft >= maxScrollLeft;
+    if (workProgressBar instanceof HTMLElement) {
+      const progress = scrollableWidth > 0 ? Math.min(1, Math.max(0, workCarousel.scrollLeft / scrollableWidth)) : 1;
+      workProgressBar.style.transform = `scaleX(${Math.max(0.16, progress).toFixed(4)})`;
+    }
   };
 
   const scrollByCard = (direction) => {
@@ -207,4 +213,19 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
 
   workCarousel.addEventListener("pointerleave", stopGlide);
   workCarousel.addEventListener("pointerdown", stopGlide);
+
+  if (hoverPointer.matches && !reducedMotion.matches) {
+    for (const card of workCarousel.querySelectorAll(".work-card")) {
+      if (!(card instanceof HTMLElement)) continue;
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      }, { passive: true });
+    }
+  }
 }

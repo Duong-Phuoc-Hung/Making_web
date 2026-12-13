@@ -297,3 +297,221 @@ test("preview frames stay local, scriptless, and cannot be used for third-party 
   assert.match(contactController, /contactDescription\.textContent\s*=\s*contextLines\.join\(" "\)/);
   assert.doesNotMatch(contactController, /innerHTML|insertAdjacentHTML/);
 });
+
+test("cinema showroom dock, stepper, keyboard navigation, and gallery cards stay synchronized and reject invalid IDs", async () => {
+  class MockClassList {
+    constructor() {
+      this.values = new Set();
+    }
+    toggle(name, force) {
+      if (force) this.values.add(name);
+      else this.values.delete(name);
+    }
+    contains(name) {
+      return this.values.has(name);
+    }
+  }
+
+  class MockElement extends EventTarget {
+    constructor({ dataset = {}, value = "", hidden = false, disabled = false, attributes = {} } = {}) {
+      super();
+      this.dataset = dataset;
+      this.value = value;
+      this.hidden = hidden;
+      this.disabled = disabled;
+      this.attributes = { ...attributes };
+      this.textContent = "";
+      this.title = "";
+      this.href = "";
+      this.elements = new Map();
+      this.groups = new Map();
+      this.classList = new MockClassList();
+      this.focused = false;
+      this.scrolledIntoView = 0;
+    }
+
+    querySelector(selector) {
+      return this.elements.get(selector) ?? null;
+    }
+
+    querySelectorAll(selector) {
+      return this.groups.get(selector) ?? [];
+    }
+
+    getAttribute(name) {
+      return Object.hasOwn(this.attributes, name) ? this.attributes[name] : null;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+      if (name === "hidden") this.hidden = true;
+      if (name === "disabled") this.disabled = true;
+    }
+
+    removeAttribute(name) {
+      delete this.attributes[name];
+      if (name === "hidden") this.hidden = false;
+      if (name === "disabled") this.disabled = false;
+      if (name === "data-contact-context") delete this.dataset.contactContext;
+    }
+
+    focus() {
+      this.focused = true;
+    }
+
+    scrollIntoView() {
+      this.scrolledIntoView += 1;
+    }
+  }
+
+  const globalNames = [
+    "document",
+    "HTMLElement",
+    "HTMLSelectElement",
+    "HTMLIFrameElement",
+    "HTMLAnchorElement",
+    "HTMLButtonElement"
+  ];
+  const originalGlobals = new Map(globalNames.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
+
+  try {
+    const concepts = ["interior", "store", "wellness", "cafe", "saas", "restaurant"];
+    const root = new MockElement({ dataset: { viewport: "desktop" } });
+    const primarySelect = new MockElement({ value: "interior" });
+    const secondarySelect = new MockElement({ value: "store" });
+    const viewportGrid = new MockElement();
+    const primaryFrame = new MockElement({ attributes: { src: "./demos/interior.html" } });
+    const secondaryFrame = new MockElement();
+    const primaryName = new MockElement();
+    const secondaryName = new MockElement();
+    const primaryOpen = new MockElement();
+    const secondaryOpen = new MockElement();
+    const primaryCard = new MockElement({ dataset: { conceptId: "interior" } });
+    const secondaryCard = new MockElement({ dataset: { conceptId: "store" }, hidden: true });
+    const compareControl = new MockElement({ attributes: { "aria-pressed": "false" } });
+    const secondaryControl = new MockElement({ hidden: true });
+    const status = new MockElement();
+    const industrySelect = new MockElement({ value: "home" });
+    const goalSelect = new MockElement({ value: "brand" });
+    const recommendButton = new MockElement();
+    const recommendationPanel = new MockElement({ hidden: true });
+    const recommendationText = new MockElement();
+    const finderStatus = new MockElement();
+    const contactLink = new MockElement();
+    const counter = new MockElement();
+    const primaryUrl = new MockElement();
+    const secondaryUrl = new MockElement();
+    const viewportButtons = ["desktop", "tablet", "mobile"].map((viewport, index) => new MockElement({
+      dataset: { showroomViewport: viewport },
+      attributes: { "aria-pressed": String(index === 0) }
+    }));
+    const dockTabs = concepts.map((id, index) => new MockElement({
+      dataset: { showroomTab: id },
+      attributes: { "aria-selected": String(index === 0) }
+    }));
+    const prevStep = new MockElement({ dataset: { showroomStep: "prev" } });
+    const nextStep = new MockElement({ dataset: { showroomStep: "next" } });
+    const visibleControls = [new MockElement({ hidden: true }), new MockElement({ hidden: true })];
+    const galleryCards = concepts.map((id) => new MockElement({ dataset: { conceptCard: id } }));
+    const galleryButtons = concepts.map((id) => new MockElement({ dataset: { loadConcept: id } }));
+    const forgedButton = new MockElement({ dataset: { loadConcept: "https://evil.example" } });
+
+    root.elements = new Map([
+      ["[data-showroom-primary]", primarySelect],
+      ["[data-showroom-secondary]", secondarySelect],
+      ["[data-showroom-preview-grid]", viewportGrid],
+      ['iframe[data-showroom-frame="primary"]', primaryFrame],
+      ['iframe[data-showroom-frame="secondary"]', secondaryFrame],
+      ['[data-showroom-name="primary"]', primaryName],
+      ['[data-showroom-name="secondary"]', secondaryName],
+      ['[data-showroom-open="primary"]', primaryOpen],
+      ['[data-showroom-open="secondary"]', secondaryOpen],
+      ['[data-showroom-card="primary"]', primaryCard],
+      ['[data-showroom-card="secondary"]', secondaryCard],
+      ["[data-showroom-compare]", compareControl],
+      ["#showroom-secondary-control", secondaryControl],
+      ["#showroom-status", status],
+      ["[data-showroom-industry]", industrySelect],
+      ["[data-showroom-goal]", goalSelect],
+      ["[data-showroom-recommend]", recommendButton],
+      ["[data-showroom-recommendation]", recommendationPanel],
+      ["[data-showroom-recommendation-text]", recommendationText],
+      ["[data-showroom-finder-status]", finderStatus],
+      ["[data-showroom-contact]", contactLink],
+      ["[data-showroom-counter]", counter],
+      ['[data-showroom-url="primary"]', primaryUrl],
+      ['[data-showroom-url="secondary"]', secondaryUrl]
+    ]);
+    root.groups = new Map([
+      ["button[data-showroom-viewport]", viewportButtons],
+      ["[data-showroom-controls]", visibleControls],
+      ["button[data-showroom-tab]", dockTabs],
+      ["button[data-showroom-step]", [prevStep, nextStep]]
+    ]);
+
+    globalThis.HTMLElement = MockElement;
+    globalThis.HTMLSelectElement = MockElement;
+    globalThis.HTMLIFrameElement = MockElement;
+    globalThis.HTMLAnchorElement = MockElement;
+    globalThis.HTMLButtonElement = MockElement;
+    globalThis.document = {
+      baseURI: "https://studio.example/",
+      querySelector(selector) {
+        if (selector === "[data-showroom]") return root;
+        return null;
+      },
+      querySelectorAll(selector) {
+        if (selector === "button[data-load-concept]") return [...galleryButtons, forgedButton];
+        if (selector === "[data-concept-card]") return galleryCards;
+        return [];
+      }
+    };
+
+    await import("../public/showroom.mjs?cinema-test=1");
+    assert.equal(root.dataset.activeConcept, "interior");
+    assert.equal(counter.textContent, "01 / 06");
+    assert.equal(primaryUrl.textContent, "concept / interior");
+    assert.equal(primaryCard.dataset.state, "loading");
+    assert.equal(galleryCards[0].classList.contains("is-active"), true);
+
+    primaryFrame.dispatchEvent(new Event("load"));
+    assert.equal(primaryCard.dataset.state, "loaded");
+
+    // Step backward wraps cleanly from 01 (interior) -> 06 (restaurant).
+    prevStep.dispatchEvent(new Event("click"));
+    assert.equal(root.dataset.activeConcept, "restaurant");
+    assert.equal(counter.textContent, "06 / 06");
+    assert.equal(primaryUrl.textContent, "concept / restaurant");
+    assert.equal(primaryFrame.getAttribute("src"), "./demos/restaurant.html");
+    assert.equal(dockTabs[5].attributes["aria-selected"], "true");
+    assert.equal(dockTabs[5].attributes.tabindex, "0");
+    assert.equal(dockTabs[0].attributes.tabindex, "-1");
+    assert.equal(galleryCards[5].classList.contains("is-active"), true);
+
+    // Keyboard ArrowLeft on tab 06 moves to tab 05 (saas) and focuses it.
+    const leftEvent = new Event("keydown", { cancelable: true });
+    leftEvent.key = "ArrowLeft";
+    dockTabs[5].dispatchEvent(leftEvent);
+    assert.equal(root.dataset.activeConcept, "saas");
+    assert.equal(counter.textContent, "05 / 06");
+    assert.equal(dockTabs[4].focused, true);
+
+    // Clicking "Xem trên sân khấu" on gallery card 04 (cafe) loads it and scrolls to stage.
+    galleryButtons[3].dispatchEvent(new Event("click"));
+    assert.equal(root.dataset.activeConcept, "cafe");
+    assert.equal(primaryFrame.getAttribute("src"), "./demos/cafe.html");
+    assert.equal(root.scrolledIntoView, 1);
+    assert.equal(galleryCards[3].classList.contains("is-active"), true);
+
+    // Forged concept IDs must be rejected without mutating the stage or iframe src.
+    forgedButton.dispatchEvent(new Event("click"));
+    assert.equal(root.dataset.activeConcept, "cafe");
+    assert.equal(primaryFrame.getAttribute("src"), "./demos/cafe.html");
+    assert.equal(root.scrolledIntoView, 1);
+  } finally {
+    for (const [name, descriptor] of originalGlobals) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  }
+});

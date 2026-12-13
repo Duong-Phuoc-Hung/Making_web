@@ -83,6 +83,17 @@ function mountShowroom() {
   const contactLink = root.querySelector("[data-showroom-contact]");
   const contactSummary = document.querySelector("#contact-showroom-summary");
   const controls = [...root.querySelectorAll("[data-showroom-controls]")];
+  const dockTabs = [...root.querySelectorAll("button[data-showroom-tab]")];
+  const stepButtons = [...root.querySelectorAll("button[data-showroom-step]")];
+  const counterElement = root.querySelector("[data-showroom-counter]");
+  const primaryUrlPill = root.querySelector('[data-showroom-url="primary"]');
+  const secondaryUrlPill = root.querySelector('[data-showroom-url="secondary"]');
+  const galleryStageButtons = typeof document.querySelectorAll === "function"
+    ? [...document.querySelectorAll("button[data-load-concept]")]
+    : [];
+  const galleryCards = typeof document.querySelectorAll === "function"
+    ? [...document.querySelectorAll("[data-concept-card]")]
+    : [];
 
   if (
     !(primarySelect instanceof HTMLSelectElement) ||
@@ -112,8 +123,39 @@ function mountShowroom() {
 
   let activeViewport = "desktop";
   let isComparing = false;
+  const conceptOrder = Object.keys(DESIGN_CONCEPTS);
   const frameTimeouts = new WeakMap();
   const previewFrames = [primaryFrame, secondaryFrame];
+  const cardByFrame = new WeakMap([
+    [primaryFrame, primaryCard],
+    [secondaryFrame, secondaryCard]
+  ]);
+
+  const syncCardState = (frame, state) => {
+    frame.dataset.previewState = state;
+    const card = cardByFrame.get(frame);
+    if (card instanceof HTMLElement) card.dataset.state = state;
+  };
+
+  const syncPrimaryChrome = (concept) => {
+    root.dataset.activeConcept = concept.id;
+    if (counterElement instanceof HTMLElement) {
+      counterElement.textContent = `${concept.index} / ${String(conceptOrder.length).padStart(2, "0")}`;
+    }
+    if (primaryUrlPill instanceof HTMLElement) {
+      primaryUrlPill.textContent = `concept / ${concept.id}`;
+    }
+    for (const tab of dockTabs) {
+      if (!(tab instanceof HTMLButtonElement)) continue;
+      const isSelected = tab.dataset.showroomTab === concept.id;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+    }
+    for (const card of galleryCards) {
+      if (!(card instanceof HTMLElement) || !card.classList) continue;
+      card.classList.toggle("is-active", card.dataset.conceptCard === concept.id);
+    }
+  };
 
   const cancelFrameTimeout = (frame) => {
     const timeoutId = frameTimeouts.get(frame);
@@ -130,7 +172,7 @@ function mountShowroom() {
 
     const timeoutId = setTimeout(() => {
       if (frame.dataset.previewState !== "loading" || frame.dataset.previewConcept !== conceptId) return;
-      frame.dataset.previewState = "timeout";
+      syncCardState(frame, "timeout");
       frameTimeouts.delete(frame);
       updateStatus();
     }, 10000);
@@ -186,20 +228,22 @@ function mountShowroom() {
     const currentSource = frame.getAttribute("src");
     if (currentSource !== concept.href || frame.dataset.previewConcept !== concept.id) {
       cancelFrameTimeout(frame);
-      frame.dataset.previewState = "loading";
+      syncCardState(frame, "loading");
       frame.dataset.previewConcept = concept.id;
       armFrameTimeout(frame);
       if (currentSource !== concept.href) frame.setAttribute("src", concept.href);
     }
     if (hasLoadedExpectedDocument(frame, concept)) {
       cancelFrameTimeout(frame);
-      frame.dataset.previewState = "loaded";
+      syncCardState(frame, "loaded");
     }
     frame.title = `Preview concept ${concept.name}`;
     nameElement.textContent = concept.name;
     openLink.href = concept.href;
     openLink.setAttribute("aria-label", `Mở toàn trang concept ${concept.name} trong tab mới`);
     cardElement.dataset.conceptId = concept.id;
+    if (frame === primaryFrame) syncPrimaryChrome(concept);
+    else if (secondaryUrlPill instanceof HTMLElement) secondaryUrlPill.textContent = `concept / ${concept.id}`;
     return concept;
   };
 
@@ -230,7 +274,7 @@ function mountShowroom() {
 
   const setFrameState = (frame, state) => {
     cancelFrameTimeout(frame);
-    frame.dataset.previewState = state;
+    syncCardState(frame, state);
     updateStatus();
   };
 
@@ -315,12 +359,65 @@ function mountShowroom() {
   secondaryControl.hidden = true;
   secondaryCard.hidden = true;
 
+  const selectPrimaryConcept = (conceptId, { scrollToStage = false } = {}) => {
+    const concept = getDesignConcept(conceptId);
+    if (!concept) return false;
+    clearRecommendation();
+    primarySelect.value = concept.id;
+    const updated = updatePrimary();
+    if (updated && isComparing && secondarySelect.value === primarySelect.value) updateSecondary();
+    if (updated && scrollToStage && typeof root.scrollIntoView === "function") {
+      const prefersReducedMotion = typeof window !== "undefined"
+        && typeof window.matchMedia === "function"
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+    }
+    return updated;
+  };
+
   primarySelect.addEventListener("change", () => {
     clearRecommendation();
     const updated = updatePrimary();
     if (updated && isComparing && secondarySelect.value === primarySelect.value) updateSecondary();
   });
   secondarySelect.addEventListener("change", updateSecondary);
+
+  for (const tab of dockTabs) {
+    if (!(tab instanceof HTMLButtonElement)) continue;
+    tab.addEventListener("click", () => selectPrimaryConcept(tab.dataset.showroomTab));
+    tab.addEventListener("keydown", (event) => {
+      const currentIndex = dockTabs.indexOf(tab);
+      if (currentIndex === -1) return;
+      let targetIndex = -1;
+      if (event.key === "ArrowRight") targetIndex = (currentIndex + 1) % dockTabs.length;
+      else if (event.key === "ArrowLeft") targetIndex = (currentIndex - 1 + dockTabs.length) % dockTabs.length;
+      else if (event.key === "Home") targetIndex = 0;
+      else if (event.key === "End") targetIndex = dockTabs.length - 1;
+      if (targetIndex === -1) return;
+      event.preventDefault();
+      const nextTab = dockTabs[targetIndex];
+      if (nextTab instanceof HTMLButtonElement) {
+        selectPrimaryConcept(nextTab.dataset.showroomTab);
+        if (typeof nextTab.focus === "function") nextTab.focus();
+      }
+    });
+  }
+
+  for (const button of stepButtons) {
+    if (!(button instanceof HTMLButtonElement)) continue;
+    button.addEventListener("click", () => {
+      const currentIndex = conceptOrder.indexOf(primarySelect.value);
+      const baseIndex = currentIndex === -1 ? 0 : currentIndex;
+      const delta = button.dataset.showroomStep === "prev" ? -1 : 1;
+      const nextId = conceptOrder[(baseIndex + delta + conceptOrder.length) % conceptOrder.length];
+      selectPrimaryConcept(nextId);
+    });
+  }
+
+  for (const button of galleryStageButtons) {
+    if (!(button instanceof HTMLButtonElement)) continue;
+    button.addEventListener("click", () => selectPrimaryConcept(button.dataset.loadConcept, { scrollToStage: true }));
+  }
 
   for (const button of viewportButtons) {
     if (!(button instanceof HTMLButtonElement)) continue;
