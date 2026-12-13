@@ -229,3 +229,64 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
     }
   }
 }
+
+/* --- Choreographed scroll progress, parallax & editorial reveals --- */
+const siteHeader = document.querySelector(".site-header");
+const scrollProgressBar = document.querySelector("[data-scroll-progress]");
+const parallaxTargets = [...document.querySelectorAll("[data-parallax]")].filter((node) => node instanceof HTMLElement);
+const revealTargets = [...document.querySelectorAll("[data-reveal]")].filter((node) => node instanceof HTMLElement);
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const desktopMotionQuery = window.matchMedia("(min-width: 960px)");
+
+let scrollTicking = false;
+const syncScrollChoreography = () => {
+  scrollTicking = false;
+  const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  if (siteHeader instanceof HTMLElement) {
+    siteHeader.classList.toggle("is-scrolled", scrollY > 18);
+  }
+  if (scrollProgressBar instanceof HTMLElement) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+    scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+  if (parallaxTargets.length > 0) {
+    const enableParallax = !motionQuery.matches && desktopMotionQuery.matches;
+    const clampedY = Math.min(scrollY, 900);
+    for (const target of parallaxTargets) {
+      if (!enableParallax) {
+        target.style.removeProperty("--parallax-y");
+        continue;
+      }
+      const speed = Number.parseFloat(target.dataset.parallax || "0");
+      if (Number.isFinite(speed)) {
+        target.style.setProperty("--parallax-y", `${(clampedY * speed).toFixed(1)}px`);
+      }
+    }
+  }
+};
+
+const requestScrollSync = () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  window.requestAnimationFrame(syncScrollChoreography);
+};
+
+window.addEventListener("scroll", requestScrollSync, { passive: true });
+window.addEventListener("resize", requestScrollSync, { passive: true });
+syncScrollChoreography();
+
+if (revealTargets.length > 0) {
+  if (motionQuery.matches || typeof IntersectionObserver !== "function") {
+    for (const target of revealTargets) target.classList.add("is-visible");
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    for (const target of revealTargets) revealObserver.observe(target);
+  }
+}

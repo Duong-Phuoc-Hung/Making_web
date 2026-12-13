@@ -198,8 +198,15 @@ test("homepage uses a service-first message and a varied concept portfolio", () 
   }
   assert.match(styles, /\.hero-mosaic\s*\{/);
   assert.match(styles, /\.concept-note\s*\{/);
-  assert.match(styles, /\.showroom-status\s*\{/);
+  assert.match(styles, /\.studio-marquee\s*\{/);
+  assert.match(styles, /\.scroll-progress\s*\{/);
+  assert.match(styles, /\.work-swatches\s*\{/);
+  assert.match(styles, /\.footer-wordmark\s*\{/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
+  assert.match(html, /class="studio-marquee"/);
+  assert.match(html, /data-scroll-progress/);
+  assert.match(html, /data-reveal/);
+  assert.doesNotMatch(html, /<iframe\b|id="showroom"/, "homepage should stay pure editorial without embedded iframe showroom clutter");
   assert.match(styles, /\.work-card, \.work-card--portrait[^\{]*\{[^}]*background:\s*var\(--white\)/s);
   assert.match(styles, /\.work-carousel\s*\{[^}]*align-items:\s*flex-start/s);
 });

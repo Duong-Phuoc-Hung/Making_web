@@ -272,21 +272,14 @@ test("showroom changes viewport, loads comparison on demand, and hands off a rec
   }
 });
 
-test("preview frames stay local, scriptless, and cannot be used for third-party embeds", () => {
+test("homepage stays free of embedded iframes while preserving strict framing headers and contact sanitization", () => {
   const html = readPublicFile("index.html");
   const vercel = JSON.parse(fs.readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
   const netlify = fs.readFileSync(path.join(projectRoot, "netlify.toml"), "utf8");
   const frames = [...html.matchAll(/<iframe\b[^>]*>/g)].map((match) => match[0]);
 
-  assert.equal(frames.length, 2, "showroom should provide primary and comparison frames");
-  for (const frame of frames) {
-    assert.match(frame, /sandbox="allow-same-origin"/, "the same-origin sandbox token preserves the demo's local CSS and image origin");
-    assert.doesNotMatch(frame, /sandbox="[^"]*(?:allow-scripts|allow-forms|allow-popups|allow-top-navigation)/, "preview frames must not run code, submit forms, open popups, or escape the parent");
-    assert.match(frame, /loading="lazy"/);
-    assert.doesNotMatch(frame, /src="https?:/i, "the iframe must not load a third-party origin");
-  }
-  assert.match(frames[0], /src="\.\/demos\/interior\.html"/);
-  assert.doesNotMatch(frames[1], /\bsrc=/, "the comparison frame should load only after the user enables it");
+  assert.equal(frames.length, 0, "homepage should use the direct editorial gallery instead of embedded showroom iframes");
+  assert.doesNotMatch(html, /showroom\.mjs/, "homepage should not load the unused showroom module");
   assert.equal(vercel.headers[0].headers.find((header) => header.key === "X-Frame-Options")?.value, "SAMEORIGIN");
   assert.match(vercel.headers[0].headers.find((header) => header.key === "Content-Security-Policy")?.value ?? "", /frame-ancestors 'self'/);
   assert.match(netlify, /X-Frame-Options\s*=\s*"SAMEORIGIN"/);
