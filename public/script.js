@@ -227,9 +227,14 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
     for (const card of conceptCards) {
       const matches = safeCategory === "all" || card.dataset.category === safeCategory;
       card.classList.toggle("is-filtered-out", !matches);
+      card.classList.remove("is-filter-enter");
       if (matches) {
         visibleCount += 1;
         card.classList.add("is-visible");
+        if (!reducedMotion.matches) {
+          void card.offsetWidth;
+          card.classList.add("is-filter-enter");
+        }
       }
     }
     for (const btn of filterButtons) {
@@ -368,6 +373,25 @@ if (finePointerQuery.matches && !motionQuery.matches) {
     }, { passive: true });
     spot.addEventListener("pointerleave", () => {
       spot.style.setProperty("--spot-alpha", "0");
+    });
+  }
+
+  for (const tiltCard of document.querySelectorAll("[data-tilt]")) {
+    if (!(tiltCard instanceof HTMLElement)) continue;
+    const frame = tiltCard.querySelector(".hero-photo-frame");
+    if (!(frame instanceof HTMLElement)) continue;
+    tiltCard.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = frame.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      frame.style.setProperty("--tilt-x", `${(-ny * 4.5).toFixed(2)}deg`);
+      frame.style.setProperty("--tilt-y", `${(nx * 4.5).toFixed(2)}deg`);
+    }, { passive: true });
+    tiltCard.addEventListener("pointerleave", () => {
+      frame.style.setProperty("--tilt-x", "0deg");
+      frame.style.setProperty("--tilt-y", "0deg");
     });
   }
 }
@@ -515,6 +539,7 @@ if (estimatorRoot instanceof HTMLElement) {
 /* --- Interactive 4-Step Process Deliverable Inspector --- */
 const processSteps = [...document.querySelectorAll("[data-process-step]")].filter((node) => node instanceof HTMLElement);
 const processProgress = document.querySelector("[data-process-progress]");
+const processPanel = document.querySelector("[data-process-panel]");
 const processKicker = document.querySelector("[data-process-kicker]");
 const processHeading = document.querySelector("[data-process-heading]");
 const processList = document.querySelector("[data-process-list]");
@@ -571,6 +596,11 @@ if (processSteps.length === 4 && processKicker instanceof HTMLElement && process
     }
     if (processProgress instanceof HTMLElement) {
       processProgress.style.transform = `scaleX(${((safeIndex + 1) / PROCESS_DETAILS.length).toFixed(2)})`;
+    }
+    if (processPanel instanceof HTMLElement && !motionQuery.matches) {
+      processPanel.classList.remove("is-swapping");
+      void processPanel.offsetWidth;
+      processPanel.classList.add("is-swapping");
     }
     processKicker.textContent = detail.kicker;
     processHeading.textContent = detail.heading;

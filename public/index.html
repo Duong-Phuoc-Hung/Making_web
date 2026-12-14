@@ -13,8 +13,8 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/plus-jakarta-sans-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/inter-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=21">
-  <script src="./script.js?v=17" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=22">
+  <script src="./script.js?v=18" defer></script>
   <script type="module" src="./contact.mjs?v=10"></script>
 </head>
 <body>
@@ -68,21 +68,21 @@
 
         <div class="hero-showcase hero-anim" data-step="4">
           <div class="hero-mosaic" aria-label="Ba hướng thiết kế minh họa">
-            <a class="hero-photo hero-photo--feature" href="./demos/interior.html" data-parallax="1" aria-label="Mở concept FORME về nội thất">
+            <a class="hero-photo hero-photo--feature" href="./demos/interior.html" data-parallax="1" data-tilt aria-label="Mở concept FORME về nội thất">
               <div class="hero-photo-frame">
                 <img src="./images/interior-modern.jpg" alt="Ảnh stock phòng khách hiện đại, dùng minh họa concept nội thất" fetchpriority="high" decoding="async">
                 <span class="hero-photo-hover-pill" aria-hidden="true">Mở concept ↗</span>
               </div>
               <span class="hero-photo-caption"><strong>FORME Studio</strong><span>01 — Nội thất &amp; Kiến trúc</span></span>
             </a>
-            <a class="hero-photo hero-photo--saas" href="./demos/saas.html" data-parallax="2" aria-label="Mở concept KHOÁI FLOW về SaaS">
+            <a class="hero-photo hero-photo--saas" href="./demos/saas.html" data-parallax="2" data-tilt aria-label="Mở concept KHOÁI FLOW về SaaS">
               <div class="hero-photo-frame">
                 <img src="./images/saas-workspace.jpg" alt="Ảnh stock bàn làm việc công nghệ, dùng minh họa concept SaaS" loading="lazy" decoding="async">
                 <span class="hero-photo-hover-pill" aria-hidden="true">Mở concept ↗</span>
               </div>
               <span class="hero-photo-caption"><strong>KHOÁI FLOW</strong><span>02 — Công nghệ &amp; SaaS</span></span>
             </a>
-            <a class="hero-photo hero-photo--cafe" href="./demos/cafe.html" data-parallax="3" aria-label="Mở concept NÂU về cà phê">
+            <a class="hero-photo hero-photo--cafe" href="./demos/cafe.html" data-parallax="3" data-tilt aria-label="Mở concept NÂU về cà phê">
               <div class="hero-photo-frame">
                 <img src="./images/cafe-espresso.jpg" alt="Ảnh stock tách espresso, dùng minh họa concept cà phê" loading="lazy" decoding="async">
                 <span class="hero-photo-hover-pill" aria-hidden="true">Mở concept ↗</span>
@@ -221,24 +221,36 @@
           </div>
           <p class="section-intro">Một website chuyên nghiệp không nằm ở hiệu ứng phô trương, mà ở cấu trúc mạch lạc, tốc độ phản hồi và khả năng truyền đạt đúng thông điệp.</p>
         </div>
-        <div class="principles-grid" data-reveal>
-          <article class="principle-item" data-spotlight>
-            <span class="principle-num">01</span>
+        <div class="principles-grid">
+          <article class="principle-item" data-spotlight data-reveal data-stagger="0">
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+              <span class="principle-num">01</span>
+            </div>
             <h3>Kiến trúc nội dung đi trước</h3>
             <p>Sắp xếp thông điệp theo thứ tự người mua quan tâm nhất — bỏ qua phần trang trí rườm rà để giữ sự tập trung tuyệt đối.</p>
           </article>
-          <article class="principle-item" data-spotlight>
-            <span class="principle-num">02</span>
+          <article class="principle-item" data-spotlight data-reveal data-stagger="1">
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="12" rx="2"/><rect x="14" y="8" width="8" height="12" rx="2"/><line x1="6" y1="20" x2="11" y2="20"/></svg></span>
+              <span class="principle-num">02</span>
+            </div>
             <h3>Chuẩn xác trên mọi màn hình</h3>
             <p>Cỡ chữ, khoảng thở và vùng chạm được căn chỉnh riêng cho điện thoại, máy tính bảng và màn hình lớn trước khi bàn giao.</p>
           </article>
-          <article class="principle-item" data-spotlight>
-            <span class="principle-num">03</span>
+          <article class="principle-item" data-spotlight data-reveal data-stagger="2">
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="principle-num">03</span>
+            </div>
             <h3>Mã nguồn sạch &amp; tối ưu tốc độ</h3>
             <p>Không nhồi thư viện nặng không cần thiết. Cấu trúc HTML ngữ nghĩa, tải ảnh tối ưu và sẵn sàng cho SEO on-page cơ bản.</p>
           </article>
-          <article class="principle-item" data-spotlight>
-            <span class="principle-num">04</span>
+          <article class="principle-item" data-spotlight data-reveal data-stagger="3">
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+              <span class="principle-num">04</span>
+            </div>
             <h3>Minh bạch quyền sở hữu</h3>
             <p>Mã nguồn, tài khoản quản trị, tên miền và hosting được ghi rõ trong hợp đồng để doanh nghiệp hoàn toàn chủ động vận hành.</p>
           </article>
@@ -255,12 +267,12 @@
           </div>
           <p class="section-intro">Chọn dạng website phù hợp mục tiêu. Phạm vi, đầu việc và chi phí được trao đổi trước khi bắt đầu.</p>
         </div>
-        <div class="service-list" data-reveal>
-          <a class="service-row" href="#brief"><span class="service-number">01</span><span class="service-name">Landing page</span><span class="service-desc">Trang đích tập trung cho chiến dịch, dịch vụ hoặc sản phẩm.</span><span class="service-price">Từ 5,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-row" href="#brief"><span class="service-number">02</span><span class="service-name">Website doanh nghiệp</span><span class="service-desc">Giới thiệu thương hiệu, năng lực, dịch vụ và thông tin liên hệ.</span><span class="service-price">Từ 9,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-row" href="#brief"><span class="service-number">03</span><span class="service-name">Website bán hàng</span><span class="service-desc">Danh mục sản phẩm, giỏ hàng và luồng đặt hàng thuận tiện.</span><span class="service-price">Từ 18,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-row" href="#brief"><span class="service-number">04</span><span class="service-name">Website dịch vụ &amp; đặt lịch</span><span class="service-desc">Cho spa, phòng khám, lưu trú và đơn vị nhận lịch hẹn.</span><span class="service-price">Báo giá theo yêu cầu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-row" href="#brief"><span class="service-number">05</span><span class="service-name">Web app theo yêu cầu</span><span class="service-desc">Cổng khách hàng, dashboard hoặc công cụ nội bộ riêng.</span><span class="service-price">Từ 40 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+        <div class="service-list">
+          <a class="service-row" href="#brief" data-reveal data-stagger="0"><span class="service-number">01</span><span class="service-name">Landing page</span><span class="service-desc">Trang đích tập trung cho chiến dịch, dịch vụ hoặc sản phẩm.</span><span class="service-price">Từ 5,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief" data-reveal data-stagger="1"><span class="service-number">02</span><span class="service-name">Website doanh nghiệp</span><span class="service-desc">Giới thiệu thương hiệu, năng lực, dịch vụ và thông tin liên hệ.</span><span class="service-price">Từ 9,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief" data-reveal data-stagger="2"><span class="service-number">03</span><span class="service-name">Website bán hàng</span><span class="service-desc">Danh mục sản phẩm, giỏ hàng và luồng đặt hàng thuận tiện.</span><span class="service-price">Từ 18,9 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief" data-reveal data-stagger="3"><span class="service-number">04</span><span class="service-name">Website dịch vụ &amp; đặt lịch</span><span class="service-desc">Cho spa, phòng khám, lưu trú và đơn vị nhận lịch hẹn.</span><span class="service-price">Báo giá theo yêu cầu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
+          <a class="service-row" href="#brief" data-reveal data-stagger="4"><span class="service-number">05</span><span class="service-name">Web app theo yêu cầu</span><span class="service-desc">Cổng khách hàng, dashboard hoặc công cụ nội bộ riêng.</span><span class="service-price">Từ 40 triệu</span><span class="service-arrow" aria-hidden="true">↗</span></a>
         </div>
         <div class="service-footnote"><span aria-hidden="true">↳</span> Chưa chắc nên bắt đầu từ đâu? Liên hệ trực tiếp để cùng xác định phạm vi phù hợp.</div>
       </div>
@@ -376,11 +388,11 @@
       <div class="container faq-layout" data-reveal>
         <div class="faq-intro"><p class="eyebrow">06 — Câu hỏi thường gặp</p><h2 id="faq-title">Cần biết gì<br><span class="text-muted">trước khi bắt đầu?</span></h2><p class="section-intro">Chưa thấy câu trả lời bạn cần? Liên hệ trực tiếp để cùng trao đổi.</p><a class="text-link" href="#brief">Xem kênh liên hệ <span aria-hidden="true">↗</span></a></div>
         <div class="faq-list">
-          <details class="faq-item"><summary>Thời gian làm website mất bao lâu?<span class="faq-icon" aria-hidden="true"></span></summary><p>Thời gian phụ thuộc số trang, tính năng và tốc độ duyệt nội dung. Mốc bàn giao cụ thể sẽ có trong kế hoạch và báo giá của từng dự án.</p></details>
-          <details class="faq-item"><summary>Giá đã gồm tên miền và hosting chưa?<span class="faq-icon" aria-hidden="true"></span></summary><p>Chưa. Tên miền, hosting, phí nền tảng và dịch vụ bên thứ ba được tách riêng để bạn chủ động sở hữu tài khoản và chọn nhà cung cấp.</p></details>
-          <details class="faq-item"><summary>Tôi có được giữ mã nguồn website không?<span class="faq-icon" aria-hidden="true"></span></summary><p>Quyền sở hữu, mã nguồn và tài khoản được ghi rõ trong hợp đồng. Phạm vi bàn giao được xác nhận trước khi dự án bắt đầu.</p></details>
-          <details class="faq-item"><summary>Tôi chưa có nội dung hoặc hình ảnh thì sao?<span class="faq-icon" aria-hidden="true"></span></summary><p>Mình có thể giúp bạn lập danh sách nội dung cần chuẩn bị. Viết nội dung, chụp ảnh hoặc mua bản quyền hình ảnh sẽ được báo giá riêng nếu cần.</p></details>
-          <details class="faq-item"><summary>Có làm website bán hàng hoặc đặt lịch không?<span class="faq-icon" aria-hidden="true"></span></summary><p>Có. Luồng sản phẩm, thanh toán, vận chuyển hoặc lịch hẹn cần được xác định rõ theo nền tảng, nhà cung cấp và nghiệp vụ của bạn trước khi chốt chi phí.</p></details>
+          <details class="faq-item"><summary><span class="faq-q"><span class="faq-num">01</span>Thời gian làm website mất bao lâu?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>Thời gian phụ thuộc số trang, tính năng và tốc độ duyệt nội dung. Mốc bàn giao cụ thể sẽ có trong kế hoạch và báo giá của từng dự án.</p></div></details>
+          <details class="faq-item"><summary><span class="faq-q"><span class="faq-num">02</span>Giá đã gồm tên miền và hosting chưa?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>Chưa. Tên miền, hosting, phí nền tảng và dịch vụ bên thứ ba được tách riêng để bạn chủ động sở hữu tài khoản và chọn nhà cung cấp.</p></div></details>
+          <details class="faq-item"><summary><span class="faq-q"><span class="faq-num">03</span>Tôi có được giữ mã nguồn website không?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>Quyền sở hữu, mã nguồn và tài khoản được ghi rõ trong hợp đồng. Phạm vi bàn giao được xác nhận trước khi dự án bắt đầu.</p></div></details>
+          <details class="faq-item"><summary><span class="faq-q"><span class="faq-num">04</span>Tôi chưa có nội dung hoặc hình ảnh thì sao?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>Mình có thể giúp bạn lập danh sách nội dung cần chuẩn bị. Viết nội dung, chụp ảnh hoặc mua bản quyền hình ảnh sẽ được báo giá riêng nếu cần.</p></div></details>
+          <details class="faq-item"><summary><span class="faq-q"><span class="faq-num">05</span>Có làm website bán hàng hoặc đặt lịch không?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>Có. Luồng sản phẩm, thanh toán, vận chuyển hoặc lịch hẹn cần được xác định rõ theo nền tảng, nhà cung cấp và nghiệp vụ của bạn trước khi chốt chi phí.</p></div></details>
         </div>
       </div>
     </section>
