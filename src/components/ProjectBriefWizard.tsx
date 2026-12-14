@@ -1,36 +1,23 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Copy, RotateCcw } from "lucide-react";
+import { ArrowDown, Copy, RotateCcw } from "lucide-react";
 import {
   PRICING_TIERS,
-  STUDIO_CONTACT,
   WIZARD_ADDONS,
   WIZARD_INDUSTRIES,
   WIZARD_STYLES
 } from "../data/studioData";
 
 interface ProjectBriefWizardProps {
-  readonly step: number;
-  readonly onStepChange: (step: number) => void;
   readonly selectedPlanId: string;
   readonly onSelectPlanId: (id: string) => void;
   readonly onApplyBrief: (summary: string) => void;
 }
-
-const STEP_LABELS = [
-  "01 · Ngành nghề",
-  "02 · Phong cách",
-  "03 · Gói & Tính năng",
-  "04 · Xuất Brief"
-] as const;
 
 function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
 }
 
 export function ProjectBriefWizard({
-  step,
-  onStepChange,
   selectedPlanId,
   onSelectPlanId,
   onApplyBrief
@@ -56,7 +43,7 @@ export function ProjectBriefWizard({
     setCopyStatus("");
   };
 
-  const resetWizard = () => {
+  const resetConfig = () => {
     setAddonIds([]);
     setCopyStatus("");
   };
@@ -84,210 +71,128 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">04 / Cấu hình dự án &amp; dự trù 4 bước</p>
+            <p className="eyebrow">03 / Dự trù chi phí &amp; tạo brief</p>
             <h2 id="wizard-title">
               Chọn phạm vi cần làm,
               <br />
-              <span className="ink-muted">nhận bảng dự trù tức thì.</span>
+              <span className="ink-muted">xem dự trù ngay lập tức.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Thiết lập nhanh ngành nghề, tinh thần thẩm mỹ và tính năng mở rộng. Hệ thống tự tổng hợp bản brief ngắn gọn để bạn gửi trực tiếp qua Zalo.
+            Mọi tùy chọn đặt gọn trên một màn hình — hệ thống tự tính chi phí, thời gian và soạn sẵn bản mô tả ngắn để bạn gửi trực tiếp qua Zalo.
           </p>
         </div>
 
-        <div className="wizard-shell">
-          {/* Left Configurator Column */}
-          <div className="wizard-main">
-            <div className="wizard-steps-bar" role="tablist" aria-label="Các bước cấu hình dự án">
-              {STEP_LABELS.map((label, index) => {
-                const isCurrent = step === index;
-                const isDone = step > index;
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    role="tab"
-                    aria-selected={isCurrent}
-                    className={`wizard-step-tab${isCurrent ? " is-active" : ""}${isDone ? " is-done" : ""}`}
-                    onClick={() => onStepChange(index)}
-                  >
-                    {isDone && <Check size={12} />}
-                    <span>{label}</span>
+        <div className="config-shell">
+          {/* Left Single-Screen Configurator */}
+          <div className="config-main">
+            {/* 01 — Base Package */}
+            <div className="config-block">
+              <div className="config-block-head">
+                <span className="config-step-label">01 · Gói nền tảng</span>
+                {addonIds.length > 0 && (
+                  <button type="button" className="wizard-reset" onClick={resetConfig}>
+                    <RotateCcw size={12} /> Đặt lại tùy chọn
                   </button>
-                );
-              })}
+                )}
+              </div>
+              <div className="wizard-tier-grid">
+                {PRICING_TIERS.map((tier) => {
+                  const active = tier.id === activeTier.id;
+                  return (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      className={`wizard-tier-card${active ? " is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => onSelectPlanId(tier.id)}
+                    >
+                      <div className="wizard-choice-top">
+                        <strong>{tier.name}</strong>
+                        <i className="choice-dot" aria-hidden="true" />
+                      </div>
+                      <span className="wizard-tier-meta">
+                        {tier.daysMin}–{tier.daysMax} ngày
+                      </span>
+                      <span className="wizard-tier-price">{tier.priceDisplay} tr</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="wizard-body">
-              {step === 0 && (
-                <motion.div
-                  key="step-0"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <h3 className="wizard-q">Doanh nghiệp bạn hoạt động trong lĩnh vực nào?</h3>
-                  <div className="wizard-choice-grid">
-                    {WIZARD_INDUSTRIES.map((ind) => {
-                      const active = industry === ind;
-                      return (
-                        <button
-                          key={ind}
-                          type="button"
-                          className={`wizard-choice${active ? " is-active" : ""}`}
-                          aria-pressed={active}
-                          onClick={() => setIndustry(ind)}
-                        >
-                          <span>{ind}</span>
-                          <i className="choice-dot" aria-hidden="true" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 1 && (
-                <motion.div
-                  key="step-1"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <h3 className="wizard-q">Bạn muốn website mang tinh thần thẩm mỹ nào?</h3>
-                  <div className="wizard-style-grid">
-                    {WIZARD_STYLES.map((st) => {
-                      const active = styleId === st.id;
-                      return (
-                        <button
-                          key={st.id}
-                          type="button"
-                          className={`wizard-style-card${active ? " is-active" : ""}`}
-                          aria-pressed={active}
-                          onClick={() => setStyleId(st.id)}
-                        >
-                          <div className="wizard-choice-top">
-                            <strong>{st.name}</strong>
-                            <i className="choice-dot" aria-hidden="true" />
-                          </div>
-                          <p>{st.desc}</p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 2 && (
-                <motion.div
-                  key="step-2"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <div className="wizard-q-row">
-                    <h3 className="wizard-q">Chọn gói nền tảng &amp; hạng mục mở rộng</h3>
-                    {addonIds.length > 0 && (
-                      <button type="button" className="wizard-reset" onClick={resetWizard}>
-                        <RotateCcw size={12} /> Đặt lại
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="wizard-tier-grid">
-                    {PRICING_TIERS.map((tier) => {
-                      const active = tier.id === activeTier.id;
-                      return (
-                        <button
-                          key={tier.id}
-                          type="button"
-                          className={`wizard-tier-card${active ? " is-active" : ""}`}
-                          aria-pressed={active}
-                          onClick={() => onSelectPlanId(tier.id)}
-                        >
-                          <div className="wizard-choice-top">
-                            <strong>{tier.name}</strong>
-                            <i className="choice-dot" aria-hidden="true" />
-                          </div>
-                          <span className="wizard-tier-meta">
-                            {tier.daysMin}–{tier.daysMax} ngày
-                          </span>
-                          <span className="wizard-tier-price">{tier.priceDisplay} tr</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="wizard-addon-grid">
-                    {WIZARD_ADDONS.map((addon) => {
-                      const active = addonIds.includes(addon.id);
-                      return (
-                        <button
-                          key={addon.id}
-                          type="button"
-                          className={`wizard-addon-card${active ? " is-active" : ""}`}
-                          aria-pressed={active}
-                          onClick={() => toggleAddon(addon.id)}
-                        >
-                          <div>
-                            <strong>{addon.name}</strong>
-                            <span>
-                              +{formatMillions(addon.price)} tr · +{addon.days} ngày
-                            </span>
-                          </div>
-                          <span className="switch-track" aria-hidden="true">
-                            <span className="switch-thumb" />
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 3 && (
-                <motion.div
-                  key="step-3"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <h3 className="wizard-q">Bản mô tả dự án sẵn sàng gửi studio</h3>
-                  <div className="wizard-brief-preview">
-                    <p>{buildBriefText()}</p>
-                  </div>
-                  <p className="wizard-brief-hint">
-                    Sao chép đoạn tóm tắt trên để gửi qua Zalo <strong>{STUDIO_CONTACT.phoneDisplay}</strong> — studio sẽ phản hồi lộ trình và báo giá chi tiết trong ngày.
-                  </p>
-                </motion.div>
-              )}
+            {/* 02 — Industry & Style Compact Pills */}
+            <div className="config-block">
+              <div className="config-block-head">
+                <span className="config-step-label">02 · Ngành nghề &amp; phong cách</span>
+              </div>
+              <div className="config-pill-group" role="group" aria-label="Chọn ngành nghề">
+                {WIZARD_INDUSTRIES.map((ind) => {
+                  const active = industry === ind;
+                  return (
+                    <button
+                      key={ind}
+                      type="button"
+                      className={`config-pill${active ? " is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => setIndustry(ind)}
+                    >
+                      {ind}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="config-pill-group config-pill-group--sub" role="group" aria-label="Chọn phong cách thẩm mỹ">
+                {WIZARD_STYLES.map((st) => {
+                  const active = styleId === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      className={`config-pill config-pill--style${active ? " is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => setStyleId(st.id)}
+                    >
+                      {st.name}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="wizard-nav">
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                disabled={step === 0}
-                onClick={() => onStepChange(Math.max(0, step - 1))}
-              >
-                <ArrowLeft size={14} /> Bước trước
-              </button>
-              <span className="wizard-step-counter">
-                Bước {step + 1} / {STEP_LABELS.length}
-              </span>
-              <button
-                type="button"
-                className="btn btn-dark btn-sm"
-                disabled={step === 3}
-                onClick={() => onStepChange(Math.min(3, step + 1))}
-              >
-                Bước tiếp theo <ArrowRight size={14} />
-              </button>
+            {/* 03 — Optional Add-ons */}
+            <div className="config-block">
+              <div className="config-block-head">
+                <span className="config-step-label">03 · Tính năng mở rộng (tùy chọn)</span>
+              </div>
+              <div className="wizard-addon-grid">
+                {WIZARD_ADDONS.map((addon) => {
+                  const active = addonIds.includes(addon.id);
+                  return (
+                    <button
+                      key={addon.id}
+                      type="button"
+                      className={`wizard-addon-card${active ? " is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => toggleAddon(addon.id)}
+                    >
+                      <div>
+                        <strong>{addon.name}</strong>
+                        <span>
+                          +{formatMillions(addon.price)} tr · +{addon.days} ngày
+                        </span>
+                      </div>
+                      <span className="switch-track" aria-hidden="true">
+                        <span className="switch-thumb" />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Right Paper-Clean Architectural Quote Sheet */}
+          {/* Right Paper-Clean Live Quote Sheet */}
           <aside className="wizard-receipt" aria-live="polite">
             <div className="receipt-top">
               <div className="receipt-head">
@@ -319,6 +224,10 @@ export function ProjectBriefWizard({
                   </li>
                 ))}
               </ul>
+              <div className="receipt-brief-box">
+                <span>Bản brief tạo tự động</span>
+                <p>{buildBriefText()}</p>
+              </div>
             </div>
 
             <div className="receipt-actions">

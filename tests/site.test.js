@@ -51,15 +51,14 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
   const dataTs = readFile(srcRoot, "data/studioData.ts");
   const heroTsx = readFile(srcRoot, "components/Hero.tsx");
   const studioTsx = readFile(srcRoot, "components/LiveConceptStudio.tsx");
-  const craftTsx = readFile(srcRoot, "components/VisualCraftShowcase.tsx");
   const wizardTsx = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
 
-  const combined = [appTsx, dataTs, heroTsx, studioTsx, craftTsx, wizardTsx].join("\n");
+  const combined = [appTsx, dataTs, heroTsx, studioTsx, wizardTsx].join("\n");
 
   assert.doesNotMatch(combined, /<form\b|<textarea\b|type="submit"|data-netlify/i, "no data-submission forms allowed");
   assert.doesNotMatch(combined, /dangerouslySetInnerHTML|innerHTML|insertAdjacentHTML|eval\s*\(/, "no unsafe DOM injection");
 
-  for (const id of ["mau-thiet-ke", "trai-nghiem", "dich-vu", "bang-gia", "tro-ly-du-an", "quy-trinh", "cau-hoi", "brief"]) {
+  for (const id of ["mau-thiet-ke", "dich-vu", "bang-gia", "tro-ly-du-an", "quy-trinh", "cau-hoi", "brief"]) {
     assert.match(combined, new RegExp(`id="${id}"`), `missing section #${id}`);
   }
 

@@ -363,11 +363,9 @@ h2 {
 }
 
 .site-header.is-scrolled {
-  background: rgba(247, 246, 242, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #f7f6f2;
   border-bottom-color: var(--line-light);
-  box-shadow: 0 1px 0 rgba(17, 17, 19, 0.04);
+  box-shadow: 0 1px 0 rgba(17, 17, 19, 0.05);
 }
 
 .header-inner {
@@ -483,8 +481,8 @@ h2 {
    Hero — Oversized Swiss Editorial Typography + Full-Bleed Cinema Reel
    ========================================================================== */
 .hero {
-  padding-top: clamp(118px, 12vw, 156px);
-  padding-bottom: clamp(72px, 7vw, 108px);
+  padding-top: clamp(114px, 11vw, 148px);
+  padding-bottom: clamp(56px, 6vw, 84px);
   background: var(--alabaster);
 }
 
@@ -697,7 +695,8 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
   margin: 0;
-  padding-top: 8px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-light);
 }
 
 .hero-ledger dt {
@@ -1548,11 +1547,195 @@ h2 {
   width: 100%;
 }
 
-.pricing-footnote {
-  margin: 28px 0 0;
-  text-align: center;
-  font-size: 0.92rem;
+/* Specialized Scope Strip (Services 04 & 05) */
+.specialized-strip {
+  margin-top: 32px;
+  border-top: 1px solid var(--line-light);
+}
+
+.specialized-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.5fr) minmax(180px, 0.6fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+/* ==========================================================================
+   03 — Single-Screen Apple Configurator & Paper Quote Sheet
+   ========================================================================== */
+.config-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.82fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.config-main {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.config-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.config-block + .config-block {
+  padding-top: 24px;
+  border-top: 1px solid var(--line-light);
+}
+
+.config-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.config-step-label {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.config-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.config-pill-group--sub {
+  margin-top: 4px;
+}
+
+.config-pill {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light);
+  background: var(--alabaster);
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--ink-secondary);
+  transition: all 0.18s var(--ease);
+}
+
+.config-pill:hover {
+  border-color: #c5c2b9;
+  color: var(--ink);
+}
+
+.config-pill.is-active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.config-pill--style.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.receipt-brief-box {
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--alabaster);
+  border: 1px solid var(--line-light);
+}
+
+.receipt-brief-box span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.receipt-brief-box p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   04 — Compact 4-Column Architectural Process Grid
+   ========================================================================== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--line-light);
+  padding-top: 32px;
+}
+
+.process-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.process-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.process-col h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.process-col-desc {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.process-col-list {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.process-col-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.process-col-list svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--white);
 }
 
 /* ==========================================================================
@@ -2363,8 +2546,7 @@ h2 {
    ========================================================================== */
 @media (max-width: 1080px) {
   .section-head,
-  .contact-editorial,
-  .process-layout {
+  .contact-editorial {
     grid-template-columns: 1fr;
   }
 
@@ -2373,11 +2555,8 @@ h2 {
   }
 
   .concept-grid,
-  .pricing-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-reel-tabs {
+  .pricing-grid,
+  .process-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2392,16 +2571,14 @@ h2 {
     display: inline-flex;
   }
 
-  .wizard-shell {
+  .config-shell {
     grid-template-columns: 1fr;
   }
 
-  .pillar-row,
-  .service-row {
+  .specialized-row {
     grid-template-columns: 44px minmax(0, 1fr);
   }
 
-  .pillar-metric,
   .service-meta {
     grid-column: 2;
     text-align: left;
@@ -2413,25 +2590,10 @@ h2 {
     width: min(100% - 32px, 1260px);
   }
 
-  .hero-reel-stage {
-    aspect-ratio: 4 / 3;
-    min-height: 320px;
-  }
-
-  .hero-reel-overlay {
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .hero-ledger,
-  .hero-reel-tabs,
   .concept-grid,
   .pricing-grid,
-  .wizard-choice-grid,
-  .wizard-style-grid,
+  .process-grid,
   .wizard-tier-grid,
   .wizard-addon-grid {
     grid-template-columns: 1fr;

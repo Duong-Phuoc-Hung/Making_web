@@ -3,12 +3,11 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "#mau-thiet-ke", label: "Concept" },
-  { href: "#trai-nghiem", label: "Chuẩn mực" },
-  { href: "#dich-vu", label: "Dịch vụ" },
-  { href: "#bang-gia", label: "Bảng giá" },
+  { href: "#mau-thiet-ke", label: "9 Concept" },
+  { href: "#dich-vu", label: "Dịch vụ & Giá" },
   { href: "#tro-ly-du-an", label: "Dự trù" },
-  { href: "#quy-trinh", label: "Quy trình" }
+  { href: "#quy-trinh", label: "Quy trình" },
+  { href: "#cau-hoi", label: "Hỏi đáp" }
 ] as const;
 
 export function Navbar() {
@@ -18,7 +17,7 @@ export function Navbar() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -56,7 +55,7 @@ export function Navbar() {
 
         <div className="header-right">
           <a className="btn btn-dark btn-sm header-cta" href="#brief">
-            Bắt đầu dự án <ArrowUpRight size={14} />
+            Liên hệ <ArrowUpRight size={14} />
           </a>
 
           <button
@@ -80,7 +79,7 @@ export function Navbar() {
               </a>
             ))}
             <a className="btn btn-dark" href="#brief" onClick={() => setMenuOpen(false)}>
-              Bắt đầu dự án <ArrowUpRight size={15} />
+              Liên hệ trực tiếp <ArrowUpRight size={15} />
             </a>
           </div>
         </div>

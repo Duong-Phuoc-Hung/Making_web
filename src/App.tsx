@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -8,13 +8,11 @@ import {
   ChevronDown,
   Copy,
   MessageCircle,
-  Phone,
-  X
+  Phone
 } from "lucide-react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { LiveConceptStudio } from "./components/LiveConceptStudio";
-import { VisualCraftShowcase } from "./components/VisualCraftShowcase";
 import { ProjectBriefWizard } from "./components/ProjectBriefWizard";
 import {
   CONCEPTS,
@@ -30,30 +28,12 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export function App() {
   const [activeConceptId, setActiveConceptId] = useState<string>(CONCEPTS[0].id);
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
-  const [wizardStep, setWizardStep] = useState<number>(0);
   const [appliedBrief, setAppliedBrief] = useState<string>("");
-  const [activeProcessIdx, setActiveProcessIdx] = useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
   const [phoneCopyStatus, setPhoneCopyStatus] = useState<string>("");
   const [briefCopyStatus, setBriefCopyStatus] = useState<string>("");
-  const [contactModalOpen, setContactModalOpen] = useState<boolean>(false);
-  const [showBackTop, setShowBackTop] = useState<boolean>(false);
 
-  useEffect(() => {
-    const onScroll = () => setShowBackTop(window.scrollY > 640);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!contactModalOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setContactModalOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [contactModalOpen]);
+  const specializedServices = SERVICES.slice(3);
 
   const handleCopyPhone = async () => {
     try {
@@ -80,8 +60,6 @@ export function App() {
     }
   };
 
-  const activeProcess = PROCESS_STEPS[activeProcessIdx] ?? PROCESS_STEPS[0];
-
   return (
     <div className="app-root">
       <a className="skip-link" href="#main">
@@ -91,8 +69,8 @@ export function App() {
       <Navbar />
 
       <main id="main">
-        {/* Hero — Architectural Warm Alabaster */}
-        <Hero onSelectConcept={setActiveConceptId} />
+        {/* Hero — Concise Swiss Editorial Warm Alabaster */}
+        <Hero />
 
         {/* 01 — Live Concept Preview Studio (Dark Gallery Cinema Band) */}
         <LiveConceptStudio
@@ -100,59 +78,20 @@ export function App() {
           onSelectConcept={setActiveConceptId}
         />
 
-        {/* 02 — Architectural Craft & Wireframe Comparison (Warm Alabaster) */}
-        <VisualCraftShowcase />
-
-        {/* 03 — Services & Pricing (Pure White Swiss Editorial) */}
-        <section className="section band-white services-section" id="dich-vu" aria-labelledby="services-title">
-          <div className="container">
+        {/* 02 — Unified Services & Pricing (Pure White — Zero Duplication) */}
+        <section className="section band-white pricing-section" id="dich-vu" aria-labelledby="pricing-title">
+          <div className="container" id="bang-gia">
             <div className="section-head">
               <div>
-                <p className="eyebrow">03 / Hạng mục triển khai</p>
-                <h2 id="services-title">
-                  Năm mô hình website,
-                  <br />
-                  <span className="ink-muted">một tiêu chuẩn hoàn thiện.</span>
-                </h2>
-              </div>
-              <p className="section-intro">
-                Từ trang đích chiến dịch đến website doanh nghiệp, cửa hàng trực tuyến và web app nội bộ — mọi dự án đều được tổ chức cấu trúc nội dung trước khi thiết kế.
-              </p>
-            </div>
-
-            <div className="services-list" role="list">
-              {SERVICES.map((service) => (
-                <article key={service.index} role="listitem" className="service-row">
-                  <span className="service-index">{service.index}</span>
-                  <div className="service-copy">
-                    <h3>{service.name}</h3>
-                    <p>{service.desc}</p>
-                    <span className="service-ideal">Phù hợp: {service.idealFor}</span>
-                  </div>
-                  <div className="service-meta">
-                    <strong className="service-price">{service.price}</strong>
-                    <span className="service-time">{service.timeline}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Pricing Table (Pure White with High-Contrast Obsidian Center Column) */}
-        <section className="section band-white pricing-section" id="bang-gia" aria-labelledby="pricing-title">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">Bảng giá khởi điểm</p>
+                <p className="eyebrow">02 / Dịch vụ &amp; bảng giá minh bạch</p>
                 <h2 id="pricing-title">
-                  Minh bạch từ đầu,
+                  Chi phí rõ từ đầu,
                   <br />
-                  <span className="ink-muted">không chi phí ẩn.</span>
+                  <span className="ink-muted">không phát sinh ẩn.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Mức giá khởi điểm theo từng quy mô. Chọn một gói để đưa trực tiếp xuống công cụ cấu hình dự trù 4 bước bên dưới.
+                Ba gói nền tảng phổ biến cùng hai phạm vi triển khai chuyên biệt cho đặt lịch và web app. Chọn bất kỳ gói nào để tùy chỉnh chi tiết ở công cụ dự trù ngay bên dưới.
               </p>
             </div>
 
@@ -189,27 +128,36 @@ export function App() {
                     <a
                       href="#tro-ly-du-an"
                       className={`btn ${tier.featured ? "btn-light" : "btn-dark"} pricing-cta`}
-                      onClick={() => {
-                        setSelectedPlanId(tier.id);
-                        setWizardStep(2);
-                      }}
+                      onClick={() => setSelectedPlanId(tier.id)}
                     >
-                      Cấu hình gói này <ArrowRight size={14} />
+                      Chọn &amp; tính dự trù <ArrowRight size={14} />
                     </a>
                   </article>
                 );
               })}
             </div>
-            <p className="pricing-footnote">
-              Cần Web app theo yêu cầu hoặc cổng vận hành nội bộ? Phạm vi kỹ thuật từ <strong>40 triệu đồng</strong> — trao đổi trực tiếp qua Zalo để nhận kiến trúc đề xuất.
-            </p>
+
+            {/* Compact Specialized Scope Strip (Services 04 & 05 — Zero Repetition) */}
+            <div className="specialized-strip" role="list" aria-label="Phạm vi triển khai chuyên biệt">
+              {specializedServices.map((service) => (
+                <article key={service.index} role="listitem" className="specialized-row">
+                  <span className="service-index">{service.index}</span>
+                  <div className="service-copy">
+                    <h3>{service.name}</h3>
+                    <p>{service.desc}</p>
+                  </div>
+                  <div className="service-meta">
+                    <strong className="service-price">{service.price}</strong>
+                    <span className="service-time">{service.timeline}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* 04 — 4-Step Project Brief & Budget Wizard (Warm Alabaster) */}
+        {/* 03 — Single-Screen Apple Configurator (Warm Alabaster) */}
         <ProjectBriefWizard
-          step={wizardStep}
-          onStepChange={setWizardStep}
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
           onApplyBrief={(summary) => {
@@ -218,79 +166,52 @@ export function App() {
           }}
         />
 
-        {/* 05 — 4-Step Interactive Process (Pure White) */}
+        {/* 04 — Compact 4-Column Process Grid (Pure White) */}
         <section className="section band-white process-section" id="quy-trinh" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">05 / Quy trình làm việc</p>
+                <p className="eyebrow">04 / Quy trình 4 chặng</p>
                 <h2 id="process-title">
-                  Bốn chặng rõ ràng,
+                  Rõ ràng từng mốc,
                   <br />
-                  <span className="ink-muted">duyệt từng mốc trước khi code.</span>
+                  <span className="ink-muted">duyệt giao diện trước khi code.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Mỗi chặng đều có đầu ra cụ thể để bạn kiểm soát tiến độ, chất lượng giao diện và quyền sở hữu toàn bộ tài sản số.
+                Mọi dự án đều đi qua 4 chặng cố định với đầu ra rõ ràng để bạn kiểm soát chất lượng, tiến độ và quyền sở hữu.
               </p>
             </div>
 
-            <div className="process-layout">
-              <div className="process-steps" role="tablist" aria-label="Bốn chặng quy trình triển khai">
-                {PROCESS_STEPS.map((item, idx) => {
-                  const isActive = idx === activeProcessIdx;
-                  return (
-                    <button
-                      key={item.number}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`process-step-btn${isActive ? " is-active" : ""}`}
-                      onClick={() => setActiveProcessIdx(idx)}
-                    >
-                      <span className="process-num">{item.number}</span>
-                      <div className="process-step-text">
-                        <span className="process-phase">{item.phase}</span>
-                        <strong>{item.title}</strong>
-                        <p>{item.desc}</p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="process-detail" role="tabpanel">
-                <motion.div
-                  key={activeProcess.number}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.18, ease: EASE }}
-                  className="process-detail-sheet"
-                >
-                  <span className="process-detail-badge">
-                    Chặng {activeProcess.number} · {activeProcess.phase}
-                  </span>
-                  <h3>{activeProcess.heading}</h3>
-                  <ul className="process-deliverables">
-                    {activeProcess.deliverables.map((deliv) => (
+            <div className="process-grid">
+              {PROCESS_STEPS.map((item) => (
+                <article key={item.number} className="process-col">
+                  <div className="process-col-head">
+                    <span className="process-num">{item.number}</span>
+                    <span className="process-phase">{item.phase}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="process-col-desc">{item.desc}</p>
+                  <ul className="process-col-list">
+                    {item.deliverables.map((deliv) => (
                       <li key={deliv}>
-                        <Check size={15} />
+                        <Check size={13} />
                         <span>{deliv}</span>
                       </li>
                     ))}
                   </ul>
-                </motion.div>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 06 — Minimal Hairline FAQ Accordion (Warm Alabaster for clean section separation) */}
+        {/* 05 — Hairline FAQ Accordion (Warm Alabaster) */}
         <section className="section band-alabaster faq-section" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">06 / Câu hỏi thường gặp</p>
+                <p className="eyebrow">05 / Câu hỏi thường gặp</p>
                 <h2 id="faq-title">
                   Giải đáp thẳng thắn
                   <br />
@@ -298,7 +219,7 @@ export function App() {
                 </h2>
               </div>
               <p className="section-intro">
-                Những câu hỏi thường gặp về thời gian triển khai, tên miền, quyền sở hữu mã nguồn và khả năng nâng cấp sau bàn giao.
+                Thông tin rõ ràng về tiến độ, tên miền, quyền sở hữu mã nguồn và khả năng nâng cấp sau bàn giao.
               </p>
             </div>
 
@@ -323,7 +244,7 @@ export function App() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: EASE }}
+                          transition={{ duration: 0.24, ease: EASE }}
                           className="faq-body-wrap"
                         >
                           <p className="faq-answer">{item.answer}</p>
@@ -337,12 +258,12 @@ export function App() {
           </div>
         </section>
 
-        {/* 07 — Full-Bleed Architectural Closing Contact Band (Deep Obsidian) */}
+        {/* 06 — Closing Architectural Contact Band (Deep Obsidian) */}
         <section className="section band-dark contact-section" id="brief" aria-labelledby="contact-title">
           <div className="container">
             <div className="contact-editorial">
               <div className="contact-left">
-                <p className="eyebrow">07 / Liên hệ trực tiếp</p>
+                <p className="eyebrow">06 / Liên hệ trực tiếp</p>
                 <h2 id="contact-title">
                   Bắt đầu cuộc trò chuyện
                   <br />
@@ -390,10 +311,6 @@ export function App() {
                 <div className="contact-utility-links">
                   <button type="button" className="text-link-btn" onClick={handleCopyPhone}>
                     <Copy size={13} /> Sao chép số điện thoại
-                  </button>
-                  <span aria-hidden="true">·</span>
-                  <button type="button" className="text-link-btn" onClick={() => setContactModalOpen(true)}>
-                    Xem thông tin kênh liên hệ
                   </button>
                 </div>
 
@@ -443,11 +360,13 @@ export function App() {
 
           <div className="footer-links">
             <a href="#mau-thiet-ke">9 Concept</a>
-            <a href="#trai-nghiem">Chuẩn mực</a>
-            <a href="#dich-vu">Dịch vụ</a>
-            <a href="#bang-gia">Bảng giá</a>
+            <a href="#dich-vu">Dịch vụ &amp; Giá</a>
             <a href="#tro-ly-du-an">Dự trù</a>
+            <a href="#quy-trinh">Quy trình</a>
             <a href="/privacy.html">Thông tin dữ liệu</a>
+            <a href="#top" className="footer-top-link">
+              Lên đầu trang <ArrowUp size={13} />
+            </a>
           </div>
         </div>
         <div className="container footer-bottom">
@@ -455,76 +374,6 @@ export function App() {
           <p>09 concept tự xây dựng · Thiết kế và phát triển với sự minh bạch.</p>
         </div>
       </footer>
-
-      {/* Direct Contact Modal */}
-      <AnimatePresence>
-        {contactModalOpen && (
-          <motion.div
-            className="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setContactModalOpen(false)}
-          >
-            <motion.div
-              className="modal-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="contact-modal-title"
-              initial={{ opacity: 0, scale: 0.97, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: 0.2, ease: EASE }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className="modal-head">
-                <h3 id="contact-modal-title">Liên hệ trực tiếp {STUDIO_CONTACT.brand}</h3>
-                <button
-                  type="button"
-                  className="modal-close"
-                  aria-label="Đóng hộp thoại liên hệ"
-                  onClick={() => setContactModalOpen(false)}
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <p className="modal-desc">
-                Website không thu thập dữ liệu qua biểu mẫu. Bạn có thể nhắn trực tiếp qua Zalo hoặc gọi điện thoại để trao đổi phạm vi dự án:
-              </p>
-              <div className="modal-actions">
-                <a
-                  className="btn btn-dark"
-                  href={STUDIO_CONTACT.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle size={15} /> Mở Zalo ({STUDIO_CONTACT.phoneDisplay})
-                </a>
-                <a className="btn btn-outline" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
-                  <Phone size={15} /> Gọi {STUDIO_CONTACT.phoneDisplay}
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Back to Top */}
-      <AnimatePresence>
-        {showBackTop && (
-          <motion.a
-            href="#top"
-            className="back-to-top"
-            aria-label="Lên đầu trang"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.22 }}
-          >
-            <ArrowUp size={17} />
-          </motion.a>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
