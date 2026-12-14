@@ -48,7 +48,7 @@ export function LiveConceptStudio() {
 
   return (
     <section className="section band-white" id="mau-thiet-ke" aria-labelledby="work-title">
-      <div className="container">
+      <div className="rail-container rail-frame section-inner">
         <div className="section-head">
           <div>
             <p className="section-label">Mẫu giao diện theo ngành</p>

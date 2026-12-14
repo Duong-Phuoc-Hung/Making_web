@@ -68,7 +68,7 @@ export function ProjectBriefWizard({
 
   return (
     <section className="section band-white" id="tro-ly-du-an" aria-labelledby="wizard-title">
-      <div className="container">
+      <div className="rail-container rail-frame section-inner">
         <div className="section-head">
           <div>
             <p className="section-label">Dự trù ngân sách</p>

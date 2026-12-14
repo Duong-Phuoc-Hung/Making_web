@@ -71,8 +71,8 @@ export function App() {
         <LiveConceptStudio />
 
         {/* Enterprise Services & Pricing Table */}
-        <section className="section band-slate" id="dich-vu" aria-labelledby="pricing-title">
-          <div className="container" id="bang-gia">
+        <section className="section band-tint" id="dich-vu" aria-labelledby="pricing-title">
+          <div className="rail-container rail-frame section-inner" id="bang-gia">
             <div className="section-head">
               <div>
                 <p className="section-label">Dịch vụ &amp; Bảng giá</p>
@@ -153,8 +153,8 @@ export function App() {
         />
 
         {/* Enterprise 4-Step Implementation Process */}
-        <section className="section band-slate" id="quy-trinh" aria-labelledby="process-title">
-          <div className="container">
+        <section className="section band-tint" id="quy-trinh" aria-labelledby="process-title">
+          <div className="rail-container rail-frame section-inner">
             <div className="section-head">
               <div>
                 <p className="section-label">Quy trình triển khai</p>
@@ -190,7 +190,7 @@ export function App() {
 
         {/* FAQ */}
         <section className="section band-white" id="cau-hoi" aria-labelledby="faq-title">
-          <div className="container">
+          <div className="rail-container rail-frame section-inner">
             <div className="section-head">
               <div>
                 <p className="section-label">Câu hỏi thường gặp</p>
@@ -227,9 +227,9 @@ export function App() {
           </div>
         </section>
 
-        {/* Enterprise Navy Contact Band */}
-        <section className="section band-navy contact-section" id="brief" aria-labelledby="contact-title">
-          <div className="container">
+        {/* Crisp Dark Obsidian Closing Contact Band */}
+        <section className="section band-dark contact-section" id="brief" aria-labelledby="contact-title">
+          <div className="rail-container rail-frame-dark section-inner">
             <div className="contact-grid">
               <div className="contact-left">
                 <p className="section-label section-label--navy">Liên hệ tư vấn</p>
@@ -309,10 +309,10 @@ export function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="rail-container footer-inner">
           <div className="footer-brand">
-            <a className="brand brand--navy" href="#top">
-              <span className="brand-square" aria-hidden="true">M</span>
+            <a className="brand brand--dark" href="#top">
+              <span className="brand-mark" aria-hidden="true" />
               <span className="brand-name">
                 Mở Web <span>Studio</span>
               </span>
@@ -321,9 +321,9 @@ export function App() {
           </div>
 
           <div className="footer-links">
-            <a href="#mau-thiet-ke">Mẫu giao diện</a>
-            <a href="#dich-vu">Dịch vụ &amp; Bảng giá</a>
-            <a href="#tro-ly-du-an">Dự trù chi phí</a>
+            <a href="#mau-thiet-ke">Dự án mẫu</a>
+            <a href="#dich-vu">Bảng giá</a>
+            <a href="#tro-ly-du-an">Dự trù</a>
             <a href="#quy-trinh">Quy trình</a>
             <a href="/privacy.html">Thông tin dữ liệu</a>
             <a href="#top" className="footer-top-link">
@@ -331,7 +331,7 @@ export function App() {
             </a>
           </div>
         </div>
-        <div className="container footer-bottom">
+        <div className="rail-container footer-bottom">
           <p>© {STUDIO_CONTACT.brand} · Hotline / Zalo: {STUDIO_CONTACT.phoneDisplay}</p>
           <p>09 mẫu concept minh họa · Thiết kế và phát triển với sự minh bạch.</p>
         </div>
