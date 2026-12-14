@@ -1,6 +1,6 @@
 [build]
-  publish = "public"
-  command = "npm test"
+  publish = "dist"
+  command = "npm run build && npm test"
 
 [[headers]]
   for = "/*"

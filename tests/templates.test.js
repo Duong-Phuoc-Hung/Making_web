@@ -50,7 +50,7 @@ test("samples contain no transaction, booking, lead form or JavaScript workflow"
 
 test("photo containers use stable responsive sizing so local images fill their design areas", () => {
   const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
-  const homepageCss = fs.readFileSync(path.join(publicRoot, "styles.css"), "utf8");
+  const studioCss = fs.readFileSync(path.resolve(publicRoot, "..", "src", "styles", "studio.css"), "utf8");
 
   assert.match(sampleCss, /figure,blockquote\s*\{\s*margin:0\s*\}/s);
   assert.doesNotMatch(sampleCss, /font-family\s*:\s*Georgia/i, "Georgia breaks Vietnamese stacked diacritics on Windows");
@@ -59,8 +59,8 @@ test("photo containers use stable responsive sizing so local images fill their d
   assert.match(sampleCss, /\.story-visual\s*\{[^}]*\bheight:\s*330px/s);
   assert.match(sampleCss, /\.sample-hero-media img\s*\{[^}]*\bheight:\s*auto/s);
   assert.match(sampleCss, /\.gallery-card img\s*\{[^}]*\bobject-fit:\s*cover/s);
-  assert.match(homepageCss, /\.work-photo\s*\{[^}]*\bposition:\s*absolute/s);
-  assert.match(homepageCss, /\.work-photo\s*\{[^}]*\binset:\s*0/s);
+  assert.match(studioCss, /\.concept-card-media img\s*\{[^}]*\bposition:\s*absolute/s);
+  assert.match(studioCss, /\.concept-card-media img\s*\{[^}]*\binset:\s*0/s);
 });
 
 test("wellness quote stays within its container at tablet widths", () => {
@@ -71,8 +71,8 @@ test("wellness quote stays within its container at tablet widths", () => {
   assert.match(sampleCss, /\.wellness-quote p\s*\{[^}]*\boverflow-wrap:\s*anywhere/s);
 });
 
-test("homepage and sample pages use real local JPEG photos with accessible descriptions", () => {
-  const pages = ["index.html", ...templates.map((template) => `demos/${template.file}`)];
+test("sample pages use real local JPEG photos with accessible descriptions", () => {
+  const pages = templates.map((template) => `demos/${template.file}`);
   for (const page of pages) {
     const html = fs.readFileSync(path.join(publicRoot, page), "utf8");
     const imageTags = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);

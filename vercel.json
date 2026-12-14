@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm test",
-  "outputDirectory": "public",
+  "buildCommand": "npm run build && npm test",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
     {

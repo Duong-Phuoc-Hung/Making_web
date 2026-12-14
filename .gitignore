@@ -4,6 +4,7 @@ graphify-out/
 
 # Dependencies & logs
 node_modules/
+dist/
 npm-debug.log*
 
 # Environment & secrets
