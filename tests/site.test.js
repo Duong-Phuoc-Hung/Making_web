@@ -205,19 +205,17 @@ test("homepage uses a service-first message and a varied concept portfolio", () 
     assert.equal(fs.readFileSync(fontPath).subarray(0, 4).toString("ascii"), "wOF2", `${fontRel} must be a valid WOFF2 file`);
   }
   assert.match(styles, /\.concept-note\s*\{/);
-  assert.match(styles, /\.studio-marquee\s*\{/);
   assert.match(styles, /\.scroll-progress\s*\{/);
   assert.match(styles, /\.work-swatches\s*\{/);
-  assert.match(styles, /\.bento-grid\s*\{/);
-  assert.match(styles, /\.footer-wordmark\s*\{/);
+  assert.match(styles, /\.principles-grid\s*\{/);
+  assert.match(styles, /\.hero-top\s*\{/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
   assert.doesNotMatch(styles, /Cambria|showcase-shell|b8e57a|eaf2df/i, "legacy beige/green/serif overrides must not remain");
-  assert.match(html, /class="studio-marquee"/);
   assert.match(html, /id="tieu-chuan"/);
   assert.match(html, /data-scroll-progress/);
   assert.match(html, /data-reveal/);
   assert.match(html, /data-magnetic/);
-  assert.doesNotMatch(html, /data-studio-cursor|data-service-lens|hero-mosaic-index/, "avoid floating overlapping cursor/lens/corner badges");
+  assert.doesNotMatch(html, /data-studio-cursor|data-service-lens|hero-mosaic-index|studio-marquee|bento-visual/, "avoid AI-template marquee, toy wireframe boxes, and floating badges");
   assert.doesNotMatch(html, /\bstyle="/i, "strict CSP style-src 'self' requires zero inline style attributes in index.html");
   assert.doesNotMatch(html, /<iframe\b|id="showroom"/, "homepage should stay pure editorial without embedded iframe showroom clutter");
   assert.match(styles, /\.work-card, \.work-card--portrait[^\{]*\{[^}]*background:\s*var\(--white\)/s);
