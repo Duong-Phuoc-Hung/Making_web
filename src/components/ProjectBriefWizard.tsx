@@ -1,6 +1,21 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, Copy, MessageCircle, Minus, Plus, RotateCcw } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  CalendarCheck,
+  Check,
+  ChevronDown,
+  Clock,
+  Copy,
+  FileText,
+  Gauge,
+  Globe,
+  MessageCircle,
+  Minus,
+  Plus,
+  RotateCcw
+} from "lucide-react";
 import {
   PRICING_TIERS,
   STUDIO_CONTACT,
@@ -16,6 +31,14 @@ interface ProjectBriefWizardProps {
 }
 
 const EXTRA_PAGE_PRICE = 0.8;
+const MAX_EXTRA_PAGES = 10;
+
+const ADDON_ICONS: Record<string, typeof Globe> = {
+  bilingual: Globe,
+  seo: Gauge,
+  content: FileText,
+  booking: CalendarCheck
+};
 
 function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
@@ -162,70 +185,87 @@ export function ProjectBriefWizard({
               <div className="est-fields-grid">
                 <label className="est-field">
                   <span>Lĩnh vực hoạt động</span>
-                  <select
-                    value={industry}
-                    onChange={(event) => setIndustry(event.target.value)}
-                    className="est-select"
-                  >
-                    {WIZARD_INDUSTRIES.map((ind) => (
-                      <option key={ind} value={ind}>
-                        {ind}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="est-select-wrap">
+                    <select
+                      value={industry}
+                      onChange={(event) => setIndustry(event.target.value)}
+                      className="est-select"
+                    >
+                      {WIZARD_INDUSTRIES.map((ind) => (
+                        <option key={ind} value={ind}>
+                          {ind}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} className="est-select-chevron" aria-hidden="true" />
+                  </span>
                 </label>
 
                 <label className="est-field">
                   <span>Định hướng giao diện</span>
-                  <select
-                    value={styleId}
-                    onChange={(event) => setStyleId(event.target.value)}
-                    className="est-select"
-                  >
-                    {WIZARD_STYLES.map((st) => (
-                      <option key={st.id} value={st.id}>
-                        {st.name}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="est-select-wrap">
+                    <select
+                      value={styleId}
+                      onChange={(event) => setStyleId(event.target.value)}
+                      className="est-select"
+                    >
+                      {WIZARD_STYLES.map((st) => (
+                        <option key={st.id} value={st.id}>
+                          {st.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} className="est-select-chevron" aria-hidden="true" />
+                  </span>
                 </label>
 
                 <div className="est-field est-field--stepper">
                   <div className="est-slider-head">
                     <span>Thêm trang nội dung phụ (+0,8 tr / trang)</span>
-                    <strong className="est-slider-badge">
+                    <strong className={`est-slider-badge${extraPages > 0 ? " is-active" : ""}`}>
                       {extraPages === 0 ? "Theo gói chuẩn" : `+${extraPages} trang (+${formatMillions(extraPagesCost)} tr)`}
                     </strong>
                   </div>
-                  <div className="est-slider-row">
-                    <button
-                      type="button"
-                      className="est-step-btn"
-                      aria-label="Giảm số trang phụ"
-                      disabled={extraPages === 0}
-                      onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
-                    >
-                      <Minus size={14} />
-                    </button>
-                    <input
-                      type="range"
-                      min={0}
-                      max={10}
-                      step={1}
-                      value={extraPages}
-                      onChange={(event) => setExtraPages(Number(event.target.value))}
-                      className="est-range"
-                      aria-label="Chọn số trang nội dung phụ"
-                    />
-                    <button
-                      type="button"
-                      className="est-step-btn"
-                      aria-label="Tăng số trang phụ"
-                      disabled={extraPages >= 10}
-                      onClick={() => setExtraPages((p) => Math.min(10, p + 1))}
-                    >
-                      <Plus size={14} />
-                    </button>
+                  <div className="est-slider-box">
+                    <div className="est-slider-row">
+                      <button
+                        type="button"
+                        className="est-step-btn"
+                        aria-label="Giảm số trang phụ"
+                        disabled={extraPages === 0}
+                        onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <input
+                        type="range"
+                        min={0}
+                        max={MAX_EXTRA_PAGES}
+                        step={1}
+                        value={extraPages}
+                        onChange={(event) => setExtraPages(Number(event.target.value))}
+                        className="est-range"
+                        style={{ "--range-pct": `${(extraPages / MAX_EXTRA_PAGES) * 100}%` } as CSSProperties}
+                        aria-label="Chọn số trang nội dung phụ"
+                      />
+                      <button
+                        type="button"
+                        className="est-step-btn"
+                        aria-label="Tăng số trang phụ"
+                        disabled={extraPages >= MAX_EXTRA_PAGES}
+                        onClick={() => setExtraPages((p) => Math.min(MAX_EXTRA_PAGES, p + 1))}
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+                    <div className="est-slider-ticks" aria-hidden="true">
+                      <span>0</span>
+                      <span>2</span>
+                      <span>4</span>
+                      <span>6</span>
+                      <span>8</span>
+                      <span>10 trang</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -241,6 +281,7 @@ export function ProjectBriefWizard({
               <div className="addon-grid">
                 {WIZARD_ADDONS.map((addon) => {
                   const active = addonIds.includes(addon.id);
+                  const AddonIcon = ADDON_ICONS[addon.id] ?? Globe;
                   return (
                     <button
                       key={addon.id}
@@ -249,6 +290,9 @@ export function ProjectBriefWizard({
                       aria-pressed={active}
                       onClick={() => toggleAddon(addon.id)}
                     >
+                      <span className="addon-icon" aria-hidden="true">
+                        <AddonIcon size={16} />
+                      </span>
                       <div className="addon-info">
                         <strong>{addon.name}</strong>
                         <span>+{formatMillions(addon.price)} tr · +{addon.days} ngày</span>
@@ -268,7 +312,9 @@ export function ProjectBriefWizard({
             <div className="est-quote-top">
               <div className="est-quote-bar">
                 <span>ƯỚC TÍNH TRỌN GÓI</span>
-                <span className="est-days-pill">{minDays}–{maxDays} ngày</span>
+                <span className="est-days-pill">
+                  <Clock size={12} aria-hidden="true" /> {minDays}–{maxDays} ngày
+                </span>
               </div>
 
               <div className="est-price-display">
@@ -284,12 +330,12 @@ export function ProjectBriefWizard({
               </div>
 
               <div className="est-payment-split">
-                <div>
-                  <span>Tạm ứng đợt 1 (50%)</span>
+                <div className="est-split-cell">
+                  <span>Đợt 1 · Khởi tạo (50%)</span>
                   <strong>{formatMillions(depositMillions)} tr</strong>
                 </div>
-                <div>
-                  <span>Nghiệm thu bàn giao (50%)</span>
+                <div className="est-split-cell">
+                  <span>Đợt 2 · Bàn giao (50%)</span>
                   <strong>{formatMillions(totalMillions - depositMillions)} tr</strong>
                 </div>
               </div>
@@ -328,10 +374,10 @@ export function ProjectBriefWizard({
                   href="#brief"
                   onClick={() => onApplyBrief(buildBriefText())}
                 >
-                  <ArrowDown size={13} /> Đưa xuống liên hệ
+                  <ArrowDown size={13} /> Gửi qua liên hệ
                 </a>
                 <button type="button" className="est-sub-btn" onClick={handleCopyBrief}>
-                  <Copy size={13} /> Sao chép tóm tắt
+                  <Copy size={13} /> Sao chép báo giá
                 </button>
               </div>
               {copyStatus && (

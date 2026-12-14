@@ -1,24 +1,32 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, Minus, Palette, Rocket, ShieldCheck } from "lucide-react";
 
 type MatrixGroup = "all" | "design" | "tech" | "delivery";
+type RowGroup = Exclude<MatrixGroup, "all">;
 
 interface MatrixRow {
-  readonly group: Exclude<MatrixGroup, "all">;
+  readonly group: RowGroup;
   readonly label: string;
   readonly detail: string;
   readonly landing: string | boolean;
   readonly business: string | boolean;
   readonly commerce: string | boolean;
+  readonly isMetric?: boolean;
 }
 
 const MATRIX_TABS: readonly { id: MatrixGroup; label: string }[] = [
-  { id: "all", label: "Tất cả hạng mục" },
+  { id: "all", label: "Tất cả" },
   { id: "design", label: "Thiết kế & Hiệu ứng" },
   { id: "tech", label: "Kỹ thuật & Bảo mật" },
   { id: "delivery", label: "Vận hành & Bàn giao" }
 ];
+
+const GROUP_META: Record<RowGroup, { label: string; Icon: typeof Palette }> = {
+  design: { label: "Thiết kế giao diện & Chuyển động", Icon: Palette },
+  tech: { label: "Hiệu năng, SEO & Bảo mật", Icon: ShieldCheck },
+  delivery: { label: "Tiến độ & Quyền sở hữu", Icon: Rocket }
+};
 
 const MATRIX_ROWS: readonly MatrixRow[] = [
   {
@@ -32,10 +40,10 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   {
     group: "design",
     label: "Hiệu ứng chuyển động (Motion 60fps)",
-    detail: "Chuyển động GPU mượt, tối ưu theo prefers-reduced-motion",
-    landing: "Cuộn mượt & hover cơ bản",
+    detail: "Chuyển động GPU mượt, tôn trọng prefers-reduced-motion",
+    landing: "Cuộn mượt & hover tinh tế",
     business: "Scroll reveal + tương tác vi mô",
-    commerce: "Lọc nhanh, giỏ hàng & phóng ảnh"
+    commerce: "Lọc nhanh, giỏ hàng & zoom ảnh"
   },
   {
     group: "design",
@@ -43,7 +51,8 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
     detail: "Kiểm thử từng điểm ảnh trên iOS, Android, Tablet và Desktop",
     landing: "390px → 1440px",
     business: "390px → 1440px",
-    commerce: "390px → 1440px"
+    commerce: "390px → 1440px",
+    isMetric: true
   },
   {
     group: "design",
@@ -51,7 +60,8 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
     detail: "Duyệt giao diện trước khi lập trình hoàn thiện",
     landing: "1 vòng duyệt",
     business: "2 vòng duyệt",
-    commerce: "2 vòng duyệt"
+    commerce: "2 vòng duyệt",
+    isMetric: true
   },
   {
     group: "tech",
@@ -75,7 +85,8 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
     detail: "Trải nghiệm chọn biến thể và đặt hàng tối ưu di động",
     landing: false,
     business: false,
-    commerce: "Tối đa 30 SP ban đầu"
+    commerce: "Tối đa 30 SP ban đầu",
+    isMetric: true
   },
   {
     group: "delivery",
@@ -83,7 +94,8 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
     detail: "Cam kết mốc duyệt từng chặng ngay khi khởi động",
     landing: "5–7 ngày",
     business: "10–14 ngày",
-    commerce: "14–21 ngày"
+    commerce: "14–21 ngày",
+    isMetric: true
   },
   {
     group: "delivery",
@@ -103,9 +115,24 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   }
 ];
 
-function renderVal(val: string | boolean) {
-  if (val === true) return <Check size={16} className="cmp-yes" aria-label="Bao gồm" />;
-  if (val === false) return <Minus size={16} className="cmp-no" aria-label="Không bao gồm" />;
+function renderVal(val: string | boolean, isMetric?: boolean, featured?: boolean) {
+  if (val === true) {
+    return (
+      <span className={`cmp-check-pill${featured ? " is-featured" : ""}`} aria-label="Bao gồm">
+        <Check size={13} strokeWidth={2.6} />
+      </span>
+    );
+  }
+  if (val === false) {
+    return (
+      <span className="cmp-no-pill" aria-label="Không bao gồm">
+        <Minus size={14} />
+      </span>
+    );
+  }
+  if (isMetric) {
+    return <span className={`cmp-metric-pill${featured ? " is-featured" : ""}`}>{val}</span>;
+  }
   return <span className="cmp-text">{val}</span>;
 }
 
@@ -116,14 +143,14 @@ interface ComparisonMatrixProps {
 
 export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonMatrixProps) {
   const [group, setGroup] = useState<MatrixGroup>("all");
-  const rows = group === "all" ? MATRIX_ROWS : MATRIX_ROWS.filter((r) => r.group === group);
+  const visibleGroups: RowGroup[] = group === "all" ? ["design", "tech", "delivery"] : [group];
 
   return (
     <div className="comparison-wrap" aria-label="Bảng đối chiếu chi tiết các hạng mục giữa 3 gói">
       <div className="comparison-head-bar">
-        <div>
+        <div className="comparison-head-copy">
           <h3>Đối chiếu chi tiết thiết kế, hiệu ứng &amp; kỹ thuật</h3>
-          <p>Xem rõ từng hạng mục bạn nhận được trước khi chốt gói triển khai.</p>
+          <p>Minh bạch từng tiêu chuẩn bạn nhận được trước khi chốt gói triển khai.</p>
         </div>
 
         <div className="matrix-tabs" role="tablist" aria-label="Lọc nhóm tiêu chí so sánh">
@@ -142,7 +169,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   <motion.span
                     layoutId="matrix-tab-pill"
                     className="matrix-tab-bg"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    transition={{ type: "spring", stiffness: 440, damping: 34 }}
                   />
                 )}
                 <span className="matrix-tab-label">{tab.label}</span>
@@ -156,33 +183,56 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
         <table className="comparison-table">
           <thead>
             <tr>
-              <th scope="col">Hạng mục triển khai</th>
+              <th scope="col">
+                <span className="cmp-col-kicker">Phạm vi bàn giao</span>
+                <span className="cmp-col-title">Hạng mục triển khai</span>
+              </th>
               <th scope="col" className={selectedPlanId === "landing" ? "is-col-selected" : undefined}>
-                Landing page
+                <span className="cmp-col-kicker">Khởi đầu nhanh</span>
+                <span className="cmp-col-title">Landing page</span>
                 <small>Từ 5,9 triệu</small>
               </th>
               <th scope="col" className="is-col-featured">
-                Website doanh nghiệp
-                <small>Từ 9,9 triệu · Khuyên dùng</small>
+                <span className="cmp-col-badge">Khuyên dùng</span>
+                <span className="cmp-col-title">Website doanh nghiệp</span>
+                <small>Từ 9,9 triệu</small>
               </th>
               <th scope="col" className={selectedPlanId === "commerce" ? "is-col-selected" : undefined}>
-                Website bán hàng
+                <span className="cmp-col-kicker">Bán hàng toàn diện</span>
+                <span className="cmp-col-title">Website bán hàng</span>
                 <small>Từ 18,9 triệu</small>
               </th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">
-                  <strong className="cmp-row-title">{row.label}</strong>
-                  <span className="cmp-row-detail">{row.detail}</span>
-                </th>
-                <td>{renderVal(row.landing)}</td>
-                <td className="is-col-featured">{renderVal(row.business)}</td>
-                <td>{renderVal(row.commerce)}</td>
-              </tr>
-            ))}
+            {visibleGroups.map((grp) => {
+              const groupRows = MATRIX_ROWS.filter((r) => r.group === grp);
+              const { label, Icon } = GROUP_META[grp];
+              return (
+                <Fragment key={grp}>
+                  {group === "all" && (
+                    <tr className="cmp-group-row">
+                      <th scope="colgroup" colSpan={4}>
+                        <span className="cmp-group-pill">
+                          <Icon size={13} /> {label}
+                        </span>
+                      </th>
+                    </tr>
+                  )}
+                  {groupRows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">
+                        <strong className="cmp-row-title">{row.label}</strong>
+                        <span className="cmp-row-detail">{row.detail}</span>
+                      </th>
+                      <td>{renderVal(row.landing, row.isMetric, false)}</td>
+                      <td className="is-col-featured">{renderVal(row.business, row.isMetric, true)}</td>
+                      <td>{renderVal(row.commerce, row.isMetric, false)}</td>
+                    </tr>
+                  ))}
+                </Fragment>
+              );
+            })}
           </tbody>
           <tfoot>
             <tr>
@@ -202,7 +252,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   className="cmp-pick-link cmp-pick-link--primary"
                   onClick={() => onSelectPlanId("business")}
                 >
-                  Ước tính <ArrowRight size={13} />
+                  Ước tính gói này <ArrowRight size={13} />
                 </a>
               </td>
               <td>
