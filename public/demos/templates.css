@@ -1603,3 +1603,58 @@ a,button {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* --- 2026 Modern Micro-Interactions & Visual Depth Upgrade across all 9 Demos --- */
+@keyframes demoFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+  animation: demoFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sample-button {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
+}
+
+.sample-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+}
+
+.gallery-card,
+.bento-card,
+.saas-plan,
+.menu-card,
+.story-card,
+.treatment-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.gallery-card:hover,
+.bento-card:hover,
+.saas-plan:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgb(15 23 42 / 10%);
+}
+
+.gallery-card img,
+.sample-hero-media img,
+.saas-showcase-frame img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  .sample-button,
+  .gallery-card,
+  .bento-card,
+  .saas-plan,
+  .gallery-card img { transition: none; }
+}

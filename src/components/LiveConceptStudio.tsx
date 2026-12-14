@@ -1,5 +1,17 @@
 import { useMemo, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Laptop, MonitorSmartphone, Smartphone, Tablet, X } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Laptop,
+  MonitorSmartphone,
+  Search,
+  Smartphone,
+  Tablet,
+  X
+} from "lucide-react";
 import { CONCEPTS, type ConceptCategory } from "../data/studioData";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
@@ -17,29 +29,36 @@ const VIEWPORTS: readonly { id: ViewportMode; label: string; icon: typeof Laptop
   { id: "mobile", label: "Mobile", icon: Smartphone, width: "390px" }
 ];
 
-const CONCEPT_DOMAINS: Record<string, string> = {
-  interior: "forme-studio.vn",
-  "studio-dark": "vectra-lab.ai",
-  resort: "song-retreat.vn",
-  luxury: "atelier-vo.vn",
-  saas: "khoai-flow.vn",
-  cafe: "nau-roastery.vn",
-  store: "la-va-hat.vn",
-  wellness: "an-yen.vn",
-  restaurant: "bep-mua.vn"
+const CONCEPT_META: Record<string, { domain: string; budget: string }> = {
+  interior: { domain: "forme-studio.vn", budget: "Từ 9,9 tr" },
+  "studio-dark": { domain: "vectra-lab.ai", budget: "Từ 9,9 tr" },
+  resort: { domain: "song-retreat.vn", budget: "Từ 9,9 tr" },
+  luxury: { domain: "atelier-vo.vn", budget: "Từ 18,9 tr" },
+  saas: { domain: "khoai-flow.vn", budget: "Từ 9,9 tr" },
+  cafe: { domain: "nau-roastery.vn", budget: "Từ 5,9 tr" },
+  store: { domain: "la-va-hat.vn", budget: "Từ 18,9 tr" },
+  wellness: { domain: "an-yen.vn", budget: "Từ 5,9 tr" },
+  restaurant: { domain: "bep-mua.vn", budget: "Từ 5,9 tr" }
 };
 
 export function LiveConceptStudio() {
   const [category, setCategory] = useState<ConceptCategory>("all");
+  const [query, setQuery] = useState<string>("");
   const [previewConceptId, setPreviewConceptId] = useState<string | null>(null);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [loadedId, setLoadedId] = useState<string>("");
   const previewRef = useRef<HTMLDivElement | null>(null);
 
-  const filtered = useMemo(
-    () => (category === "all" ? CONCEPTS : CONCEPTS.filter((item) => item.category === category)),
-    [category]
-  );
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return CONCEPTS.filter((item) => {
+      const matchCat = category === "all" || item.category === category;
+      if (!matchCat) return false;
+      if (!q) return true;
+      const haystack = `${item.name} ${item.tag} ${item.summary} ${item.pills.join(" ")}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [category, query]);
 
   const previewConcept = useMemo(
     () => (previewConceptId ? CONCEPTS.find((c) => c.id === previewConceptId) ?? null : null),
@@ -74,11 +93,12 @@ export function LiveConceptStudio() {
             <h2 id="work-title">Chín giải pháp giao diện cho các lĩnh vực kinh doanh.</h2>
           </div>
           <p className="section-intro">
-            Nhấn trực tiếp vào ảnh để mở toàn bộ trang mẫu riêng, hoặc dùng nút xem thử để kiểm tra hiển thị Desktop, Tablet và Mobile ngay trên trang.
+            Tìm nhanh theo ngành nghề hoặc từ khóa, nhấn vào ảnh để mở trang mẫu đầy đủ hoặc dùng nút <strong>Xem thử</strong> để kiểm tra trực tiếp trên Desktop, Tablet và Mobile.
           </p>
         </div>
 
-        <div className="filter-bar">
+        {/* Search + Industry Filter Toolbar */}
+        <div className="filter-toolbar">
           <div className="filter-tabs" role="group" aria-label="Lọc mẫu giao diện theo ngành">
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
@@ -95,12 +115,40 @@ export function LiveConceptStudio() {
               );
             })}
           </div>
-          <span className="filter-note">Mẫu concept tự xây dựng · Nội dung &amp; ảnh stock minh họa</span>
+
+          <div className="filter-search-wrap">
+            <Search size={15} className="filter-search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Tìm ngành, phong cách (vd: SaaS, Resort...)"
+              className="filter-search-input"
+              aria-label="Tìm kiếm mẫu giao diện theo từ khóa"
+            />
+            {query && (
+              <button
+                type="button"
+                className="filter-search-clear"
+                aria-label="Xóa từ khóa tìm kiếm"
+                onClick={() => setQuery("")}
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Minimalist On-Demand Live Device Previewer */}
         {previewConcept && (
-          <div ref={previewRef} className="preview-drawer" aria-label={`Xem thử giao diện ${previewConcept.name}`}>
+          <motion.div
+            ref={previewRef}
+            className="preview-drawer"
+            aria-label={`Xem thử giao diện ${previewConcept.name}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+          >
             <div className="preview-drawer-bar">
               <div className="preview-drawer-title">
                 <div className="preview-step-arrows" role="group" aria-label="Chuyển mẫu trước hoặc sau">
@@ -172,73 +220,97 @@ export function LiveConceptStudio() {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
 
-        {/* Sharp, Large-Photo 3-Column Corporate Portfolio Grid */}
-        <div className="concept-grid">
-          {filtered.map((item) => {
-            const isPreviewing = previewConceptId === item.id;
-            return (
-              <article
-                key={item.id}
-                className={`concept-card${isPreviewing ? " is-active" : ""}`}
-              >
-                <div className="card-browser-chrome" aria-hidden="true">
-                  <span className="card-chrome-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="card-chrome-url">{CONCEPT_DOMAINS[item.id] ?? `${item.id}.vn`}</span>
-                </div>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="concept-card-media"
-                  aria-label={`Mở trang mẫu ${item.name}`}
+        {/* Sharp Browser-Framed 3-Column Portfolio Grid */}
+        {filtered.length === 0 ? (
+          <div className="filter-empty">
+            <p>Không tìm thấy mẫu giao diện phù hợp với từ khóa &ldquo;{query}&rdquo;.</p>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => {
+                setCategory("all");
+                setQuery("");
+              }}
+            >
+              Hiển thị lại cả 9 mẫu
+            </button>
+          </div>
+        ) : (
+          <div className="concept-grid">
+            {filtered.map((item, idx) => {
+              const isPreviewing = previewConceptId === item.id;
+              const meta = CONCEPT_META[item.id] ?? { domain: `${item.id}.vn`, budget: "Từ 9,9 tr" };
+              return (
+                <motion.article
+                  key={item.id}
+                  className={`concept-card${isPreviewing ? " is-active" : ""}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    className={item.imageTop ? "img-top" : undefined}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <div className="concept-card-body">
-                  <span className="concept-tag">{item.tag}</span>
-                  <h3>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer">
-                      {item.name}
-                    </a>
-                  </h3>
-                  <p>{item.summary}</p>
-                  <div className="concept-card-actions">
-                    <a
-                      className="concept-link-primary"
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Mở trang mẫu <ArrowUpRight size={14} />
-                    </a>
-                    <button
-                      type="button"
-                      className="concept-preview-trigger"
-                      onClick={() => openPreview(item.id)}
-                    >
-                      <MonitorSmartphone size={14} />
-                      <span>{isPreviewing ? "Đang xem thử" : "Xem thử"}</span>
-                    </button>
+                  <div className="card-browser-chrome" aria-hidden="true">
+                    <span className="card-chrome-dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="card-chrome-url">{meta.domain}</span>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="concept-card-media"
+                    aria-label={`Mở trang mẫu ${item.name}`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className={item.imageTop ? "img-top" : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+
+                  <div className="concept-card-body">
+                    <div className="concept-card-toprow">
+                      <span className="concept-tag">{item.tag}</span>
+                      <span className="concept-budget-pill">{meta.budget}</span>
+                    </div>
+                    <h3>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.name}
+                      </a>
+                    </h3>
+                    <p>{item.summary}</p>
+                    <div className="concept-card-actions">
+                      <a
+                        className="concept-link-primary"
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Mở trang mẫu <ArrowUpRight size={14} />
+                      </a>
+                      <button
+                        type="button"
+                        className="concept-preview-trigger"
+                        onClick={() => openPreview(item.id)}
+                      >
+                        <MonitorSmartphone size={14} />
+                        <span>{isPreviewing ? "Đang xem thử" : "Xem thử"}</span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

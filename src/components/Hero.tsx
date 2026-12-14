@@ -1,40 +1,95 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ExternalLink, Laptop, Smartphone } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 
-const HERO_DEMOS = [
-  { id: CONCEPTS[2].id, name: CONCEPTS[2].name, tag: "Nghỉ dưỡng", domain: "song-retreat.vn", href: CONCEPTS[2].href },
-  { id: CONCEPTS[1].id, name: CONCEPTS[1].name, tag: "AI & Tech", domain: "vectra-lab.ai", href: CONCEPTS[1].href },
-  { id: CONCEPTS[3].id, name: CONCEPTS[3].name, tag: "Thời trang", domain: "atelier-vo.vn", href: CONCEPTS[3].href },
-  { id: CONCEPTS[4].id, name: CONCEPTS[4].name, tag: "SaaS B2B", domain: "khoai-flow.vn", href: CONCEPTS[4].href },
-  { id: CONCEPTS[0].id, name: CONCEPTS[0].name, tag: "Kiến trúc", domain: "forme-studio.vn", href: CONCEPTS[0].href }
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const SHOWCASE_SLIDES = [
+  {
+    id: CONCEPTS[0].id,
+    name: CONCEPTS[0].name,
+    tag: CONCEPTS[0].tag,
+    domain: "forme-studio.vn",
+    image: CONCEPTS[0].image,
+    href: CONCEPTS[0].href,
+    summary: CONCEPTS[0].summary
+  },
+  {
+    id: CONCEPTS[1].id,
+    name: CONCEPTS[1].name,
+    tag: CONCEPTS[1].tag,
+    domain: "vectra-lab.ai",
+    image: CONCEPTS[1].image,
+    href: CONCEPTS[1].href,
+    summary: CONCEPTS[1].summary
+  },
+  {
+    id: CONCEPTS[2].id,
+    name: CONCEPTS[2].name,
+    tag: CONCEPTS[2].tag,
+    domain: "song-retreat.vn",
+    image: CONCEPTS[2].image,
+    href: CONCEPTS[2].href,
+    summary: CONCEPTS[2].summary
+  },
+  {
+    id: CONCEPTS[4].id,
+    name: CONCEPTS[4].name,
+    tag: CONCEPTS[4].tag,
+    domain: "khoai-flow.vn",
+    image: CONCEPTS[4].image,
+    href: CONCEPTS[4].href,
+    summary: CONCEPTS[4].summary
+  }
 ] as const;
 
 export function Hero() {
-  const [activeId, setActiveId] = useState<string>(HERO_DEMOS[0].id);
-  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
-  const [loadedId, setLoadedId] = useState<string>("");
-
-  const current = HERO_DEMOS.find((d) => d.id === activeId) ?? HERO_DEMOS[0];
+  const [slideIdx, setSlideIdx] = useState(0);
+  const current = SHOWCASE_SLIDES[slideIdx] ?? SHOWCASE_SLIDES[0];
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-glow" aria-hidden="true" />
       <div className="container hero-inner">
-        {/* Centered Apple / Framer Flagship Headline */}
         <div className="hero-center">
-          <p className="hero-pill">Mở Web Studio · Thiết kế &amp; lập trình website trọn gói</p>
-          <h1 id="hero-title" className="hero-title">
+          <motion.p
+            className="hero-pill"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            Mở Web Studio · Thiết kế &amp; lập trình website trọn gói
+          </motion.p>
+
+          <motion.h1
+            id="hero-title"
+            className="hero-title"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.06, ease: EASE }}
+          >
             Thiết kế website chuẩn quốc tế<br />
             <span className="hero-title-dim">cho thương hiệu và doanh nghiệp.</span>
-          </h1>
-          <p className="hero-lead">
-            Giao diện thiết kế riêng theo từng ngành, tối ưu tốc độ tải và hiển thị sắc nét trên mọi thiết bị — báo giá trọn gói từ 5,9 triệu và bàn giao 100% mã nguồn.
-          </p>
+          </motion.h1>
 
-          <div className="hero-actions">
+          <motion.p
+            className="hero-lead"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
+          >
+            Giao diện thiết kế riêng theo từng ngành, tối ưu tốc độ tải và hiển thị sắc nét trên mọi thiết bị — báo giá trọn gói từ 5,9 triệu và bàn giao 100% mã nguồn.
+          </motion.p>
+
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: EASE }}
+          >
             <a className="btn btn-dark btn-lg" href="#mau-thiet-ke">
-              Xem toàn bộ 9 mẫu <ArrowRight size={16} />
+              Khám phá 9 mẫu giao diện <ArrowRight size={16} />
             </a>
             <a
               className="btn btn-outline btn-lg"
@@ -44,31 +99,36 @@ export function Hero() {
             >
               Tư vấn qua Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
             </a>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Live Interactive Website Showcase (Actual Running Demos, Not Raw Stock Photos) */}
-        <div className="hero-stage-wrap">
-          <div className="hero-stage-tabs" role="tablist" aria-label="Chọn website mẫu chạy trực tiếp">
-            {HERO_DEMOS.map((demo) => {
-              const active = demo.id === current.id;
+        {/* Minimalist Studio Mockup Stage (Zero Heavy Iframe on Hero — Crisp Fast Photo Mockup) */}
+        <motion.div
+          className="hero-mockup-stage"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.22, ease: EASE }}
+        >
+          <div className="hero-stage-tabs" role="tablist" aria-label="Chọn dự án mẫu tiêu biểu">
+            {SHOWCASE_SLIDES.map((item, idx) => {
+              const active = idx === slideIdx;
               return (
                 <button
-                  key={demo.id}
+                  key={item.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
                   className={`stage-tab${active ? " is-active" : ""}`}
-                  onClick={() => setActiveId(demo.id)}
+                  onClick={() => setSlideIdx(idx)}
                 >
-                  <strong>{demo.name}</strong>
-                  <span>{demo.tag}</span>
+                  <strong>{item.name}</strong>
+                  <span>{item.tag}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="studio-display">
+          <div className="studio-mockup-shell">
             <div className="studio-display-bar">
               <div className="display-dots" aria-hidden="true">
                 <i />
@@ -77,73 +137,70 @@ export function Hero() {
               </div>
               <div className="display-url">{current.domain}</div>
               <div className="display-controls">
-                <div className="display-vp-group" role="group" aria-label="Chuyển khung nhìn máy tính hoặc điện thoại">
-                  <button
-                    type="button"
-                    className={`display-vp-btn${viewport === "desktop" ? " is-active" : ""}`}
-                    aria-pressed={viewport === "desktop"}
-                    onClick={() => setViewport("desktop")}
-                    aria-label="Xem bản máy tính"
-                  >
-                    <Laptop size={14} /> Desktop
-                  </button>
-                  <button
-                    type="button"
-                    className={`display-vp-btn${viewport === "mobile" ? " is-active" : ""}`}
-                    aria-pressed={viewport === "mobile"}
-                    onClick={() => setViewport("mobile")}
-                    aria-label="Xem bản điện thoại"
-                  >
-                    <Smartphone size={14} /> Mobile
-                  </button>
-                </div>
                 <a
                   className="display-ext-link"
                   href={current.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Mở toàn màn hình <ExternalLink size={13} />
+                  Mở trang mẫu <ArrowUpRight size={13} />
                 </a>
               </div>
             </div>
 
-            <div className={`studio-display-viewport studio-display-viewport--${viewport}`}>
-              <div className={`studio-display-frame studio-display-frame--${viewport}`}>
-                {loadedId !== current.id && (
-                  <div className="display-loading" aria-hidden="true">
-                    Đang tải website mẫu {current.name}...
-                  </div>
-                )}
-                <iframe
+            <a
+              href={current.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="studio-mockup-canvas"
+              aria-label={`Mở trang mẫu ${current.name}`}
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
                   key={current.id}
-                  src={current.href}
-                  title={`Website mẫu trực tiếp ${current.name}`}
-                  onLoad={() => setLoadedId(current.id)}
+                  src={current.image}
+                  alt={`Mockup giao diện website ${current.name}`}
+                  fetchPriority="high"
+                  decoding="async"
+                  initial={{ opacity: 0.2, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.2 }}
+                  transition={{ duration: 0.45, ease: EASE }}
                 />
+              </AnimatePresence>
+              <div className="studio-mockup-scrim" />
+              <div className="studio-mockup-caption">
+                <div>
+                  <span>{current.tag}</span>
+                  <strong>{current.name}</strong>
+                  <p>{current.summary}</p>
+                </div>
+                <span className="mockup-open-pill">
+                  Xem toàn bộ trang <ArrowUpRight size={14} />
+                </span>
               </div>
-            </div>
+            </a>
           </div>
 
           <div className="hero-proof-bar" id="nang-luc">
             <div>
-              <strong>Từ 5,9 triệu</strong>
-              <span>Báo giá trọn gói, không phát sinh</span>
+              <strong><Check size={14} /> Từ 5,9 triệu trọn gói</strong>
+              <span>Báo giá rõ ràng, không chi phí ẩn</span>
             </div>
             <div>
-              <strong>5–21 ngày</strong>
+              <strong><Check size={14} /> 5–21 ngày bàn giao</strong>
               <span>Duyệt giao diện trước khi lập trình</span>
             </div>
             <div>
-              <strong>100% Mã nguồn</strong>
-              <span>Toàn quyền sở hữu &amp; cấu hình bảo mật</span>
+              <strong><Check size={14} /> 100% Mã nguồn sạch</strong>
+              <span>Toàn quyền sở hữu &amp; bảo mật CSP</span>
             </div>
             <div>
-              <strong>Hỗ trợ 1-1</strong>
-              <span>Trực tiếp qua Zalo {STUDIO_CONTACT.phoneDisplay}</span>
+              <strong><Check size={14} /> Hỗ trợ trực tiếp 1-1</strong>
+              <span>Trao đổi nhanh qua Zalo {STUDIO_CONTACT.phoneDisplay}</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

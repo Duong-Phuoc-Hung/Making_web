@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -7,6 +8,7 @@ import {
   ChevronDown,
   Copy,
   MessageCircle,
+  Minus,
   Phone
 } from "lucide-react";
 import { Navbar } from "./components/Navbar";
@@ -20,6 +22,24 @@ import {
   SERVICES,
   STUDIO_CONTACT
 } from "./data/studioData";
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const COMPARISON_ROWS = [
+  { label: "Số lượng trang tiêu chuẩn", landing: "1 trang dài", business: "Tối đa 6 trang", commerce: "Đa trang + 30 SP" },
+  { label: "Thời gian hoàn thiện", landing: "5–7 ngày", business: "10–14 ngày", commerce: "14–21 ngày" },
+  { label: "Thiết kế giao diện riêng theo thương hiệu", landing: true, business: true, commerce: true },
+  { label: "Tối ưu hiển thị di động & SEO on-page", landing: true, business: true, commerce: true },
+  { label: "Số vòng chỉnh sửa giao diện chi tiết", landing: "1 vòng", business: "2 vòng", commerce: "2 vòng" },
+  { label: "Giỏ hàng, bộ lọc & trang chi tiết sản phẩm", landing: false, business: false, commerce: true },
+  { label: "Bàn giao 100% mã nguồn & cấu hình bảo mật", landing: true, business: true, commerce: true }
+] as const;
+
+function renderCellValue(val: string | boolean) {
+  if (val === true) return <Check size={16} className="cmp-yes" aria-label="Có" />;
+  if (val === false) return <Minus size={16} className="cmp-no" aria-label="Không gồm" />;
+  return <span>{val}</span>;
+}
 
 export function App() {
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
@@ -64,13 +84,13 @@ export function App() {
       <Navbar />
 
       <main id="main">
-        {/* Enterprise B2B Navy Hero */}
+        {/* Minimalist Studio Mockup Hero */}
         <Hero />
 
-        {/* 9 Industry Portfolio Grid + On-Demand Live Device Previewer */}
+        {/* Searchable 9-Demo Portfolio Grid + On-Demand Live Device Previewer */}
         <LiveConceptStudio />
 
-        {/* Enterprise Services & Pricing Table */}
+        {/* Enterprise Services, Pricing Cards & Detailed Comparison Table */}
         <section className="section band-white" id="dich-vu" aria-labelledby="pricing-title">
           <div className="container" id="bang-gia">
             <div className="section-head">
@@ -84,12 +104,16 @@ export function App() {
             </div>
 
             <div className="pricing-grid">
-              {PRICING_TIERS.map((tier) => {
+              {PRICING_TIERS.map((tier, idx) => {
                 const isSelected = selectedPlanId === tier.id;
                 return (
-                  <article
+                  <motion.article
                     key={tier.id}
                     className={`pricing-card${tier.featured ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                   >
                     <div className="pricing-top">
                       <span className="pricing-kicker">{tier.kicker}</span>
@@ -120,9 +144,39 @@ export function App() {
                     >
                       Chọn gói &amp; dự trù <ArrowRight size={14} />
                     </a>
-                  </article>
+                  </motion.article>
                 );
               })}
+            </div>
+
+            {/* Detailed Side-by-Side Comparison Matrix */}
+            <div className="comparison-wrap" aria-label="Bảng đối chiếu chi tiết 3 gói website">
+              <div className="comparison-head-bar">
+                <h3>So sánh chi tiết hạng mục giữa các gói</h3>
+                <span>Áp dụng cho mọi dự án mới</span>
+              </div>
+              <div className="comparison-scroll">
+                <table className="comparison-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tiêu chí triển khai</th>
+                      <th scope="col">Landing page<small>5,9 tr</small></th>
+                      <th scope="col" className="is-col-featured">Website doanh nghiệp<small>9,9 tr</small></th>
+                      <th scope="col">Website bán hàng<small>18,9 tr</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row">{row.label}</th>
+                        <td>{renderCellValue(row.landing)}</td>
+                        <td className="is-col-featured">{renderCellValue(row.business)}</td>
+                        <td>{renderCellValue(row.commerce)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             <div className="specialized-table" role="list" aria-label="Dịch vụ triển khai theo yêu cầu">
@@ -142,7 +196,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Clean Enterprise Budget Estimator */}
+        {/* Budget Estimator with 1-Click Copy + Open Zalo */}
         <ProjectBriefWizard
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
@@ -152,7 +206,7 @@ export function App() {
           }}
         />
 
-        {/* Enterprise 4-Step Implementation Process */}
+        {/* 4-Step Implementation Process */}
         <section className="section band-white" id="quy-trinh" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
@@ -166,8 +220,15 @@ export function App() {
             </div>
 
             <div className="process-grid">
-              {PROCESS_STEPS.map((item) => (
-                <article key={item.number} className="process-card">
+              {PROCESS_STEPS.map((item, idx) => (
+                <motion.article
+                  key={item.number}
+                  className="process-card"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE }}
+                >
                   <div className="process-card-top">
                     <span className="process-step-num">Bước {item.number}</span>
                     <span className="process-phase">{item.phase}</span>
@@ -182,13 +243,13 @@ export function App() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* Smooth Framer Motion FAQ Accordion */}
         <section className="section band-tint" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head">
@@ -215,11 +276,19 @@ export function App() {
                       <span className="faq-question">{item.question}</span>
                       <ChevronDown className="faq-chevron" size={18} />
                     </button>
-                    {isOpen && (
-                      <div className="faq-body">
-                        <p className="faq-answer">{item.answer}</p>
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: EASE }}
+                          className="faq-body-wrap"
+                        >
+                          <p className="faq-answer">{item.answer}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}

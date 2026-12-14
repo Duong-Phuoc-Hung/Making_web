@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowDown, Copy, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Copy, MessageCircle, RotateCcw } from "lucide-react";
 import {
   PRICING_TIERS,
+  STUDIO_CONTACT,
   WIZARD_ADDONS,
   WIZARD_INDUSTRIES,
   WIZARD_STYLES
@@ -53,17 +54,37 @@ export function ProjectBriefWizard({
     return `Mở Web Studio — Yêu cầu báo giá: Ngành ${industry} | Định hướng: ${activeStyle.name} | Gói: ${activeTier.name} (${addonsText}) | Dự trù: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày làm việc.`;
   };
 
-  const handleCopyBrief = async () => {
+  const copySummary = async (): Promise<boolean> => {
     const text = buildBriefText();
     try {
       if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
         throw new Error("clipboard unavailable");
       }
       await navigator.clipboard.writeText(text);
-      setCopyStatus("Đã sao chép bảng tóm tắt — bạn có thể gửi trực tiếp qua Zalo.");
+      return true;
     } catch {
-      setCopyStatus("Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Chuyển xuống liên hệ.");
+      return false;
     }
+  };
+
+  const handleCopyBrief = async () => {
+    const ok = await copySummary();
+    setCopyStatus(
+      ok
+        ? "Đã sao chép bảng tóm tắt — bạn có thể dán trực tiếp vào Zalo."
+        : "Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Chuyển xuống liên hệ."
+    );
+  };
+
+  const handleCopyAndOpenZalo = async () => {
+    const ok = await copySummary();
+    onApplyBrief(buildBriefText());
+    setCopyStatus(
+      ok
+        ? "Đã sao chép sẵn nội dung & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
+        : "Đã mở Zalo — bạn có thể sao chép nội dung ở phần Liên hệ bên dưới."
+    );
+    window.open(STUDIO_CONTACT.zaloUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -72,10 +93,10 @@ export function ProjectBriefWizard({
         <div className="section-head">
           <div>
             <p className="section-label">Dự trù ngân sách</p>
-            <h2 id="wizard-title">Ước tính chi phí &amp; thời gian triển khai.</h2>
+            <h2 id="wizard-title">Ước tính chi phí &amp; gửi nhanh qua Zalo.</h2>
           </div>
           <p className="section-intro">
-            Chọn gói cơ bản, lĩnh vực hoạt động và các hạng mục mở rộng để ước tính ngân sách sơ bộ trước khi trao đổi trực tiếp.
+            Chọn gói nền tảng, lĩnh vực hoạt động và các hạng mục mở rộng — bấm <strong>Sao chép &amp; mở Zalo</strong> để gửi thẳng cấu hình dự án chỉ trong 1 bước.
           </p>
         </div>
 
@@ -213,15 +234,18 @@ export function ProjectBriefWizard({
             </div>
 
             <div className="summary-actions">
+              <button type="button" className="btn btn-primary" onClick={handleCopyAndOpenZalo}>
+                <MessageCircle size={15} /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} />
+              </button>
               <a
-                className="btn btn-primary"
+                className="btn btn-outline"
                 href="#brief"
                 onClick={() => onApplyBrief(buildBriefText())}
               >
-                Chuyển thông tin xuống liên hệ <ArrowDown size={15} />
+                Chuyển thông tin xuống liên hệ <ArrowDown size={14} />
               </a>
-              <button type="button" className="btn btn-outline" onClick={handleCopyBrief}>
-                <Copy size={14} /> Sao chép tóm tắt gửi Zalo
+              <button type="button" className="btn-text-copy" onClick={handleCopyBrief}>
+                <Copy size={13} /> Chỉ sao chép đoạn tóm tắt
               </button>
               {copyStatus && (
                 <p className="summary-status" role="status" aria-live="polite">
