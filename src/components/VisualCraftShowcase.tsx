@@ -1,99 +1,91 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Check, Gauge, Layers, MoveHorizontal, ShieldCheck, Smartphone, X } from "lucide-react";
+import { MoveHorizontal } from "lucide-react";
+
+const PILLARS = [
+  {
+    num: "01",
+    title: "Hiệu năng & chuyển động 60fps",
+    metric: "Font .woff2 tự host · GPU Transform",
+    desc: "Không kéo font ngoài làm giật trang, ảnh được nén đúng tỷ lệ và mọi hiệu ứng chạy thuần trên GPU giúp thao tác cuộn mượt ngay cả trên điện thoại tầm trung."
+  },
+  {
+    num: "02",
+    title: "Kiến trúc lưới chuẩn xác đa thiết bị",
+    metric: "390px Mobile → 1440px Desktop",
+    desc: "Từng khoảng thở, kích thước chữ và tỷ lệ ảnh được tính riêng cho iOS, Android, tablet và màn hình lớn — tuyệt đối không vỡ dòng hay đè nút bấm."
+  },
+  {
+    num: "03",
+    title: "Bảo mật CSP & toàn quyền sở hữu",
+    metric: "CSP 'self' · 100% Mã nguồn sạch",
+    desc: "Cấu hình sẵn header bảo mật chuẩn quốc tế, không khóa nền tảng và không thu thập dữ liệu ngầm — doanh nghiệp nắm trọn mã nguồn và tài khoản."
+  }
+] as const;
 
 export function VisualCraftShowcase() {
-  const [sliderPos, setSliderPos] = useState(54);
+  const [sliderPos, setSliderPos] = useState(50);
 
   return (
-    <section className="section section-soft" id="trai-nghiem" aria-labelledby="craft-title">
+    <section className="section band-alabaster" id="trai-nghiem" aria-labelledby="craft-title">
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">02 — Trực quan hóa chất lượng</p>
+            <p className="eyebrow">02 / Chuẩn mực kiến trúc giao diện</p>
             <h2 id="craft-title">
-              Nhìn thấy sự khác biệt
+              Từ khung lưới cấu trúc
               <br />
-              <span className="text-dim">trước khi bắt đầu dự án.</span>
+              <span className="ink-muted">đến trải nghiệm hoàn thiện.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Kéo thanh trượt để so sánh trực tiếp giữa bố cục website mẫu đại trà và chuẩn kiến trúc giao diện tại Mở Web Studio.
+            Mọi website tại Mở Web Studio đều bắt đầu bằng bản vẽ lưới thông tin (wireframe) chuẩn xác trước khi khoác lên hình ảnh, ánh sáng và chuyển động.
           </p>
         </div>
 
-        {/* Interactive Before / After UI Comparison Mockup */}
-        <motion.div
-          className="compare-shell"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
+        {/* Tasteful Architectural Wireframe vs Finished Editorial Comparison */}
+        <div className="compare-frame">
           <div className="compare-stage">
-            {/* AFTER Layer (Mở Web Studio Standard — Right/Full Base) */}
-            <div className="compare-layer compare-after" aria-label="Giao diện chuẩn Mở Web Studio">
-              <div className="mock-bar">
-                <span className="mock-pill mock-pill--good">
-                  <Check size={12} /> Chuẩn Mở Web Studio
-                </span>
-                <span className="mock-meta">60fps · CSP &apos;self&apos; · Font tự host</span>
-              </div>
-              <div className="mock-after-grid">
-                <div className="mock-after-copy">
-                  <span className="mock-kicker">KIẾN TRÚC NỘI DUNG RÕ RÀNG</span>
-                  <h4>Một thông điệp chính, một hành động rõ ràng.</h4>
-                  <p>Phân cấp thị giác chuẩn xác, khoảng thở rộng, ảnh sắc nét và tốc độ phản hồi tức thì trên di động.</p>
-                  <div className="mock-after-ctas">
-                    <span className="mock-btn-solid">Xem bảng giá</span>
-                    <span className="mock-btn-line">Nhắn Zalo ↗</span>
-                  </div>
-                </div>
-                <div className="mock-after-visual">
-                  <img src="/images/interior-modern.jpg" alt="Minh họa giao diện sạch chuẩn studio" loading="lazy" />
-                  <div className="mock-float-metric">
-                    <span>Tốc độ &amp; Tương phản</span>
-                    <strong>Chuẩn WCAG AA</strong>
-                  </div>
+            {/* Finished Editorial Surface (Base Layer) */}
+            <div className="compare-layer compare-finished" aria-label="Bản thiết kế hoàn thiện">
+              <img
+                src="/images/resort-villa.jpg"
+                alt="Bố cục hoàn thiện với ảnh kiến trúc nghỉ dưỡng sắc nét"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="compare-finished-scrim" />
+              <div className="compare-finished-content">
+                <span className="compare-label compare-label--dark">Bản hoàn thiện · Art Direction</span>
+                <div className="compare-finished-text">
+                  <span className="compare-kicker">SÓNG RETREAT · NGHỈ DƯỠNG</span>
+                  <h3>Một không gian tĩnh tại giữa biển và ánh hoàng hôn.</h3>
+                  <p>Phân cấp chữ rõ ràng, ảnh toàn khung sắc nét và nút hành động đặt đúng điểm nhìn tự nhiên.</p>
                 </div>
               </div>
             </div>
 
-            {/* BEFORE Layer (Cluttered Generic Template — Clipped by Slider) */}
+            {/* Architectural Wireframe Blueprint (Clipped Left Layer) */}
             <div
-              className="compare-layer compare-before"
+              className="compare-layer compare-blueprint"
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-              aria-label="Giao diện mẫu đại trà"
+              aria-label="Khung lưới kiến trúc wireframe"
             >
-              <div className="mock-bar">
-                <span className="mock-pill mock-pill--bad">
-                  <X size={12} /> Website mẫu đại trà
-                </span>
-                <span className="mock-meta">Nhồi nhét · Font hệ thống · Chậm</span>
-              </div>
-              <div className="mock-before-mess">
-                <div className="mock-before-banner">KHUYẾN MÃI 50% HÔM NAY — ĐĂNG KÝ NGAY!!!</div>
-                <div className="mock-before-cols">
-                  <div className="mock-before-box">
-                    <span className="mock-before-tag">POPUP</span>
-                    <h4>Chữ nhỏ, nhiều màu chói, không rõ dịch vụ chính là gì...</h4>
-                    <p>Đoạn văn dài đặc không khoảng thở, dùng font mặc định bị lỗi dấu tiếng Việt và nhồi nhiều banner cạnh tranh nhau.</p>
-                    <div className="mock-before-btns">
-                      <span>MUA NGAY</span>
-                      <span>LIÊN HỆ</span>
-                      <span>XEM THÊM</span>
-                    </div>
-                  </div>
-                  <div className="mock-before-sidebar">
-                    <div>Banner quảng cáo 1</div>
-                    <div>Form 12 ô bắt buộc</div>
-                    <div>Widget chat che chữ</div>
+              <div className="blueprint-grid" aria-hidden="true" />
+              <div className="blueprint-content">
+                <span className="compare-label compare-label--light">Bản vẽ lưới · 12-Col Architecture</span>
+                <div className="blueprint-wire">
+                  <div className="wire-line wire-line--sm" />
+                  <div className="wire-line wire-line--lg" />
+                  <div className="wire-line wire-line--md" />
+                  <div className="wire-meta-row">
+                    <span>Grid: 12 cols · Gutter 24px</span>
+                    <span>Type: 1.05 / -0.04em</span>
+                    <span>Contrast: WCAG AA+</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Draggable Visual Divider */}
             <div className="compare-divider" style={{ left: `${sliderPos}%` }} aria-hidden="true">
               <span className="compare-handle">
                 <MoveHorizontal size={16} />
@@ -102,80 +94,28 @@ export function VisualCraftShowcase() {
 
             <input
               type="range"
-              min={12}
-              max={88}
+              min={15}
+              max={85}
               value={sliderPos}
               onChange={(event) => setSliderPos(Number(event.target.value))}
               className="compare-range"
-              aria-label="Kéo để so sánh giữa website đại trà và chuẩn Mở Web Studio"
+              aria-label="Kéo để so sánh giữa bản vẽ lưới kiến trúc và giao diện hoàn thiện"
             />
           </div>
-        </motion.div>
+        </div>
 
-        {/* 3 Visual Architecture Craft Mockup Cards (No Plain Text Walls) */}
-        <div className="craft-bento">
-          <motion.article
-            className="craft-card"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-          >
-            <div className="craft-visual craft-visual--perf" aria-hidden="true">
-              <div className="gauge-ring">
-                <Gauge size={22} />
-                <strong>60fps</strong>
+        {/* 3 Swiss Editorial Hairline Pillars (Zero Box-in-Box) */}
+        <div className="pillars-ledger">
+          {PILLARS.map((item) => (
+            <article key={item.num} className="pillar-row">
+              <span className="pillar-num">{item.num}</span>
+              <div className="pillar-main">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
-              <div className="craft-bars">
-                <span><i style={{ width: "96%" }} /></span>
-                <span><i style={{ width: "92%" }} /></span>
-                <span><i style={{ width: "100%" }} /></span>
-              </div>
-            </div>
-            <h3>Tối ưu tốc độ &amp; chuyển động GPU</h3>
-            <p>Font Việt hóa tự host, ảnh nén chuẩn và hoạt ảnh chạy thuần trên GPU transform/opacity — mượt mà cả trên điện thoại tầm trung.</p>
-          </motion.article>
-
-          <motion.article
-            className="craft-card"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.12 }}
-          >
-            <div className="craft-visual craft-visual--devices" aria-hidden="true">
-              <div className="device-mini device-mini--desk">
-                <Layers size={16} />
-                <span>Desktop 1440px</span>
-              </div>
-              <div className="device-mini device-mini--mob">
-                <Smartphone size={15} />
-                <span>390px</span>
-              </div>
-            </div>
-            <h3>Chuẩn xác từng điểm ảnh đa thiết bị</h3>
-            <p>Thiết kế lưới co giãn riêng cho iOS, Android, máy tính bảng và màn hình lớn — không vỡ chữ, không tràn khung, không đè nút bấm.</p>
-          </motion.article>
-
-          <motion.article
-            className="craft-card"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.19 }}
-          >
-            <div className="craft-visual craft-visual--sec" aria-hidden="true">
-              <div className="sec-pill">
-                <ShieldCheck size={18} />
-                <span>CSP &apos;self&apos; · HTTPS · 100% Sở hữu</span>
-              </div>
-              <div className="sec-code">
-                <code>git clone your-company-website</code>
-              </div>
-            </div>
-            <h3>Bảo mật chuẩn quốc tế &amp; toàn quyền mã nguồn</h3>
-            <p>Cấu hình sẵn header bảo mật nghiêm ngặt, mã nguồn sạch không khóa nền tảng — doanh nghiệp nắm trọn tài khoản &amp; quyền vận hành.</p>
-          </motion.article>
+              <span className="pillar-metric">{item.metric}</span>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Laptop, Smartphone, Tablet } from "lucide-react";
 import { CONCEPTS, type ConceptCategory } from "../data/studioData";
 
@@ -40,33 +40,30 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
   const activeViewport = VIEWPORTS.find((v) => v.id === viewport) ?? VIEWPORTS[0];
 
   return (
-    <section className="section work-section" id="mau-thiet-ke" aria-labelledby="work-title">
+    <section className="section band-dark work-section" id="mau-thiet-ke" aria-labelledby="work-title">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head--dark">
           <div>
-            <p className="eyebrow">01 — Phòng trưng bày tương tác</p>
+            <p className="eyebrow">01 / Phòng trưng bày tương tác</p>
             <h2 id="work-title">
-              Mỗi ngành nghề,
+              Chín ngôn ngữ thẩm mỹ,
               <br />
-              <span className="text-dim">một ngôn ngữ riêng.</span>
+              <span className="ink-muted">kiểm chứng trực tiếp.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Chín trang concept đầy đủ với hệ màu, nhịp chữ và cách kể chuyện riêng — chuyển trực tiếp khung nhìn Desktop / Tablet / Mobile ngay tại đây hoặc mở toàn màn hình.
+            Mỗi ngành nghề đòi hỏi một hệ màu, tỷ lệ chữ và nhịp ảnh khác nhau. Chuyển đổi trực tiếp khung nhìn Desktop, Tablet, Mobile hoặc mở toàn màn hình để xem đầy đủ từng concept.
           </p>
         </div>
 
-        {/* Live Interactive Device Stage */}
-        <div className="studio-stage">
-          <div className="studio-stage-bar">
-            <div className="studio-stage-info">
-              <div className="browser-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="studio-stage-title">{activeConcept.name}</span>
-              <span className="studio-stage-tag">{activeConcept.tag}</span>
+        {/* Minimalist Gallery Screen */}
+        <div className="gallery-stage">
+          <div className="gallery-stage-bar">
+            <div className="gallery-stage-title-group">
+              <span className="gallery-live-dot" aria-hidden="true" />
+              <strong>{activeConcept.name}</strong>
+              <span className="gallery-stage-sep">/</span>
+              <span className="gallery-stage-tag">{activeConcept.tag}</span>
             </div>
 
             <div className="viewport-switcher" role="group" aria-label="Chọn kích thước thiết bị xem trước">
@@ -85,7 +82,7 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
                       <motion.span
                         layoutId="vp-pill"
                         className="vp-pill-bg"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
                       />
                     )}
                     <span className="vp-btn-inner">
@@ -98,7 +95,7 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             </div>
 
             <a
-              className="btn btn-ghost btn-sm"
+              className="btn btn-light-outline btn-sm"
               href={activeConcept.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -107,11 +104,11 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             </a>
           </div>
 
-          <div className="studio-iframe-canvas">
+          <div className="gallery-iframe-canvas">
             <motion.div
-              className={`studio-device-frame studio-device-frame--${viewport}`}
+              className={`gallery-device-frame gallery-device-frame--${viewport}`}
               animate={{ maxWidth: activeViewport.width }}
-              transition={{ type: "spring", stiffness: 260, damping: 28 }}
+              transition={{ type: "spring", stiffness: 280, damping: 30 }}
             >
               <iframe
                 key={activeConcept.id}
@@ -122,17 +119,15 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             </motion.div>
           </div>
 
-          <div className="studio-stage-foot">
+          <div className="gallery-stage-foot">
             <p>
-              <strong>{activeConcept.name}:</strong> {activeConcept.summary}
+              <strong>{activeConcept.name}</strong> — {activeConcept.summary}
             </p>
-            <span className="studio-disclosure">
-              Mẫu concept tự xây dựng · Nội dung &amp; ảnh stock chỉ để minh họa
-            </span>
+            <span>Mẫu concept tự xây dựng · Nội dung &amp; ảnh stock chỉ để minh họa</span>
           </div>
         </div>
 
-        {/* Category Filter + 9 Concept Cards */}
+        {/* Clean Architectural Filter Bar + 9 Editorial Cards */}
         <div className="filter-bar-row">
           <div className="filter-tabs" role="group" aria-label="Lọc concept theo ngành">
             {CATEGORIES.map((cat) => {
@@ -151,7 +146,7 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             })}
           </div>
           <span className="filter-count">
-            Hiển thị {filtered.length} / {CONCEPTS.length} concept
+            {filtered.length} / {CONCEPTS.length} concept
           </span>
         </div>
 
@@ -163,9 +158,9 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
                 <motion.article
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className={`concept-card${isSelected ? " is-selected" : ""}`}
                 >
@@ -183,14 +178,14 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
                         loading="lazy"
                         decoding="async"
                       />
-                      <span className="concept-card-badge">
-                        {isSelected ? "Đang xem trước" : "Xem trực tiếp"}
+                      <span className="concept-card-status">
+                        {isSelected ? "Đang hiển thị" : "Xem trực tiếp"}
                       </span>
                     </div>
                   </button>
 
                   <div className="concept-card-body">
-                    <div className="concept-card-head">
+                    <div className="concept-card-meta">
                       <span className="concept-tag">{item.tag}</span>
                       <span className="swatches" aria-hidden="true">
                         {item.palette.map((hex) => (
@@ -201,9 +196,7 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
                     <h3>{item.name}</h3>
                     <p>{item.summary}</p>
                     <div className="concept-card-foot">
-                      <span className="concept-pills">
-                        {item.pills[0]} · {item.pills[1]}
-                      </span>
+                      <span>{item.pills[0]} · {item.pills[1]}</span>
                       <a
                         className="concept-open-link"
                         href={item.href}

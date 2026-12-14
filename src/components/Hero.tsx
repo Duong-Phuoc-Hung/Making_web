@@ -1,151 +1,133 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Monitor, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 
-const HERO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface HeroProps {
   readonly onSelectConcept: (id: string) => void;
 }
 
 export function Hero({ onSelectConcept }: HeroProps) {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "center center"]
-  });
-
-  // Apple.com / Linear.app signature 3D scroll-choreographed stage tilt
-  const rotateX = useTransform(scrollYProgress, [0, 1], [11, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.4], [0.85, 1]);
-
-  const featuredConcepts = [CONCEPTS[0], CONCEPTS[1], CONCEPTS[2]];
+  const featured = [CONCEPTS[0], CONCEPTS[2], CONCEPTS[3], CONCEPTS[1]];
+  const [heroIdx, setHeroIdx] = useState(0);
+  const current = featured[heroIdx] ?? featured[0];
 
   return (
-    <section className="hero section" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
-        <div className="hero-top">
-          <div className="hero-headline-col">
-            <motion.p
-              className="eyebrow"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: HERO_EASE }}
-            >
-              Mở Web Studio — Thiết kế &amp; phát triển website chuẩn quốc tế
-            </motion.p>
-            <motion.h1
-              id="hero-title"
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.08, ease: HERO_EASE }}
-            >
-              Thiết kế website để khách hàng hiểu vì sao nên chọn bạn.
-            </motion.h1>
-          </div>
-
-          <motion.div
-            className="hero-aside"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.16, ease: HERO_EASE }}
-          >
-            <p className="hero-lead">
-              Landing page, website doanh nghiệp, cửa hàng trực tuyến và web app. Làm rõ cấu trúc nội dung, chuyển động mượt 60fps trên mọi thiết bị và bàn giao mã nguồn minh bạch.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#mau-thiet-ke">
-                Trải nghiệm 9 concept <ArrowDown size={15} />
-              </a>
-              <a
-                className="btn btn-ghost"
-                href={STUDIO_CONTACT.zaloUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Nhắn Zalo <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </motion.div>
+        <div className="hero-eyebrow-row">
+          <span className="eyebrow">Mở Web Studio · Thành lập tại Việt Nam</span>
+          <span className="hero-availability">
+            <i aria-hidden="true" /> Nhận dự án mới · Phản hồi trong ngày
+          </span>
         </div>
 
-        <motion.dl
-          className="hero-metrics"
-          aria-label="Thông tin dịch vụ"
-          initial={{ opacity: 0, y: 16 }}
+        <motion.h1
+          id="hero-title"
+          className="hero-title"
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.24, ease: HERO_EASE }}
+          transition={{ duration: 0.75, ease: EASE }}
         >
+          Thiết kế website để khách hàng hiểu vì sao nên chọn bạn.
+        </motion.h1>
+
+        <div className="hero-subrow">
+          <p className="hero-lead">
+            Landing page, website doanh nghiệp, cửa hàng trực tuyến và web app. Tổ chức nội dung mạch lạc, thẩm mỹ chuẩn quốc tế và bàn giao toàn quyền mã nguồn.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-dark" href="#mau-thiet-ke">
+              Khám phá 9 concept <ArrowDown size={15} />
+            </a>
+            <a
+              className="btn btn-outline"
+              href={STUDIO_CONTACT.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Nhắn Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
+
+        {/* Full-Bleed Architectural Cinema Reel (Zero Fake Browser Chrome) */}
+        <div className="hero-reel">
+          <div className="hero-reel-stage">
+            <AnimatePresence mode="wait">
+              <motion.a
+                key={current.id}
+                href="#mau-thiet-ke"
+                className="hero-reel-media"
+                onClick={() => onSelectConcept(current.id)}
+                initial={{ opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+              >
+                <img
+                  src={current.image}
+                  alt={current.alt}
+                  className={current.imageTop ? "img-top" : undefined}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <div className="hero-reel-scrim" />
+                <div className="hero-reel-overlay">
+                  <div className="hero-reel-caption">
+                    <span className="hero-reel-kicker">
+                      0{heroIdx + 1} / 0{featured.length} — {current.tag}
+                    </span>
+                    <strong>{current.name}</strong>
+                    <p>{current.summary}</p>
+                  </div>
+                  <span className="hero-reel-cta">
+                    Mở trong phòng xem trước <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </motion.a>
+            </AnimatePresence>
+          </div>
+
+          <div className="hero-reel-tabs" role="tablist" aria-label="Chọn hướng thiết kế tiêu biểu">
+            {featured.map((item, idx) => {
+              const active = idx === heroIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`hero-reel-tab${active ? " is-active" : ""}`}
+                  onClick={() => setHeroIdx(idx)}
+                >
+                  <span className="hero-tab-num">0{idx + 1}</span>
+                  <div>
+                    <strong>{item.name}</strong>
+                    <span>{item.tag}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <dl className="hero-ledger" aria-label="Thông số dịch vụ cốt lõi">
           <div>
-            <dt>Chi phí khởi điểm</dt>
+            <dt>Khởi điểm minh bạch</dt>
             <dd>Từ 5,9 triệu đồng</dd>
           </div>
           <div>
-            <dt>Trải nghiệm trực tiếp</dt>
-            <dd>9 concept tương tác Desktop · Tablet · Mobile</dd>
+            <dt>Bộ sưu tập trực tiếp</dt>
+            <dd>09 concept tương tác Desktop · Tablet · Mobile</dd>
           </div>
           <div>
-            <dt>Bàn giao minh bạch</dt>
-            <dd>100% mã nguồn &amp; phạm vi chốt trước khi làm</dd>
+            <dt>Quyền sở hữu</dt>
+            <dd>100% mã nguồn &amp; tên miền thuộc doanh nghiệp</dd>
           </div>
-        </motion.dl>
-
-        {/* Scroll-Choreographed 3D Perspective Studio Showcase */}
-        <div ref={stageRef} className="hero-stage-perspective">
-          <motion.div className="hero-browser-shell" style={{ rotateX, scale, opacity }}>
-            <div className="browser-chrome">
-              <div className="browser-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="browser-address">
-                <Monitor size={13} />
-                <span>mo-web-studio.vn / showcase-2026</span>
-              </div>
-              <span className="browser-badge">
-                <Sparkles size={12} /> 09 Concept
-              </span>
-            </div>
-
-            <div className="hero-triptych" aria-label="Ba hướng thiết kế tiêu biểu">
-              {featuredConcepts.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href="#mau-thiet-ke"
-                  className={`hero-card${idx === 0 ? " hero-card--lead" : ""}`}
-                  onClick={() => onSelectConcept(item.id)}
-                >
-                  <div className="hero-card-media">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      fetchPriority={idx === 0 ? "high" : "auto"}
-                      decoding="async"
-                    />
-                    <span className="hero-card-pill">Xem trực tiếp ↗</span>
-                  </div>
-                  <div className="hero-card-meta">
-                    <div>
-                      <span className="hero-card-index">0{idx + 1} · {item.tag}</span>
-                      <strong>{item.name}</strong>
-                    </div>
-                    <span className="swatches" aria-hidden="true">
-                      {item.palette.map((hex) => (
-                        <i key={hex} style={{ backgroundColor: hex }} />
-                      ))}
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </motion.div>
-          <p className="hero-note">
-            09 concept tự xây dựng · Thương hiệu, số liệu và ảnh stock trong mẫu chỉ để minh họa định hướng thiết kế.
-          </p>
-        </div>
+        </dl>
       </div>
     </section>
   );

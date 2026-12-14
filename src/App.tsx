@@ -9,10 +9,8 @@ import {
   Copy,
   MessageCircle,
   Phone,
-  Sparkles,
   X
 } from "lucide-react";
-import { AmbientCanvas } from "./components/AmbientCanvas";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { LiveConceptStudio } from "./components/LiveConceptStudio";
@@ -27,7 +25,7 @@ import {
   STUDIO_CONTACT
 } from "./data/studioData";
 
-const REVEAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function App() {
   const [activeConceptId, setActiveConceptId] = useState<string>(CONCEPTS[0].id);
@@ -41,7 +39,7 @@ export function App() {
   const [showBackTop, setShowBackTop] = useState<boolean>(false);
 
   useEffect(() => {
-    const onScroll = () => setShowBackTop(window.scrollY > 560);
+    const onScroll = () => setShowBackTop(window.scrollY > 640);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -64,7 +62,7 @@ export function App() {
       await navigator.clipboard.writeText(STUDIO_CONTACT.phoneRaw);
       setPhoneCopyStatus(`Đã sao chép số ${STUDIO_CONTACT.phoneDisplay}`);
     } catch {
-      setPhoneCopyStatus("Trình duyệt không hỗ trợ sao chép tự động — hãy bấm gọi trực tiếp.");
+      setPhoneCopyStatus("Trình duyệt chưa hỗ trợ sao chép tự động — hãy bấm gọi trực tiếp.");
     }
   };
 
@@ -75,9 +73,9 @@ export function App() {
         throw new Error("clipboard unavailable");
       }
       await navigator.clipboard.writeText(appliedBrief);
-      setBriefCopyStatus("Đã sao chép bản brief — dán ngay vào Zalo!");
+      setBriefCopyStatus("Đã sao chép bản brief — dán ngay vào Zalo.");
     } catch {
-      setBriefCopyStatus("Không thể sao chép tự động — bạn có thể bôi đen đoạn brief bên trên.");
+      setBriefCopyStatus("Không thể sao chép tự động — hãy bôi đen đoạn brief phía trên.");
     }
   };
 
@@ -85,7 +83,6 @@ export function App() {
 
   return (
     <div className="app-root">
-      <AmbientCanvas />
       <a className="skip-link" href="#main">
         Bỏ qua điều hướng
       </a>
@@ -93,43 +90,38 @@ export function App() {
       <Navbar />
 
       <main id="main">
+        {/* Hero — Architectural Warm Alabaster */}
         <Hero onSelectConcept={setActiveConceptId} />
 
+        {/* 01 — Live Concept Preview Studio (Dark Gallery Cinema Band) */}
         <LiveConceptStudio
           activeConceptId={activeConceptId}
           onSelectConcept={setActiveConceptId}
         />
 
+        {/* 02 — Architectural Craft & Wireframe Comparison (Warm Alabaster) */}
         <VisualCraftShowcase />
 
-        {/* 03 — Services Directory */}
-        <section className="section services-section" id="dich-vu" aria-labelledby="services-title">
+        {/* 03 — Services & Pricing (Pure White Swiss Editorial) */}
+        <section className="section band-white services-section" id="dich-vu" aria-labelledby="services-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">03 — Hạng mục triển khai</p>
+                <p className="eyebrow">03 / Hạng mục triển khai</p>
                 <h2 id="services-title">
                   Năm mô hình website,
                   <br />
-                  <span className="text-dim">một tiêu chuẩn hoàn thiện.</span>
+                  <span className="ink-muted">một tiêu chuẩn hoàn thiện.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Từ landing page ra mắt sản phẩm đến website doanh nghiệp, bán hàng và web app nội bộ — mọi dự án đều đi từ cấu trúc nội dung trước khi thiết kế.
+                Từ trang đích chiến dịch đến website doanh nghiệp, cửa hàng trực tuyến và web app nội bộ — mọi dự án đều được tổ chức cấu trúc nội dung trước khi thiết kế.
               </p>
             </div>
 
             <div className="services-list" role="list">
-              {SERVICES.map((service, idx) => (
-                <motion.article
-                  key={service.index}
-                  role="listitem"
-                  className="service-row"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.55, delay: idx * 0.04, ease: REVEAL_EASE }}
-                >
+              {SERVICES.map((service) => (
+                <article key={service.index} role="listitem" className="service-row">
                   <span className="service-index">{service.index}</span>
                   <div className="service-copy">
                     <h3>{service.name}</h3>
@@ -140,14 +132,14 @@ export function App() {
                     <strong className="service-price">{service.price}</strong>
                     <span className="service-time">{service.timeline}</span>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Pricing Cards */}
-        <section className="section section-soft pricing-section" id="bang-gia" aria-labelledby="pricing-title">
+        {/* Pricing Table (Pure White with High-Contrast Obsidian Center Column) */}
+        <section className="section band-white pricing-section" id="bang-gia" aria-labelledby="pricing-title">
           <div className="container">
             <div className="section-head">
               <div>
@@ -155,25 +147,21 @@ export function App() {
                 <h2 id="pricing-title">
                   Minh bạch từ đầu,
                   <br />
-                  <span className="text-dim">không chi phí ẩn.</span>
+                  <span className="ink-muted">không chi phí ẩn.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Mức giá khởi điểm theo từng quy mô. Chọn một gói để đưa trực tiếp xuống Trợ lý dự trù 4 bước bên dưới.
+                Mức giá khởi điểm theo từng quy mô. Chọn một gói để đưa trực tiếp xuống công cụ cấu hình dự trù 4 bước bên dưới.
               </p>
             </div>
 
             <div className="pricing-grid">
-              {PRICING_TIERS.map((tier, idx) => {
+              {PRICING_TIERS.map((tier) => {
                 const isSelected = selectedPlanId === tier.id;
                 return (
-                  <motion.article
+                  <article
                     key={tier.id}
                     className={`pricing-card${tier.featured ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.6, delay: idx * 0.07, ease: REVEAL_EASE }}
                   >
                     <div className="pricing-top">
                       <span className="pricing-kicker">{tier.kicker}</span>
@@ -199,22 +187,22 @@ export function App() {
 
                     <a
                       href="#tro-ly-du-an"
-                      className={`btn ${tier.featured ? "btn-primary" : "btn-ghost"} pricing-cta`}
+                      className={`btn ${tier.featured ? "btn-light" : "btn-dark"} pricing-cta`}
                       onClick={() => setSelectedPlanId(tier.id)}
                     >
-                      Tùy chỉnh gói này <ArrowRight size={14} />
+                      Cấu hình gói này <ArrowRight size={14} />
                     </a>
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>
             <p className="pricing-footnote">
-              Cần Web app chuyên biệt hoặc cổng vận hành nội bộ? Phạm vi kỹ thuật từ <strong>40 triệu đồng</strong> — trao đổi trực tiếp qua Zalo để nhận kiến trúc đề xuất.
+              Cần Web app theo yêu cầu hoặc cổng vận hành nội bộ? Phạm vi kỹ thuật từ <strong>40 triệu đồng</strong> — trao đổi trực tiếp qua Zalo để nhận kiến trúc đề xuất.
             </p>
           </div>
         </section>
 
-        {/* 04 — 4-Step Project Brief & Budget Wizard */}
+        {/* 04 — 4-Step Project Brief & Budget Wizard (Warm Alabaster) */}
         <ProjectBriefWizard
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
@@ -224,20 +212,20 @@ export function App() {
           }}
         />
 
-        {/* 05 — Interactive 4-Step Process */}
-        <section className="section section-soft process-section" id="quy-trinh" aria-labelledby="process-title">
+        {/* 05 — 4-Step Interactive Process (Pure White) */}
+        <section className="section band-white process-section" id="quy-trinh" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">05 — Quy trình làm việc</p>
+                <p className="eyebrow">05 / Quy trình làm việc</p>
                 <h2 id="process-title">
                   Bốn chặng rõ ràng,
                   <br />
-                  <span className="text-dim">duyệt từng mốc trước khi code.</span>
+                  <span className="ink-muted">duyệt từng mốc trước khi code.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Mỗi chặng đều có đầu ra cụ thể để bạn kiểm soát tiến độ, chất lượng giao diện và quyền sở hữu tài sản số.
+                Mỗi chặng đều có đầu ra cụ thể để bạn kiểm soát tiến độ, chất lượng giao diện và quyền sở hữu toàn bộ tài sản số.
               </p>
             </div>
 
@@ -269,24 +257,20 @@ export function App() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeProcess.number}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.28, ease: REVEAL_EASE }}
-                    className="process-detail-card"
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25, ease: EASE }}
+                    className="process-detail-sheet"
                   >
-                    <div className="process-detail-head">
-                      <span className="process-detail-badge">
-                        Chặng {activeProcess.number} · {activeProcess.phase}
-                      </span>
-                      <h3>{activeProcess.heading}</h3>
-                    </div>
+                    <span className="process-detail-badge">
+                      Chặng {activeProcess.number} · {activeProcess.phase}
+                    </span>
+                    <h3>{activeProcess.heading}</h3>
                     <ul className="process-deliverables">
                       {activeProcess.deliverables.map((deliv) => (
                         <li key={deliv}>
-                          <span className="deliv-check" aria-hidden="true">
-                            <Check size={14} />
-                          </span>
+                          <Check size={15} />
                           <span>{deliv}</span>
                         </li>
                       ))}
@@ -298,20 +282,20 @@ export function App() {
           </div>
         </section>
 
-        {/* 06 — Smooth Framer Motion FAQ Accordion */}
-        <section className="section faq-section" id="cau-hoi" aria-labelledby="faq-title">
+        {/* 06 — Minimal Hairline FAQ Accordion (Pure White) */}
+        <section className="section band-white faq-section" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">06 — Câu hỏi thường gặp</p>
+                <p className="eyebrow">06 / Câu hỏi thường gặp</p>
                 <h2 id="faq-title">
                   Giải đáp thẳng thắn
                   <br />
-                  <span className="text-dim">trước khi hợp tác.</span>
+                  <span className="ink-muted">trước khi hợp tác.</span>
                 </h2>
               </div>
               <p className="section-intro">
-                Những câu hỏi khách hàng thường đặt ra về tiến độ, tên miền, quyền sở hữu mã nguồn và khả năng mở rộng.
+                Những câu hỏi thường gặp về thời gian triển khai, tên miền, quyền sở hữu mã nguồn và khả năng nâng cấp sau bàn giao.
               </p>
             </div>
 
@@ -336,7 +320,7 @@ export function App() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: REVEAL_EASE }}
+                          transition={{ duration: 0.28, ease: EASE }}
                           className="faq-body-wrap"
                         >
                           <p className="faq-answer">{item.answer}</p>
@@ -350,33 +334,25 @@ export function App() {
           </div>
         </section>
 
-        {/* 07 — Direct Contact Stage (Zero Form) */}
-        <section className="section contact-section" id="brief" aria-labelledby="contact-title">
+        {/* 07 — Full-Bleed Architectural Closing Contact Band (Deep Obsidian) */}
+        <section className="section band-dark contact-section" id="brief" aria-labelledby="contact-title">
           <div className="container">
-            <motion.div
-              className="contact-stage"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: REVEAL_EASE }}
-            >
-              <div className="contact-main">
-                <p className="eyebrow">07 — Liên hệ trực tiếp</p>
+            <div className="contact-editorial">
+              <div className="contact-left">
+                <p className="eyebrow">07 / Liên hệ trực tiếp</p>
                 <h2 id="contact-title">
-                  Sẵn sàng nâng tầm website
+                  Bắt đầu cuộc trò chuyện
                   <br />
-                  <span className="text-dim">của doanh nghiệp bạn?</span>
+                  <span className="ink-muted">về website tiếp theo của bạn.</span>
                 </h2>
                 <p className="contact-lead">
-                  Không cần điền biểu mẫu rườm rà. Nhắn thẳng Zalo hoặc gọi trực tiếp để trao đổi mục tiêu, định hướng thẩm mỹ và nhận lộ trình chi tiết.
+                  Không biểu mẫu phức tạp, không thu thập dữ liệu ngầm. Nhắn trực tiếp qua Zalo hoặc gọi điện để chốt hướng thiết kế và báo giá chi tiết.
                 </p>
 
                 {appliedBrief && (
                   <div className="applied-brief-box">
                     <div className="applied-brief-head">
-                      <span>
-                        <Sparkles size={13} /> Brief bạn vừa tạo từ Trợ lý 4 bước
-                      </span>
+                      <span>Brief bạn vừa cấu hình</span>
                       <button
                         type="button"
                         className="applied-brief-copy"
@@ -396,29 +372,25 @@ export function App() {
 
                 <div className="contact-actions">
                   <a
-                    className="btn btn-primary"
+                    className="btn btn-light"
                     href={STUDIO_CONTACT.zaloUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <MessageCircle size={16} /> Nhắn Zalo ngay <ArrowUpRight size={15} />
                   </a>
-                  <a className="btn btn-ghost" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+                  <a className="btn btn-light-outline" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
                     <Phone size={15} /> Gọi {STUDIO_CONTACT.phoneDisplay}
                   </a>
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    onClick={handleCopyPhone}
-                  >
-                    <Copy size={15} /> Sao chép số
+                </div>
+
+                <div className="contact-utility-links">
+                  <button type="button" className="text-link-btn" onClick={handleCopyPhone}>
+                    <Copy size={13} /> Sao chép số điện thoại
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    onClick={() => setContactModalOpen(true)}
-                  >
-                    Chi tiết liên hệ
+                  <span aria-hidden="true">·</span>
+                  <button type="button" className="text-link-btn" onClick={() => setContactModalOpen(true)}>
+                    Xem thông tin kênh liên hệ
                   </button>
                 </div>
 
@@ -429,25 +401,27 @@ export function App() {
                 )}
               </div>
 
-              <div className="contact-card">
-                <span className="contact-card-kicker">KÊNH PHẢN HỒI TRỰC TIẾP</span>
-                <p className="contact-phone-big">{STUDIO_CONTACT.phoneDisplay}</p>
-                <dl className="contact-meta">
+              <div className="contact-right">
+                <span className="contact-number-label">HOTLINE &amp; ZALO TRỰC TIẾP</span>
+                <a className="contact-big-number" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+                  {STUDIO_CONTACT.phoneDisplay}
+                </a>
+                <dl className="contact-ledger">
                   <div>
                     <dt>Zalo tư vấn</dt>
                     <dd>zalo.me/{STUDIO_CONTACT.phoneRaw}</dd>
                   </div>
                   <div>
-                    <dt>Thời gian phản hồi</dt>
-                    <dd>Trong ngày làm việc (8:30 – 20:00)</dd>
+                    <dt>Giờ phản hồi</dt>
+                    <dd>8:30 – 20:00 · Trong ngày làm việc</dd>
                   </div>
                   <div>
-                    <dt>Quyền riêng tư</dt>
-                    <dd>Không thu thập form · Không lưu dữ liệu cá nhân</dd>
+                    <dt>Minh bạch dữ liệu</dt>
+                    <dd>Không form · Không lưu thông tin cá nhân</dd>
                   </div>
                 </dl>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
@@ -455,27 +429,21 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <a className="brand" href="#top">
-              <span className="brand-mark" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-              <span>
-                Mở Web<span className="brand-light"> Studio</span>
+            <a className="brand brand--light" href="#top">
+              <span className="brand-dot" aria-hidden="true" />
+              <span className="brand-name">
+                Mở Web<span> Studio</span>
               </span>
             </a>
-            <p>
-              Thiết kế &amp; phát triển website chuẩn quốc tế — rõ cấu trúc, mượt 60fps và bàn giao mã nguồn minh bạch.
-            </p>
+            <p>Thiết kế &amp; phát triển website chuẩn quốc tế — rõ cấu trúc, mượt 60fps và bàn giao toàn quyền mã nguồn.</p>
           </div>
 
           <div className="footer-links">
             <a href="#mau-thiet-ke">9 Concept</a>
-            <a href="#trai-nghiem">Trình độ UI</a>
+            <a href="#trai-nghiem">Chuẩn mực</a>
             <a href="#dich-vu">Dịch vụ</a>
             <a href="#bang-gia">Bảng giá</a>
-            <a href="#tro-ly-du-an">Tạo Brief</a>
+            <a href="#tro-ly-du-an">Dự trù</a>
             <a href="/privacy.html">Thông tin dữ liệu</a>
           </div>
         </div>
@@ -500,10 +468,10 @@ export function App() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="contact-modal-title"
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.22, ease: REVEAL_EASE }}
+              exit={{ opacity: 0, scale: 0.97, y: 10 }}
+              transition={{ duration: 0.2, ease: EASE }}
               onClick={(event) => event.stopPropagation()}
             >
               <div className="modal-head">
@@ -522,14 +490,14 @@ export function App() {
               </p>
               <div className="modal-actions">
                 <a
-                  className="btn btn-primary"
+                  className="btn btn-dark"
                   href={STUDIO_CONTACT.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <MessageCircle size={15} /> Mở Zalo ({STUDIO_CONTACT.phoneDisplay})
                 </a>
-                <a className="btn btn-ghost" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+                <a className="btn btn-outline" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
                   <Phone size={15} /> Gọi {STUDIO_CONTACT.phoneDisplay}
                 </a>
               </div>
@@ -545,12 +513,12 @@ export function App() {
             href="#top"
             className="back-to-top"
             aria-label="Lên đầu trang"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 14 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22 }}
           >
-            <ArrowUp size={18} />
+            <ArrowUp size={17} />
           </motion.a>
         )}
       </AnimatePresence>

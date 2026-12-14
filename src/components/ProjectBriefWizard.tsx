@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Copy, RotateCcw, Sparkles } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowLeft, ArrowRight, Check, Copy, RotateCcw } from "lucide-react";
 import {
   PRICING_TIERS,
   STUDIO_CONTACT,
@@ -70,33 +70,33 @@ export function ProjectBriefWizard({
         throw new Error("clipboard unavailable");
       }
       await navigator.clipboard.writeText(text);
-      setCopyStatus("Đã sao chép bản brief — bạn có thể dán thẳng vào Zalo!");
+      setCopyStatus("Đã sao chép brief — bạn có thể dán thẳng vào Zalo.");
     } catch {
-      setCopyStatus("Trình duyệt chưa cấp quyền sao chép — hãy bấm Chuyển xuống liên hệ.");
+      setCopyStatus("Trình duyệt chưa cấp quyền sao chép — bấm Chuyển brief xuống liên hệ.");
     }
   };
 
   return (
-    <section className="section wizard-section" id="tro-ly-du-an" aria-labelledby="wizard-title">
+    <section className="section band-alabaster wizard-section" id="tro-ly-du-an" aria-labelledby="wizard-title">
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">04 — Trợ lý tạo brief &amp; dự trù 4 bước</p>
+            <p className="eyebrow">04 / Cấu hình dự án &amp; dự trù 4 bước</p>
             <h2 id="wizard-title">
-              Tự thiết kế cấu hình,
+              Chọn phạm vi cần làm,
               <br />
-              <span className="text-dim">nhận dự trù tức thì.</span>
+              <span className="ink-muted">nhận bảng dự trù tức thì.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Chọn nhanh ngành nghề, phong cách và hạng mục cần thiết — hệ thống tự tổng hợp bản mô tả dự án gọn gàng để bạn gửi trực tiếp qua Zalo.
+            Thiết lập nhanh ngành nghề, tinh thần thẩm mỹ và tính năng mở rộng. Hệ thống tự tổng hợp bản brief ngắn gọn để bạn gửi trực tiếp qua Zalo.
           </p>
         </div>
 
         <div className="wizard-shell">
-          {/* Left Interactive Stepper Panel */}
+          {/* Left Configurator Column */}
           <div className="wizard-main">
-            <div className="wizard-steps-bar" role="tablist" aria-label="Các bước tạo brief dự án">
+            <div className="wizard-steps-bar" role="tablist" aria-label="Các bước cấu hình dự án">
               {STEP_LABELS.map((label, index) => {
                 const isCurrent = step === index;
                 const isDone = step > index;
@@ -121,10 +121,10 @@ export function ProjectBriefWizard({
                 {step === 0 && (
                   <motion.div
                     key="step-0"
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <h3 className="wizard-q">Doanh nghiệp bạn hoạt động trong lĩnh vực nào?</h3>
                     <div className="wizard-choice-grid">
@@ -150,10 +150,10 @@ export function ProjectBriefWizard({
                 {step === 1 && (
                   <motion.div
                     key="step-1"
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <h3 className="wizard-q">Bạn muốn website mang tinh thần thẩm mỹ nào?</h3>
                     <div className="wizard-style-grid">
@@ -182,13 +182,13 @@ export function ProjectBriefWizard({
                 {step === 2 && (
                   <motion.div
                     key="step-2"
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <div className="wizard-q-row">
-                      <h3 className="wizard-q">Chọn gói nền tảng &amp; tính năng mở rộng</h3>
+                      <h3 className="wizard-q">Chọn gói nền tảng &amp; hạng mục mở rộng</h3>
                       {addonIds.length > 0 && (
                         <button type="button" className="wizard-reset" onClick={resetWizard}>
                           <RotateCcw size={12} /> Đặt lại
@@ -250,19 +250,17 @@ export function ProjectBriefWizard({
                 {step === 3 && (
                   <motion.div
                     key="step-3"
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <h3 className="wizard-q">
-                      <Sparkles size={18} /> Bản mô tả dự án sẵn sàng gửi studio
-                    </h3>
+                    <h3 className="wizard-q">Bản mô tả dự án sẵn sàng gửi studio</h3>
                     <div className="wizard-brief-preview">
                       <p>{buildBriefText()}</p>
                     </div>
                     <p className="wizard-brief-hint">
-                      Bạn có thể sao chép ngay đoạn tóm tắt trên để dán vào Zalo <strong>{STUDIO_CONTACT.phoneDisplay}</strong> — studio sẽ phản hồi lộ trình và báo giá chi tiết.
+                      Sao chép đoạn tóm tắt trên để gửi qua Zalo <strong>{STUDIO_CONTACT.phoneDisplay}</strong> — studio sẽ phản hồi lộ trình và báo giá chi tiết trong ngày.
                     </p>
                   </motion.div>
                 )}
@@ -272,7 +270,7 @@ export function ProjectBriefWizard({
             <div className="wizard-nav">
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-outline btn-sm"
                 disabled={step === 0}
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
               >
@@ -280,7 +278,7 @@ export function ProjectBriefWizard({
               </button>
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="btn btn-dark btn-sm"
                 disabled={step === 3}
                 onClick={() => setStep((s) => Math.min(3, s + 1))}
               >
@@ -289,11 +287,11 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          {/* Right Persistent Live Quote Receipt */}
+          {/* Right Paper-Clean Architectural Quote Sheet */}
           <aside className="wizard-receipt" aria-live="polite">
             <div className="receipt-top">
               <div className="receipt-head">
-                <span className="receipt-kicker">BẢN DỰ TRÙ TRỰC TIẾP</span>
+                <span className="receipt-kicker">BẢNG DỰ TRÙ TẠM TÍNH</span>
                 <span className="receipt-days">{minDays}–{maxDays} ngày</span>
               </div>
               <p className="receipt-total">
@@ -301,7 +299,7 @@ export function ProjectBriefWizard({
               </p>
               <dl className="receipt-context">
                 <div>
-                  <dt>Ngành</dt>
+                  <dt>Ngành nghề</dt>
                   <dd>{industry}</dd>
                 </div>
                 <div>
@@ -325,13 +323,13 @@ export function ProjectBriefWizard({
 
             <div className="receipt-actions">
               <a
-                className="btn btn-primary"
+                className="btn btn-dark"
                 href="#brief"
                 onClick={() => onApplyBrief(buildBriefText())}
               >
                 Chuyển brief xuống liên hệ <ArrowDown size={15} />
               </a>
-              <button type="button" className="btn btn-ghost" onClick={handleCopyBrief}>
+              <button type="button" className="btn btn-outline" onClick={handleCopyBrief}>
                 <Copy size={14} /> Sao chép brief gửi Zalo
               </button>
               {copyStatus && (
