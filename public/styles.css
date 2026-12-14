@@ -233,6 +233,15 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .work-swatches[data-palette="restaurant"] i:nth-child(1) { background: #faf3ec; }
 .work-swatches[data-palette="restaurant"] i:nth-child(2) { background: #993b2a; }
 .work-swatches[data-palette="restaurant"] i:nth-child(3) { background: #2c1d18; }
+.work-swatches[data-palette="luxury"] i:nth-child(1) { background: #f8f5f0; }
+.work-swatches[data-palette="luxury"] i:nth-child(2) { background: #141210; }
+.work-swatches[data-palette="luxury"] i:nth-child(3) { background: #9c7944; }
+.work-swatches[data-palette="resort"] i:nth-child(1) { background: #f3efe8; }
+.work-swatches[data-palette="resort"] i:nth-child(2) { background: #0c1d20; }
+.work-swatches[data-palette="resort"] i:nth-child(3) { background: #0f5c5c; }
+.work-swatches[data-palette="prodark"] i:nth-child(1) { background: #06080f; }
+.work-swatches[data-palette="prodark"] i:nth-child(2) { background: #60a5fa; }
+.work-swatches[data-palette="prodark"] i:nth-child(3) { background: #e2e8f0; }
 .work-meta h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
 .work-meta p { margin: 0 0 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
 .demo-card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--link); font-size: 14px; font-weight: 600; transition: color .16s ease; }

@@ -21,5 +21,8 @@ All listed assets were sourced from Pexels and are used under the [Pexels Licens
 | `images/saas-team.jpg` | [Photo 6803551](https://www.pexels.com/photo/6803551/) | Tech team member working on laptop |
 | `images/restaurant-dish.jpg` | [Photo 1279330](https://www.pexels.com/photo/1279330/) | Plated artisan pasta with fresh basil and roasted tomatoes |
 | `images/restaurant-wine.jpg` | [Photo 262978](https://www.pexels.com/photo/262978/) | Warm candlelight bistro service with plated seasonal starters |
+| `images/luxury-editorial.jpg` | [Photo 1926769](https://www.pexels.com/photo/1926769/) | High-fashion editorial portrait on warm alabaster backdrop |
+| `images/resort-villa.jpg` | [Photo 258154](https://www.pexels.com/photo/258154/) | Twilight tropical boutique resort villa reflecting in pool |
+| `images/hardware-dark.jpg` | [Photo 1229861](https://www.pexels.com/photo/1229861/) | Moody dark-mode laptop workstation in studio lighting |
 
 The images are stored locally so the site does not depend on a third-party image host at runtime. The preview layouts may crop photos with CSS; the source JPEGs are retained unchanged.

@@ -12,7 +12,10 @@ const templates = [
   { file: "wellness.html", title: "An Yên Studio", sections: ["about", "services", "space"] },
   { file: "cafe.html", title: "NÂU ROASTERY", sections: ["menu", "roast", "space"] },
   { file: "saas.html", title: "KHOÁI FLOW", sections: ["features", "workflow", "plans"] },
-  { file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] }
+  { file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] },
+  { file: "luxury.html", title: "ATELIER VÕ", sections: ["lookbook", "craft", "atelier"] },
+  { file: "resort.html", title: "SÓNG Retreat", sections: ["villas", "experience", "sanctuary"] },
+  { file: "studio-dark.html", title: "VECTRA Lab", sections: ["architecture", "specs", "deploy"] }
 ];
 
 test("each design sample is a full multi-section static website concept without a top warning banner", () => {

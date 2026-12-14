@@ -16,7 +16,10 @@ const htmlFiles = [
   "demos/wellness.html",
   "demos/cafe.html",
   "demos/saas.html",
-  "demos/restaurant.html"
+  "demos/restaurant.html",
+  "demos/luxury.html",
+  "demos/resort.html",
+  "demos/studio-dark.html"
 ];
 
 function readPublicFile(fileName) {
