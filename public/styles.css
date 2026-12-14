@@ -156,7 +156,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .section-ink .section-intro { color: var(--deep-soft); }
 
 /* --- 01 — Concept Portfolio Gallery (Flat Architectural Precision) --- */
-.work { background: var(--white); }
+.work { background: var(--white); border-top: 1px solid var(--line); }
 .work-heading-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .carousel-controls { display: inline-flex; align-items: center; gap: 8px; }
 .carousel-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); background: var(--white); font-size: 15px; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease, opacity .16s ease; }
