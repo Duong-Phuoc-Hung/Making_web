@@ -18,31 +18,23 @@ export function BrandLogo({ variant = "light" }: BrandLogoProps) {
         <rect
           width="32"
           height="32"
-          rx="8"
-          fill={isDark ? "#18181b" : "#09090b"}
+          rx="4"
+          fill={isDark ? "#f4f1ea" : "#0e0e10"}
         />
-        <rect
-          x="0.5"
-          y="0.5"
-          width="31"
-          height="31"
-          rx="7.5"
-          stroke={isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.08)"}
-        />
-        {/* Bespoke Geometric M-Portal Monogram ("Mở Web") */}
+        {/* Architectural M-Portal Monogram */}
         <path
           d="M8.5 22.5V10.5L16 17.5L23.5 10.5V22.5"
-          stroke="#ffffff"
+          stroke={isDark ? "#0e0e10" : "#f4f1ea"}
           strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
         />
-        {/* Precision Cobalt Corner Aperture Accent */}
-        <circle cx="23.5" cy="9.5" r="2.2" fill="#3b82f6" />
+        {/* International Vermilion Signature Mark */}
+        <rect x="21.5" y="7.5" width="4" height="4" rx="1" fill="#d94e28" />
       </svg>
       <span className="brand-wordmark">
-        <strong>Mở Web</strong>
-        <span>Studio</span>
+        <strong>MỞ WEB</strong>
+        <span>STUDIO</span>
       </span>
     </span>
   );

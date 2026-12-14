@@ -5,11 +5,11 @@ import { STUDIO_CONTACT } from "../data/studioData";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV_ITEMS = [
-  { href: "#mau-thiet-ke", label: "Dự án mẫu" },
-  { href: "#nang-luc", label: "Năng lực" },
-  { href: "#dich-vu", label: "Bảng giá" },
-  { href: "#tro-ly-du-an", label: "Dự trù" },
-  { href: "#quy-trinh", label: "Quy trình" }
+  { num: "01", href: "#mau-thiet-ke", label: "Dự án mẫu" },
+  { num: "02", href: "#dich-vu", label: "Bảng giá" },
+  { num: "03", href: "#tro-ly-du-an", label: "Dự trù" },
+  { num: "04", href: "#quy-trinh", label: "Quy trình" },
+  { num: "05", href: "#cau-hoi", label: "Hỏi đáp" }
 ] as const;
 
 export function Navbar() {
@@ -47,7 +47,8 @@ export function Navbar() {
         <nav className="nav-desktop" aria-label="Điều hướng chính">
           {NAV_ITEMS.map((item) => (
             <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
+              <span className="nav-num">{item.num}</span>
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
@@ -56,8 +57,8 @@ export function Navbar() {
           <a className="header-phone" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
             {STUDIO_CONTACT.phoneDisplay}
           </a>
-          <a className="btn btn-dark btn-sm header-cta" href="#brief">
-            Liên hệ <ArrowUpRight size={14} />
+          <a className="btn btn-accent btn-sm header-cta" href="#brief">
+            Nhận tư vấn <ArrowUpRight size={14} />
           </a>
 
           <button
@@ -77,10 +78,10 @@ export function Navbar() {
           <div className="container mobile-drawer-links">
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-                {item.label}
+                <span>{item.num}</span> {item.label}
               </a>
             ))}
-            <a className="btn btn-dark" href="#brief" onClick={() => setMenuOpen(false)}>
+            <a className="btn btn-accent" href="#brief" onClick={() => setMenuOpen(false)}>
               Liên hệ ({STUDIO_CONTACT.phoneDisplay}) <ArrowUpRight size={14} />
             </a>
           </div>

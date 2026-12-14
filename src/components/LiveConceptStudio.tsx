@@ -17,10 +17,10 @@ import { CONCEPTS, type ConceptCategory } from "../data/studioData";
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
 const CATEGORIES: readonly { id: ConceptCategory; label: string; count: number }[] = [
-  { id: "all", label: "Tất cả ngành", count: 9 },
+  { id: "all", label: "Tất cả", count: 9 },
   { id: "space", label: "Không gian & Nghỉ dưỡng", count: 3 },
   { id: "commerce", label: "Thương mại & Bán lẻ", count: 4 },
-  { id: "tech", label: "Công nghệ & Doanh nghiệp", count: 2 }
+  { id: "tech", label: "Công nghệ & SaaS", count: 2 }
 ];
 
 const VIEWPORTS: readonly { id: ViewportMode; label: string; icon: typeof Laptop; width: string }[] = [
@@ -85,60 +85,60 @@ export function LiveConceptStudio() {
   };
 
   return (
-    <section className="section band-white" id="mau-thiet-ke" aria-labelledby="work-title">
+    <section className="section band-obsidian" id="mau-thiet-ke" aria-labelledby="work-title">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head--dark">
           <div>
-            <p className="section-label">Mẫu giao diện theo ngành</p>
-            <h2 id="work-title">Chín giải pháp giao diện cho các lĩnh vực kinh doanh.</h2>
+            <p className="section-kicker section-kicker--dark">01 / Phòng trưng bày sản phẩm</p>
+            <h2 id="work-title">Chín ngôn ngữ thiết kế riêng cho từng ngành hàng.</h2>
           </div>
-          <p className="section-intro">
-            Tìm nhanh theo ngành nghề hoặc từ khóa, nhấn vào ảnh để mở trang mẫu đầy đủ hoặc dùng nút <strong>Xem thử</strong> để kiểm tra trực tiếp trên Desktop, Tablet và Mobile.
+          <p className="section-intro section-intro--dark">
+            Mỗi mẫu là một trang web hoàn chỉnh nhiều phân khu. Nhấn trực tiếp để mở bản đầy đủ hoặc bấm <strong>Xem thử</strong> để kiểm tra hiển thị trên Desktop, Tablet và Mobile.
           </p>
         </div>
 
-        {/* Search + Industry Filter Toolbar */}
-        <div className="filter-toolbar">
-          <div className="filter-tabs" role="group" aria-label="Lọc mẫu giao diện theo ngành">
+        {/* Dark Editorial Filter & Search Bar */}
+        <div className="gallery-toolbar">
+          <div className="gallery-tabs" role="group" aria-label="Lọc mẫu giao diện theo ngành">
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
               return (
                 <button
                   key={cat.id}
                   type="button"
-                  className={`filter-tab${active ? " is-active" : ""}`}
+                  className={`gallery-tab${active ? " is-active" : ""}`}
                   aria-pressed={active}
                   onClick={() => setCategory(cat.id)}
                 >
                   {active && (
                     <motion.span
-                      layoutId="filter-tab-pill"
-                      className="filter-tab-bg"
+                      layoutId="gallery-tab-bg"
+                      className="gallery-tab-bg"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <span className="filter-tab-label">
-                    {cat.label} ({cat.count})
+                  <span className="gallery-tab-label">
+                    {cat.label} <em>{cat.count}</em>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="filter-search-wrap">
-            <Search size={15} className="filter-search-icon" aria-hidden="true" />
+          <div className="gallery-search-wrap">
+            <Search size={15} className="gallery-search-icon" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm ngành, phong cách (vd: SaaS, Resort...)"
-              className="filter-search-input"
+              placeholder="Tìm ngành nghề (vd: Resort, SaaS, Nội thất...)"
+              className="gallery-search-input"
               aria-label="Tìm kiếm mẫu giao diện theo từ khóa"
             />
             {query && (
               <button
                 type="button"
-                className="filter-search-clear"
+                className="gallery-search-clear"
                 aria-label="Xóa từ khóa tìm kiếm"
                 onClick={() => setQuery("")}
               >
@@ -148,7 +148,7 @@ export function LiveConceptStudio() {
           </div>
         </div>
 
-        {/* Minimalist On-Demand Live Device Previewer */}
+        {/* On-Demand Live Device Preview Drawer */}
         {previewConcept && (
           <motion.div
             ref={previewRef}
@@ -193,7 +193,7 @@ export function LiveConceptStudio() {
 
               <div className="preview-drawer-actions">
                 <a
-                  className="btn btn-outline btn-sm"
+                  className="btn btn-accent btn-sm"
                   href={previewConcept.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -232,13 +232,13 @@ export function LiveConceptStudio() {
           </motion.div>
         )}
 
-        {/* Sharp Browser-Framed 3-Column Portfolio Grid */}
+        {/* Asymmetric Editorial Gallery Grid */}
         {filtered.length === 0 ? (
           <div className="filter-empty">
             <p>Không tìm thấy mẫu giao diện phù hợp với từ khóa &ldquo;{query}&rdquo;.</p>
             <button
               type="button"
-              className="btn btn-outline btn-sm"
+              className="btn btn-accent btn-sm"
               onClick={() => {
                 setCategory("all");
                 setQuery("");
@@ -251,14 +251,16 @@ export function LiveConceptStudio() {
           <div className="concept-grid">
             {filtered.map((item, idx) => {
               const isPreviewing = previewConceptId === item.id;
+              const isLead = idx === 0 && category === "all" && !query.trim();
               const meta = CONCEPT_META[item.id] ?? { domain: `${item.id}.vn`, budget: "Từ 9,9 tr" };
+              const numLabel = String(idx + 1).padStart(2, "0");
               return (
                 <motion.article
                   key={item.id}
-                  className={`concept-card${isPreviewing ? " is-active" : ""}`}
+                  className={`concept-card${isLead ? " concept-card--lead" : ""}${isPreviewing ? " is-active" : ""}`}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
                 >
                   <a
@@ -275,6 +277,7 @@ export function LiveConceptStudio() {
                       loading="lazy"
                       decoding="async"
                     />
+                    <span className="card-index-chip">{numLabel}</span>
                     <span className="card-hover-domain">{meta.domain} ↗</span>
                   </a>
 

@@ -136,7 +136,7 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="section-label">Ước tính chi phí</p>
+            <p className="section-kicker">03 / Ước tính chi phí</p>
             <h2 id="wizard-title">Tính nhanh ngân sách &amp; thời gian triển khai.</h2>
           </div>
           <p className="section-intro">
@@ -374,7 +374,7 @@ export function ProjectBriefWizard({
             </div>
 
             <div className="est-quote-actions">
-              <button type="button" className="btn btn-primary" onClick={handleCopyAndOpenZalo}>
+              <button type="button" className="btn btn-accent" onClick={handleCopyAndOpenZalo}>
                 <MessageCircle size={15} /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} />
               </button>
               <div className="est-secondary-row">
