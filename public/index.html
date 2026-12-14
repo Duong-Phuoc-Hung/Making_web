@@ -11,8 +11,8 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=16">
-  <script src="./script.js?v=14" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=17">
+  <script src="./script.js?v=15" defer></script>
   <script type="module" src="./contact.mjs?v=10"></script>
 </head>
 <body>
@@ -45,6 +45,8 @@
   <main id="main">
     <section class="hero section" id="top" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-glow-secondary" aria-hidden="true"></div>
+      <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow eyebrow-hero hero-anim" data-step="0"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO · DIGITAL CRAFT</p>
@@ -226,6 +228,7 @@
         <div class="bento-grid" data-reveal>
           <article class="bento-card bento-card--wide" data-spotlight>
             <div class="bento-visual bento-visual--grid" aria-hidden="true">
+              <span class="wire-scan"></span>
               <div class="wire-bar"><span></span><span></span><span></span></div>
               <div class="wire-layout">
                 <div class="wire-hero"><b></b><i></i><i></i></div>
@@ -262,7 +265,7 @@
               <code>public/</code>
               <code>├─ index.html &nbsp;· giao diện chuẩn ngữ nghĩa</code>
               <code>├─ styles.css &nbsp;· hệ token màu &amp; lưới tách bạch</code>
-              <code>└─ assets/ &nbsp;&nbsp;&nbsp;&nbsp;· hình ảnh &amp; tài nguyên tối ưu</code>
+              <code>└─ assets/ &nbsp;&nbsp;&nbsp;&nbsp;· hình ảnh &amp; tài nguyên tối ưu<span class="tree-cursor"></span></code>
             </div>
             <span class="bento-index">04 / BÀN GIAO MINH BẠCH</span>
             <h3>Làm rõ phạm vi &amp; quyền sở hữu</h3>
@@ -292,7 +295,7 @@
               <li>Phạm vi chỉnh sửa và quyền bàn giao thiếu rõ ràng</li>
             </ul>
           </article>
-          <article class="compare-card compare-card--studio" data-spotlight>
+          <article class="compare-card compare-card--studio" data-spotlight data-beam-card>
             <p class="compare-label">THIẾT KẾ TẠI MỞ WEB STUDIO</p>
             <h3>Kiến trúc riêng &amp; bàn giao trọn vẹn</h3>
             <ul class="compare-list">
@@ -416,7 +419,7 @@
             <li>Hỗ trợ gửi mẫu giao diện tham khảo đúng lĩnh vực</li>
           </ul>
         </div>
-        <div class="contact-card" data-spotlight aria-labelledby="contact-card-title">
+        <div class="contact-card" data-spotlight data-beam-card aria-labelledby="contact-card-title">
           <div class="contact-card-head">
             <span class="contact-card-mark" aria-hidden="true">☎</span>
             <div class="contact-card-title-group">
