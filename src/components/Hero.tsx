@@ -1,6 +1,6 @@
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -13,8 +13,9 @@ const HERO_SHOWCASES = [
     tag: CONCEPTS[2].tag,
     desktopImg: CONCEPTS[2].image,
     mobileImg: "/images/spa-room.jpg",
-    metric: "100% Ảnh toàn khung",
-    tone: "light"
+    palette: CONCEPTS[2].palette,
+    metric: "Toàn khung · Editorial",
+    stageTone: "warm"
   },
   {
     id: CONCEPTS[1].id,
@@ -23,8 +24,9 @@ const HERO_SHOWCASES = [
     tag: CONCEPTS[1].tag,
     desktopImg: CONCEPTS[1].image,
     mobileImg: "/images/saas-workspace.jpg",
+    palette: CONCEPTS[1].palette,
     metric: "Obsidian · 60fps",
-    tone: "dark"
+    stageTone: "dark"
   },
   {
     id: CONCEPTS[3].id,
@@ -33,40 +35,48 @@ const HERO_SHOWCASES = [
     tag: CONCEPTS[3].tag,
     desktopImg: CONCEPTS[3].image,
     mobileImg: "/images/interior-modern.jpg",
-    metric: "Editorial Lookbook",
-    tone: "light",
+    palette: CONCEPTS[3].palette,
+    metric: "Lookbook · Paris",
+    stageTone: "sand",
     imageTop: true
   }
 ] as const;
 
-const GUARANTEES = [
-  "Duyệt giao diện chi tiết trước khi lập trình",
-  "Bàn giao 100% mã nguồn & tên miền đứng tên bạn",
-  "Báo giá trọn gói từ 5,9 triệu — không phát sinh ẩn"
-] as const;
-
-const TRUST_COMMITMENTS = [
+const STUDIO_STANDARDS = [
   {
     num: "01",
-    title: "Thiết kế riêng từng ngành",
-    desc: "Không dùng chung một mẫu đại trà — mỗi thương hiệu có hệ màu, nhịp chữ và bố cục riêng."
+    title: "Thiết kế độc bản",
+    desc: "Mỗi thương hiệu một ngôn ngữ thị giác riêng — tuyệt đối không nhân bản template."
   },
   {
     num: "02",
-    title: "Tốc độ & chuẩn di động",
-    desc: "Font Việt hóa tự host, ảnh tối ưu và chuyển động GPU 60fps mượt trên cả 4G."
+    title: "Kỹ nghệ 60fps",
+    desc: "Font tiếng Việt tự host, ảnh nén chuẩn và hoạt ảnh GPU mượt trên cả di động."
   },
   {
     num: "03",
-    title: "Bảo mật & mã nguồn sạch",
-    desc: "Cấu hình sẵn HTTPS, header CSP nghiêm ngặt, không khóa nền tảng hay cài plugin rác."
+    title: "Duyệt trước khi code",
+    desc: "Thấy rõ từng màn hình và chi phí trọn gói từ 5,9 triệu trước khi lập trình."
   },
   {
     num: "04",
-    title: "Làm việc thẳng 1-1",
-    desc: "Trao đổi trực tiếp cùng người thiết kế & lập trình qua Zalo — phản hồi trong ngày."
+    title: "Toàn quyền sở hữu",
+    desc: "Bàn giao 100% mã nguồn sạch, cấu hình CSP bảo mật và tên miền đứng tên bạn."
   }
 ] as const;
+
+function getVietnamClock(): string {
+  try {
+    return new Intl.DateTimeFormat("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Ho_Chi_Minh"
+    }).format(new Date());
+  } catch {
+    return "09:00";
+  }
+}
 
 interface HeroProps {
   readonly onSelectConcept: (id: string) => void;
@@ -74,13 +84,18 @@ interface HeroProps {
 
 export function Hero({ onSelectConcept }: HeroProps) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [clock, setClock] = useState<string>(() => getVietnamClock());
   const current = HERO_SHOWCASES[activeIdx] ?? HERO_SHOWCASES[0];
 
-  // Subtle pointer-reactive 3D tilt for the flagship Desktop + iPhone sculpture
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(getVietnamClock()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
-  const rotateX = useSpring(rawRotateX, { stiffness: 140, damping: 22 });
-  const rotateY = useSpring(rawRotateY, { stiffness: 140, damping: 22 });
+  const rotateX = useSpring(rawRotateX, { stiffness: 150, damping: 22 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 150, damping: 22 });
 
   const handleStageMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -98,42 +113,51 @@ export function Hero({ onSelectConcept }: HeroProps) {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container">
-        <div className="hero-split">
-          {/* Left Column: Sharp Positioning + Verifiable Risk-Reversal */}
-          <div className="hero-copy">
-            <div className="hero-badge-row">
-              <span className="eyebrow">Mở Web Studio · Thiết kế &amp; Lập trình Website</span>
-              <span className="hero-availability">
-                <i aria-hidden="true" /> Nhận dự án mới
-              </span>
-            </div>
+        {/* Live Studio Telemetry Strip — Editorial Studio Signature */}
+        <div className="hero-telemetry">
+          <span className="eyebrow">Mở Web Studio · Digital Craft &amp; Engineering</span>
+          <div className="hero-telemetry-right">
+            <span className="hero-clock">VN · {clock} ICT</span>
+            <span className="hero-availability">
+              <i aria-hidden="true" /> Nhận dự án tháng này
+            </span>
+          </div>
+        </div>
 
-            <motion.h1
-              id="hero-title"
-              className="hero-title"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: EASE }}
-            >
-              Thiết kế website để khách hàng hiểu vì sao nên chọn bạn.
-            </motion.h1>
+        {/* Monumental Masked-Reveal Headline */}
+        <div className="hero-headline-stage">
+          <h1 id="hero-title" className="hero-display">
+            <span className="line-mask">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.72, ease: EASE }}
+              >
+                Thiết kế website để khách hàng
+              </motion.span>
+            </span>
+            <span className="line-mask">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.72, delay: 0.08, ease: EASE }}
+              >
+                hiểu vì sao <em className="hero-accent-word">nên chọn bạn.</em>
+              </motion.span>
+            </span>
+          </h1>
+        </div>
 
+        {/* Asymmetric Editorial Split: Positioning + Live 3D Studio Stage */}
+        <div className="hero-editorial-split">
+          <div className="hero-editorial-left">
             <p className="hero-lead">
-              Không chỉ làm cho đẹp mắt — chúng tôi tổ chức lại thông điệp, tạo trải nghiệm mượt 60fps trên mọi màn hình và bàn giao trọn vẹn mã nguồn để bạn tự tin bán hàng ngay ngày đầu ra mắt.
+              Một website xuất sắc không trông giống bản sao của đối thủ. Chúng tôi kết hợp tư duy định vị thương hiệu, thẩm mỹ biên tập quốc tế và mã nguồn sạch 60fps để biến lượt truy cập thành khách hàng thực.
             </p>
-
-            <ul className="hero-guarantees" aria-label="Cam kết minh bạch">
-              {GUARANTEES.map((item) => (
-                <li key={item}>
-                  <Check size={15} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="hero-actions">
               <a className="btn btn-dark" href="#mau-thiet-ke">
-                Trải nghiệm 9 concept <ArrowDown size={15} />
+                Mở phòng trưng bày 9 concept <ArrowDown size={15} />
               </a>
               <a
                 className="btn btn-outline"
@@ -141,12 +165,26 @@ export function Hero({ onSelectConcept }: HeroProps) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Tư vấn qua Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
+                Trao đổi qua Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
               </a>
+            </div>
+
+            <div className="hero-quick-facts">
+              <div>
+                <strong>Từ 5,9 tr</strong>
+                <span>Báo giá trọn gói</span>
+              </div>
+              <div>
+                <strong>09 mẫu sống</strong>
+                <span>Thử trực tiếp 3 màn hình</span>
+              </div>
+              <div>
+                <strong>100% Code</strong>
+                <span>Bàn giao toàn quyền</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Sculptural 3D Multi-Device Live Proof (Desktop + iPhone) */}
           <div
             className="hero-sculpture-wrap"
             onMouseMove={handleStageMove}
@@ -156,18 +194,24 @@ export function Hero({ onSelectConcept }: HeroProps) {
               className="hero-sculpture"
               style={{ rotateX, rotateY }}
             >
-              {/* Primary Desktop Architectural Frame */}
               <a
                 href="#mau-thiet-ke"
                 className="sculpture-desktop"
                 onClick={() => onSelectConcept(current.id)}
-                aria-label={`Xem trực tiếp concept ${current.brand}`}
+                aria-label={`Mở concept ${current.brand} trong phòng trưng bày`}
               >
                 <div className="sculpture-topbar">
                   <span className="sculpture-brand-pill">
                     <Sparkles size={12} /> {current.brand}
                   </span>
-                  <span className="sculpture-spec">{current.metric}</span>
+                  <div className="sculpture-top-right">
+                    <span className="swatches" aria-hidden="true">
+                      {current.palette.map((hex) => (
+                        <i key={hex} style={{ backgroundColor: hex }} />
+                      ))}
+                    </span>
+                    <span className="sculpture-spec">{current.metric}</span>
+                  </div>
                 </div>
 
                 <div className="sculpture-screen">
@@ -179,10 +223,10 @@ export function Hero({ onSelectConcept }: HeroProps) {
                       className={"imageTop" in current && current.imageTop ? "img-top" : undefined}
                       fetchPriority="high"
                       decoding="async"
-                      initial={{ opacity: 0.25, scale: 1.04 }}
+                      initial={{ opacity: 0.3, scale: 1.04 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0.25 }}
-                      transition={{ duration: 0.45, ease: EASE }}
+                      exit={{ opacity: 0.3 }}
+                      transition={{ duration: 0.42, ease: EASE }}
                     />
                   </AnimatePresence>
                   <div className="sculpture-screen-scrim" />
@@ -193,7 +237,6 @@ export function Hero({ onSelectConcept }: HeroProps) {
                 </div>
               </a>
 
-              {/* Overlapping Sculptural Mobile iPhone Frame */}
               <div className="sculpture-phone" aria-hidden="true">
                 <div className="sculpture-phone-notch" />
                 <AnimatePresence mode="wait">
@@ -204,7 +247,7 @@ export function Hero({ onSelectConcept }: HeroProps) {
                     initial={{ opacity: 0.2 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.2 }}
-                    transition={{ duration: 0.4, ease: EASE }}
+                    transition={{ duration: 0.38, ease: EASE }}
                   />
                 </AnimatePresence>
                 <div className="sculpture-phone-badge">
@@ -213,8 +256,7 @@ export function Hero({ onSelectConcept }: HeroProps) {
               </div>
             </motion.div>
 
-            {/* Interactive Style Switcher Pills under Sculpture */}
-            <div className="sculpture-switcher" role="group" aria-label="Đổi nhanh phong cách minh họa">
+            <div className="sculpture-switcher" role="group" aria-label="Đổi nhanh phong cách trên sân khấu">
               {HERO_SHOWCASES.map((item, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -233,9 +275,9 @@ export function Hero({ onSelectConcept }: HeroProps) {
           </div>
         </div>
 
-        {/* 4 Verifiable Trust Commitments Bar (Why Clients Choose & Trust Mở Web Studio) */}
-        <div className="trust-commitments" aria-label="Bốn cam kết chất lượng tại Mở Web Studio">
-          {TRUST_COMMITMENTS.map((item) => (
+        {/* 4 Editorial Studio Standards */}
+        <div className="trust-commitments" aria-label="Bốn chuẩn mực tại Mở Web Studio">
+          {STUDIO_STANDARDS.map((item) => (
             <article key={item.num} className="trust-item">
               <span className="trust-num">{item.num}</span>
               <div>

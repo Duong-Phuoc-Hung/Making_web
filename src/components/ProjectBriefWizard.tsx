@@ -17,6 +17,25 @@ function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
 }
 
+function buildDeliveryPhases(maxDays: number) {
+  const p1 = Math.max(1, Math.round(maxDays * 0.16));
+  const p2 = Math.max(2, Math.round(maxDays * 0.30));
+  const p3 = Math.max(2, Math.round(maxDays * 0.38));
+  const p4 = Math.max(1, maxDays - p1 - p2 - p3);
+
+  const d1End = p1;
+  const d2End = d1End + p2;
+  const d3End = d2End + p3;
+  const d4End = d3End + p4;
+
+  return [
+    { label: "Khảo sát", range: `N1–${d1End}`, weight: p1 },
+    { label: "Thiết kế UI", range: `N${d1End + 1}–${d2End}`, weight: p2 },
+    { label: "Lập trình", range: `N${d2End + 1}–${d3End}`, weight: p3 },
+    { label: "Bàn giao", range: `N${d3End + 1}–${d4End}`, weight: p4 }
+  ] as const;
+}
+
 export function ProjectBriefWizard({
   selectedPlanId,
   onSelectPlanId,
@@ -37,6 +56,7 @@ export function ProjectBriefWizard({
   const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0);
   const minDays = activeTier.daysMin + extraDays;
   const maxDays = activeTier.daysMax + extraDays;
+  const phases = buildDeliveryPhases(maxDays);
 
   const toggleAddon = (id: string) => {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -71,15 +91,15 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">03 / Dự trù chi phí &amp; tạo brief</p>
+            <p className="eyebrow">03 / Cấu hình dự án &amp; lộ trình trực tiếp</p>
             <h2 id="wizard-title">
               Chọn phạm vi cần làm,
               <br />
-              <span className="ink-muted">xem dự trù ngay lập tức.</span>
+              <span className="ink-muted">thấy ngay chi phí &amp; tiến độ.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Mọi tùy chọn đặt gọn trên một màn hình — hệ thống tự tính chi phí, thời gian và soạn sẵn bản mô tả ngắn để bạn gửi trực tiếp qua Zalo.
+            Hệ thống tự tính ngân sách, chia mốc lộ trình 4 chặng theo số ngày thực tế và soạn sẵn bản mô tả ngắn để bạn gửi trực tiếp qua Zalo.
           </p>
         </div>
 
@@ -192,16 +212,38 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          {/* Right Paper-Clean Live Quote Sheet */}
+          {/* Right Paper-Clean Live Quote & Proportional Timeline Sheet */}
           <aside className="wizard-receipt" aria-live="polite">
             <div className="receipt-top">
               <div className="receipt-head">
-                <span className="receipt-kicker">BẢNG DỰ TRÙ TẠM TÍNH</span>
+                <span className="receipt-kicker">BẢNG DỰ TRÙ &amp; LỘ TRÌNH</span>
                 <span className="receipt-days">{minDays}–{maxDays} ngày</span>
               </div>
               <p className="receipt-total">
                 <strong>{formatMillions(totalMillions)}</strong> <span>triệu đồng</span>
               </p>
+
+              {/* Dynamic Proportional 4-Phase Delivery Timeline */}
+              <div className="receipt-timeline" aria-label="Lộ trình triển khai dự kiến 4 chặng">
+                <div className="timeline-bar">
+                  {phases.map((p, idx) => (
+                    <span
+                      key={p.label}
+                      className={`timeline-seg timeline-seg--${idx + 1}`}
+                      style={{ flexGrow: p.weight }}
+                    />
+                  ))}
+                </div>
+                <div className="timeline-labels">
+                  {phases.map((p) => (
+                    <div key={p.label}>
+                      <strong>{p.label}</strong>
+                      <span>{p.range}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <dl className="receipt-context">
                 <div>
                   <dt>Ngành nghề</dt>

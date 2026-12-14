@@ -478,32 +478,41 @@ h2 {
 }
 
 /* ==========================================================================
-   Hero — Kinetic Split-Stage (Editorial Copy + 3D Desktop/Phone Sculpture)
+   Hero — Monumental Editorial Studio Stage (Awwwards / Basic/Dept Grade)
    ========================================================================== */
 .hero {
-  padding-top: clamp(108px, 10vw, 138px);
+  padding-top: clamp(100px, 9.5vw, 128px);
   padding-bottom: clamp(56px, 6vw, 84px);
   background: var(--alabaster);
 }
 
-.hero-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(36px, 4.5vw, 68px);
-  align-items: center;
-  margin-bottom: clamp(48px, 5.5vw, 72px);
-}
-
-.hero-badge-row {
+.hero-telemetry {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line-light);
 }
 
-.hero-badge-row .eyebrow {
+.hero-telemetry .eyebrow {
   margin: 0;
+}
+
+.hero-telemetry-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-clock {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
 }
 
 .hero-availability {
@@ -525,50 +534,80 @@ h2 {
   background: var(--emerald);
 }
 
-.hero-title {
-  font-size: clamp(2.55rem, 4.5vw, 3.95rem);
+.hero-headline-stage {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.hero-display {
+  font-size: clamp(2.65rem, 5.6vw, 5.15rem);
   font-weight: 800;
-  letter-spacing: -0.042em;
-  line-height: 1.06;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
   color: var(--ink);
-  margin-bottom: 22px;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line-mask > span {
+  display: block;
+}
+
+.hero-accent-word {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(36px, 4.5vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(48px, 5.5vw, 68px);
 }
 
 .hero-lead {
-  margin: 0 0 24px;
-  font-size: 1.04rem;
+  margin: 0 0 28px;
+  font-size: 1.06rem;
   color: var(--ink-secondary);
-  max-width: 50ch;
-}
-
-.hero-guarantees {
-  list-style: none;
-  margin: 0 0 30px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hero-guarantees li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.hero-guarantees svg {
-  color: var(--accent);
-  flex-shrink: 0;
+  max-width: 48ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.hero-quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-light);
+}
+
+.hero-quick-facts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.hero-quick-facts span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.sculpture-top-right {
+  display: inline-flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -1178,6 +1217,125 @@ h2 {
 .filter-count {
   font-size: 0.82rem;
   color: #7c7c86;
+}
+
+.gallery-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.view-mode-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-dark);
+}
+
+.view-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-on-dark-dim);
+  transition: all 0.2s ease;
+}
+
+.view-mode-btn.is-active {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Awwwards / Obys Typographic Editorial Index View */
+.concept-index-list {
+  border-top: 1px solid var(--line-dark);
+}
+
+.concept-index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line-dark);
+  transition: background-color 0.2s ease;
+}
+
+.concept-index-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.concept-index-row.is-selected {
+  background: rgba(217, 155, 120, 0.08);
+}
+
+.concept-index-main {
+  display: grid;
+  grid-template-columns: 42px 96px minmax(170px, 0.7fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.index-row-num {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-on-dark);
+}
+
+.index-row-thumb {
+  width: 96px;
+  height: 58px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: #141418;
+}
+
+.index-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.index-row-thumb img.img-top {
+  object-position: center 14%;
+}
+
+.index-row-title strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.index-row-title span {
+  font-size: 0.76rem;
+  color: var(--accent-on-dark);
+}
+
+.index-row-summary {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-on-dark-dim);
+}
+
+.index-row-ext {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  font-size: 0.78rem;
 }
 
 .concept-grid {
@@ -2279,6 +2437,46 @@ h2 {
   color: var(--ink-muted);
 }
 
+/* Proportional 4-Phase Live Delivery Timeline */
+.receipt-timeline {
+  margin-bottom: 20px;
+}
+
+.timeline-bar {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+  margin-bottom: 10px;
+}
+
+.timeline-seg {
+  border-radius: 999px;
+  transition: flex-grow 0.3s var(--ease);
+}
+
+.timeline-seg--1 { background: #d6d3cb; }
+.timeline-seg--2 { background: #c5886c; }
+.timeline-seg--3 { background: #111113; }
+.timeline-seg--4 { background: #16805c; }
+
+.timeline-labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.timeline-labels strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.timeline-labels span {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
 .receipt-context {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2781,10 +2979,19 @@ h2 {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1080px) {
-  .hero-split,
+  .hero-editorial-split,
   .section-head,
   .contact-editorial {
     grid-template-columns: 1fr;
+  }
+
+  .concept-index-main {
+    grid-template-columns: 36px 80px minmax(0, 1fr);
+  }
+
+  .index-row-summary,
+  .concept-index-main .swatches {
+    display: none;
   }
 
   .trust-commitments {
