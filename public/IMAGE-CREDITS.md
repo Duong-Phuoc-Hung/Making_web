@@ -17,7 +17,7 @@ All listed assets were sourced from Pexels and are used under the [Pexels Licens
 | `images/spa-massage.jpg` | [Photo 7233264](https://www.pexels.com/photo/7233264/) | Wellness treatment session |
 | `images/cafe-latte.jpg` | [Photo 6747870](https://www.pexels.com/photo/6747870/) | Cappuccino with latte art on saucer |
 | `images/cafe-espresso.jpg` | [Photo 19252265](https://www.pexels.com/photo/19252265/) | Steaming espresso in cozy cafe setting |
-| `images/saas-workspace.jpg` | [Photo 3182812](https://www.pexels.com/photo/3182812/) | Product design and engineering team collaborating at laptop |
+| `images/saas-workspace.jpg` | [Photo 1714208](https://www.pexels.com/photo/1714208/) | Dual-monitor software and UI design workstation |
 | `images/saas-team.jpg` | [Photo 6803551](https://www.pexels.com/photo/6803551/) | Tech team member working on laptop |
 | `images/restaurant-dish.jpg` | [Photo 1279330](https://www.pexels.com/photo/1279330/) | Plated artisan pasta with fresh basil and roasted tomatoes |
 | `images/restaurant-wine.jpg` | [Photo 262978](https://www.pexels.com/photo/262978/) | Warm candlelight bistro service with plated seasonal starters |

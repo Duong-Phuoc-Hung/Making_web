@@ -286,7 +286,11 @@ const syncScrollProgress = () => {
     scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
   if (quickDock instanceof HTMLElement) {
-    quickDock.classList.toggle("is-visible", scrollY > 480);
+    const contactEl = document.getElementById("brief");
+    const nearBottom = contactEl instanceof HTMLElement
+      ? (scrollY + window.innerHeight) >= (contactEl.offsetTop + 120)
+      : false;
+    quickDock.classList.toggle("is-visible", scrollY > 560 && !nearBottom);
   }
   if (parallaxFrames.length > 0 && desktopParallaxQuery.matches && !motionQuery.matches) {
     const clamped = Math.min(600, Math.max(0, scrollY));
