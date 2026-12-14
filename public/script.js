@@ -660,3 +660,60 @@ if (processSteps.length === 4 && processKicker instanceof HTMLElement && process
     }
   }
 }
+
+/* --- Interactive Technical Capabilities & Handover Tab Switcher --- */
+const techTabs = [...document.querySelectorAll("[data-tech-tab]")].filter((node) => node instanceof HTMLButtonElement);
+const techPanel = document.querySelector("[data-tech-panel]");
+
+if (techTabs.length === 3 && techPanel instanceof HTMLElement) {
+  const TECH_GROUPS = Object.freeze([
+    Object.freeze([
+      Object.freeze({ badge: "PERFORMANCE", title: "Tải trang nhanh & font tự host", desc: "Nạp trực tiếp font Việt hóa tối ưu dung lượng, ảnh nén chuẩn và hạn chế tối đa thư viện thừa để website phản hồi tức thì." }),
+      Object.freeze({ badge: "RESPONSIVE", title: "Chuẩn tỷ lệ từ di động đến 4K", desc: "Hệ lưới linh hoạt, cỡ chữ tự co giãn mượt mà và vùng bấm ngón tay chuẩn trên iOS, Android, máy tính bảng và desktop." }),
+      Object.freeze({ badge: "MOTION", title: "Chuyển động 60fps tôn trọng người dùng", desc: "Mọi hiệu ứng đều chạy bằng GPU transform/opacity và tự động giảm chuyển động khi thiết bị bật chế độ giảm động." })
+    ]),
+    Object.freeze([
+      Object.freeze({ badge: "SECURITY", title: "Header bảo mật & CSP nghiêm ngặt", desc: "Cấu hình sẵn Content-Security-Policy, HSTS, X-Frame-Options và kiểm soát nghiêm dữ liệu đầu vào theo chuẩn triển khai quốc tế." }),
+      Object.freeze({ badge: "SEO ON-PAGE", title: "HTML ngữ nghĩa & dữ liệu chia sẻ chuẩn", desc: "Cấu trúc thẻ heading mạch lạc, thẻ mô tả, OpenGraph hiển thị đẹp khi gửi link qua Zalo/Facebook và dễ dàng lập chỉ mục." }),
+      Object.freeze({ badge: "CLEAN CODE", title: "Mã nguồn gọn, dễ bảo trì & nâng cấp", desc: "Không phụ thuộc plugin nặng dễ xung đột — bất kỳ kỹ sư nào cũng có thể đọc hiểu và mở rộng thêm tính năng về sau." })
+    ]),
+    Object.freeze([
+      Object.freeze({ badge: "OWNERSHIP", title: "Toàn quyền sở hữu mã nguồn & tài khoản", desc: "Tên miền, hosting, mã nguồn và tài khoản quản trị đứng tên trực tiếp doanh nghiệp — minh bạch ngay từ hợp đồng." }),
+      Object.freeze({ badge: "QA MATRIX", title: "Kiểm thử đa thiết bị trước khi ra mắt", desc: "Rà soát hiển thị, liên kết, tốc độ tải ảnh và luồng liên hệ thực tế trên điện thoại & máy tính trước khi bàn giao." }),
+      Object.freeze({ badge: "HANDOVER", title: "Hướng dẫn vận hành ngắn gọn, dễ dùng", desc: "Kèm tài liệu hướng dẫn cập nhật nội dung, hình ảnh và hỗ trợ kỹ thuật sau bàn giao theo phạm vi hai bên thống nhất." })
+    ])
+  ]);
+
+  const setTechTab = (index) => {
+    const safeIndex = Math.min(TECH_GROUPS.length - 1, Math.max(0, index));
+    for (let i = 0; i < techTabs.length; i += 1) {
+      const isSelected = i === safeIndex;
+      techTabs[i].classList.toggle("is-active", isSelected);
+      techTabs[i].setAttribute("aria-selected", String(isSelected));
+    }
+    const cards = TECH_GROUPS[safeIndex].map((item) => {
+      const article = document.createElement("article");
+      article.className = "tech-card";
+      const badge = document.createElement("span");
+      badge.className = "tech-badge";
+      badge.textContent = item.badge;
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+      const para = document.createElement("p");
+      para.textContent = item.desc;
+      article.append(badge, heading, para);
+      return article;
+    });
+    if (!motionQuery.matches) {
+      techPanel.classList.remove("is-swapping");
+      void techPanel.offsetWidth;
+      techPanel.classList.add("is-swapping");
+    }
+    techPanel.replaceChildren(...cards);
+  };
+
+  for (const tab of techTabs) {
+    const idx = Number.parseInt(tab.dataset.techTab || "0", 10);
+    tab.addEventListener("click", () => setTechTab(idx));
+  }
+}
