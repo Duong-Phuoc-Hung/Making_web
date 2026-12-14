@@ -261,14 +261,6 @@ export function LiveConceptStudio() {
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
                 >
-                  <div className="card-browser-chrome" aria-hidden="true">
-                    <span className="card-chrome-dots">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="card-chrome-url">{meta.domain}</span>
-                  </div>
                   <a
                     href={item.href}
                     target="_blank"
@@ -283,6 +275,7 @@ export function LiveConceptStudio() {
                       loading="lazy"
                       decoding="async"
                     />
+                    <span className="card-hover-domain">{meta.domain} ↗</span>
                   </a>
 
                   <div className="concept-card-body">

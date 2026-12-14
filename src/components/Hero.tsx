@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -16,15 +16,6 @@ const SHOWCASE_SLIDES = [
     summary: CONCEPTS[0].summary
   },
   {
-    id: CONCEPTS[1].id,
-    name: CONCEPTS[1].name,
-    tag: CONCEPTS[1].tag,
-    domain: "vectra-lab.ai",
-    image: CONCEPTS[1].image,
-    href: CONCEPTS[1].href,
-    summary: CONCEPTS[1].summary
-  },
-  {
     id: CONCEPTS[2].id,
     name: CONCEPTS[2].name,
     tag: CONCEPTS[2].tag,
@@ -32,6 +23,15 @@ const SHOWCASE_SLIDES = [
     image: CONCEPTS[2].image,
     href: CONCEPTS[2].href,
     summary: CONCEPTS[2].summary
+  },
+  {
+    id: CONCEPTS[1].id,
+    name: CONCEPTS[1].name,
+    tag: CONCEPTS[1].tag,
+    domain: "vectra-lab.ai",
+    image: CONCEPTS[1].image,
+    href: CONCEPTS[1].href,
+    summary: CONCEPTS[1].summary
   },
   {
     id: CONCEPTS[4].id,
@@ -46,220 +46,203 @@ const SHOWCASE_SLIDES = [
 
 export function Hero() {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [paused, setPaused] = useState(false);
   const current = SHOWCASE_SLIDES[slideIdx] ?? SHOWCASE_SLIDES[0];
 
-  // Gentle auto-advance every 5.5s (pauses on hover/focus)
   useEffect(() => {
-    if (isPaused) return;
+    if (paused) return;
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [paused]);
 
-  // Subtle scroll-linked perspective scale + mouse-reactive 3D tilt
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "end start"]
-  });
-  const scrollScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.97, 1, 0.985]);
   const rawRx = useMotionValue(0);
   const rawRy = useMotionValue(0);
-  const rotateX = useSpring(rawRx, { stiffness: 160, damping: 24 });
-  const rotateY = useSpring(rawRy, { stiffness: 160, damping: 24 });
+  const rotateX = useSpring(rawRx, { stiffness: 150, damping: 22 });
+  const rotateY = useSpring(rawRy, { stiffness: 150, damping: 22 });
 
-  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+  const handleMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
-    rawRy.set(px * 6);
-    rawRx.set(-py * 4.5);
+    rawRy.set(px * 7);
+    rawRx.set(-py * 5);
   };
 
-  const handleMouseLeave = () => {
+  const handleLeave = () => {
     rawRx.set(0);
     rawRy.set(0);
-    setIsPaused(false);
+    setPaused(false);
+  };
+
+  const stepSlide = (delta: number) => {
+    setSlideIdx((prev) => (prev + delta + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
   };
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-glow" aria-hidden="true" />
       <div className="container hero-inner">
-        {/* Compact, Razor-Sharp 2-Line Hero Header so Showcase Fits Above the Fold */}
-        <div className="hero-center">
-          <motion.p
-            className="hero-pill"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            Mở Web Studio · Thiết kế &amp; lập trình website trọn gói
-          </motion.p>
-
-          <motion.h1
-            id="hero-title"
-            className="hero-title"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05, ease: EASE }}
-          >
-            Thiết kế website chuẩn quốc tế
-            <br />
-            <span className="hero-title-dim">cho thương hiệu và doanh nghiệp.</span>
-          </motion.h1>
-
-          <motion.p
-            className="hero-lead"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-          >
-            Giao diện thiết kế riêng theo ngành, tối ưu tốc độ tải và hiển thị sắc nét đa thiết bị — trọn gói từ 5,9 triệu, bàn giao 100% mã nguồn.
-          </motion.p>
-
-          <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
-          >
-            <a className="btn btn-dark btn-lg" href="#mau-thiet-ke">
-              Khám phá 9 mẫu giao diện <ArrowRight size={16} />
-            </a>
-            <a
-              className="btn btn-outline btn-lg"
-              href={STUDIO_CONTACT.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+        <div className="hero-split">
+          {/* Left Editorial Column */}
+          <div className="hero-copy">
+            <motion.p
+              className="hero-eyebrow"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE }}
             >
-              Tư vấn qua Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
-            </a>
-          </motion.div>
-        </div>
+              Mở Web Studio · Thiết kế &amp; Lập trình Website Doanh Nghiệp
+            </motion.p>
 
-        {/* Interactive 3D-Tilt & Scroll-Reactive Studio Mockup Stage */}
-        <div
-          ref={stageRef}
-          className="hero-mockup-stage"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div className="hero-stage-tabs" role="tablist" aria-label="Chọn dự án mẫu tiêu biểu">
-            {SHOWCASE_SLIDES.map((item, idx) => {
-              const active = idx === slideIdx;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={`stage-tab${active ? " is-active" : ""}`}
-                  onClick={() => setSlideIdx(idx)}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="hero-tab-pill"
-                      className="stage-tab-bg"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  <span className="stage-tab-content">
-                    <strong>{item.name}</strong>
-                    <span>{item.tag}</span>
-                  </span>
-                </button>
-              );
-            })}
+            <motion.h1
+              id="hero-title"
+              className="hero-title"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05, ease: EASE }}
+            >
+              Thiết kế website chuẩn quốc tế cho doanh nghiệp.
+            </motion.h1>
+
+            <motion.p
+              className="hero-lead"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
+            >
+              Xây dựng giao diện thiết kế riêng theo nhận diện thương hiệu, tối ưu tốc độ tải và chuẩn hiển thị trên mọi thiết bị — báo giá trọn gói minh bạch và bàn giao 100% mã nguồn.
+            </motion.p>
+
+            <motion.div
+              className="hero-actions"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
+            >
+              <a className="btn btn-dark btn-lg" href="#mau-thiet-ke">
+                Xem 9 dự án mẫu <ArrowRight size={16} />
+              </a>
+              <a
+                className="btn btn-outline btn-lg"
+                href={STUDIO_CONTACT.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tư vấn qua Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
+              </a>
+            </motion.div>
+
+            <motion.dl
+              className="hero-stats"
+              id="nang-luc"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
+            >
+              <div>
+                <dt>Trọn gói từ</dt>
+                <dd>5,9 triệu</dd>
+              </div>
+              <div>
+                <dt>Thời gian bàn giao</dt>
+                <dd>5–21 ngày</dd>
+              </div>
+              <div>
+                <dt>Quyền sở hữu</dt>
+                <dd>100% mã nguồn</dd>
+              </div>
+            </motion.dl>
           </div>
 
-          <div className="studio-mockup-perspective">
-            <motion.div
-              className="studio-mockup-shell"
-              style={{ scale: scrollScale, rotateX, rotateY }}
-            >
-              <div className="studio-display-bar">
-                <div className="display-dots" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="display-url">{current.domain}</div>
-                <div className="display-controls">
-                  <a
-                    className="display-ext-link"
-                    href={current.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Mở trang mẫu <ArrowUpRight size={13} />
-                  </a>
-                </div>
-              </div>
-
+          {/* Right Layered Editorial Visual Stage */}
+          <div
+            className="hero-stage-col"
+            onMouseEnter={() => setPaused(true)}
+            onMouseMove={handleMove}
+            onMouseLeave={handleLeave}
+          >
+            <motion.div className="hero-card-3d" style={{ rotateX, rotateY }}>
               <a
                 href={current.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="studio-mockup-canvas"
+                className="hero-visual-frame"
                 aria-label={`Mở trang mẫu ${current.name}`}
               >
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={current.id}
                     src={current.image}
-                    alt={`Mockup giao diện website ${current.name}`}
+                    alt={`Giao diện mẫu ${current.name}`}
                     fetchPriority="high"
                     decoding="async"
-                    initial={{ opacity: 0.15, scale: 1.05 }}
+                    initial={{ opacity: 0.2, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.15 }}
+                    exit={{ opacity: 0.2 }}
                     transition={{ duration: 0.45, ease: EASE }}
                   />
                 </AnimatePresence>
-                <div className="studio-mockup-scrim" />
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${current.id}-cap`}
-                    className="studio-mockup-caption"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                  >
-                    <div>
-                      <span>{current.tag}</span>
-                      <strong>{current.name}</strong>
-                      <p>{current.summary}</p>
-                    </div>
-                    <span className="mockup-open-pill">
-                      Xem toàn bộ trang <ArrowUpRight size={14} />
-                    </span>
-                  </motion.div>
-                </AnimatePresence>
+                <div className="hero-visual-scrim" />
+                <div className="hero-visual-top">
+                  <span className="hero-domain-chip">{current.domain}</span>
+                  <span className="hero-open-chip">
+                    Mở mẫu <ArrowUpRight size={13} />
+                  </span>
+                </div>
+                <div className="hero-visual-bottom">
+                  <span>{current.tag}</span>
+                  <strong>{current.name}</strong>
+                  <p>{current.summary}</p>
+                </div>
               </a>
-            </motion.div>
-          </div>
 
-          <div className="hero-proof-bar" id="nang-luc">
-            <div>
-              <strong><Check size={14} /> Từ 5,9 triệu trọn gói</strong>
-              <span>Báo giá rõ ràng, không chi phí ẩn</span>
-            </div>
-            <div>
-              <strong><Check size={14} /> 5–21 ngày bàn giao</strong>
-              <span>Duyệt giao diện trước khi lập trình</span>
-            </div>
-            <div>
-              <strong><Check size={14} /> 100% Mã nguồn sạch</strong>
-              <span>Toàn quyền sở hữu &amp; bảo mật CSP</span>
-            </div>
-            <div>
-              <strong><Check size={14} /> Hỗ trợ trực tiếp 1-1</strong>
-              <span>Trao đổi nhanh qua Zalo {STUDIO_CONTACT.phoneDisplay}</span>
+              {/* Subtle Floating Proof Badges */}
+              <div className="hero-float-badge hero-float-badge--tl" aria-hidden="true">
+                <CheckCircle2 size={15} />
+                <span>Duyệt giao diện trước khi code</span>
+              </div>
+              <div className="hero-float-badge hero-float-badge--br" aria-hidden="true">
+                <ShieldCheck size={15} />
+                <span>HTTPS · CSP · Chuẩn đa thiết bị</span>
+              </div>
+            </motion.div>
+
+            {/* Minimalist Slide Controls */}
+            <div className="hero-stage-controls">
+              <div className="hero-slide-dots" role="tablist" aria-label="Chọn mẫu nổi bật">
+                {SHOWCASE_SLIDES.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === slideIdx}
+                    className={`hero-slide-pill${idx === slideIdx ? " is-active" : ""}`}
+                    onClick={() => setSlideIdx(idx)}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+              <div className="hero-slide-arrows">
+                <button
+                  type="button"
+                  className="hero-arrow-btn"
+                  aria-label="Mẫu trước"
+                  onClick={() => stepSlide(-1)}
+                >
+                  <ChevronLeft size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="hero-arrow-btn"
+                  aria-label="Mẫu tiếp theo"
+                  onClick={() => stepSlide(1)}
+                >
+                  <ChevronRight size={15} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

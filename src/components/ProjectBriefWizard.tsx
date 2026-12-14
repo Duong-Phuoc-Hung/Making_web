@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Copy, MessageCircle, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, MessageCircle, RotateCcw } from "lucide-react";
 import {
   PRICING_TIERS,
   STUDIO_CONTACT,
@@ -96,15 +96,18 @@ export function ProjectBriefWizard({
             <h2 id="wizard-title">Ước tính chi phí &amp; gửi nhanh qua Zalo.</h2>
           </div>
           <p className="section-intro">
-            Chọn gói nền tảng, lĩnh vực hoạt động và các hạng mục mở rộng — bấm <strong>Sao chép &amp; mở Zalo</strong> để gửi thẳng cấu hình dự án chỉ trong 1 bước.
+            Tùy chọn phạm vi dự án ngay bên trái — bảng dự trù bên phải tự cập nhật tổng chi phí, thời gian và soạn sẵn nội dung gửi Zalo trong 1 chạm.
           </p>
         </div>
 
         <div className="estimator-grid">
+          {/* Left Crisp White Configurator Panel */}
           <div className="estimator-form-panel">
             <div className="estimator-group">
               <div className="estimator-group-head">
-                <h3>1. Chọn gói nền tảng</h3>
+                <h3>
+                  <span className="est-step-badge">01</span> Chọn gói nền tảng
+                </h3>
                 {addonIds.length > 0 && (
                   <button type="button" className="btn-text-reset" onClick={resetConfig}>
                     <RotateCcw size={13} /> Đặt lại tùy chọn
@@ -122,8 +125,13 @@ export function ProjectBriefWizard({
                       aria-pressed={active}
                       onClick={() => onSelectPlanId(tier.id)}
                     >
-                      <strong>{tier.name}</strong>
-                      <span className="tier-option-meta">{tier.daysMin}–{tier.daysMax} ngày</span>
+                      <div className="tier-option-top">
+                        <strong>{tier.name}</strong>
+                        <span className="tier-radio" aria-hidden="true">
+                          {active && <Check size={11} />}
+                        </span>
+                      </div>
+                      <span className="tier-option-meta">{tier.daysMin}–{tier.daysMax} ngày làm việc</span>
                       <span className="tier-option-price">{tier.priceDisplay} triệu</span>
                     </button>
                   );
@@ -133,7 +141,9 @@ export function ProjectBriefWizard({
 
             <div className="estimator-group">
               <div className="estimator-group-head">
-                <h3>2. Lĩnh vực &amp; định hướng giao diện</h3>
+                <h3>
+                  <span className="est-step-badge">02</span> Lĩnh vực &amp; định hướng giao diện
+                </h3>
               </div>
               <div className="chip-row" role="group" aria-label="Chọn lĩnh vực hoạt động">
                 {WIZARD_INDUSTRIES.map((ind) => {
@@ -158,7 +168,7 @@ export function ProjectBriefWizard({
                     <button
                       key={st.id}
                       type="button"
-                      className={`chip-btn${active ? " is-active" : ""}`}
+                      className={`chip-btn chip-btn--style${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => setStyleId(st.id)}
                     >
@@ -171,7 +181,9 @@ export function ProjectBriefWizard({
 
             <div className="estimator-group">
               <div className="estimator-group-head">
-                <h3>3. Hạng mục mở rộng (tùy chọn)</h3>
+                <h3>
+                  <span className="est-step-badge">03</span> Tính năng mở rộng (tùy chọn)
+                </h3>
               </div>
               <div className="addon-grid">
                 {WIZARD_ADDONS.map((addon) => {
@@ -184,13 +196,13 @@ export function ProjectBriefWizard({
                       aria-pressed={active}
                       onClick={() => toggleAddon(addon.id)}
                     >
-                      <span className="addon-check" aria-hidden="true">
-                        {active ? "✓" : ""}
-                      </span>
                       <div className="addon-info">
                         <strong>{addon.name}</strong>
                         <span>+{formatMillions(addon.price)} triệu · +{addon.days} ngày</span>
                       </div>
+                      <span className="ios-switch" aria-hidden="true">
+                        <span className="ios-switch-thumb" />
+                      </span>
                     </button>
                   );
                 })}
@@ -198,11 +210,12 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          <aside className="estimator-summary" aria-live="polite">
+          {/* Right High-Contrast Obsidian Quote Receipt Card */}
+          <aside className="estimator-summary estimator-summary--dark" aria-live="polite">
             <div className="summary-top">
               <div className="summary-head">
-                <span>CHI PHÍ DỰ TRÙ</span>
-                <span className="summary-days">{minDays}–{maxDays} ngày làm việc</span>
+                <span>BẢNG DỰ TRÙ TẠM TÍNH</span>
+                <span className="summary-days">{minDays}–{maxDays} ngày</span>
               </div>
               <p className="summary-total">
                 <strong>{formatMillions(totalMillions)}</strong> <span>triệu đồng</span>
@@ -231,6 +244,11 @@ export function ProjectBriefWizard({
                   </li>
                 ))}
               </ul>
+
+              <div className="summary-brief-box">
+                <span>Nội dung gửi nhanh</span>
+                <p>{buildBriefText()}</p>
+              </div>
             </div>
 
             <div className="summary-actions">
@@ -238,13 +256,13 @@ export function ProjectBriefWizard({
                 <MessageCircle size={15} /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} />
               </button>
               <a
-                className="btn btn-outline"
+                className="btn btn-navy-outline"
                 href="#brief"
                 onClick={() => onApplyBrief(buildBriefText())}
               >
-                Chuyển thông tin xuống liên hệ <ArrowDown size={14} />
+                Chuyển xuống phần liên hệ <ArrowDown size={14} />
               </a>
-              <button type="button" className="btn-text-copy" onClick={handleCopyBrief}>
+              <button type="button" className="btn-text-copy btn-text-copy--dark" onClick={handleCopyBrief}>
                 <Copy size={13} /> Chỉ sao chép đoạn tóm tắt
               </button>
               {copyStatus && (
