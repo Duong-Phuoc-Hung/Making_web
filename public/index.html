@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#070709">
   <meta name="description" content="Thiết kế website chuyên nghiệp cho doanh nghiệp Việt: landing page, website giới thiệu, cửa hàng trực tuyến và web app. Báo giá rõ ràng, bàn giao mã nguồn.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -11,8 +11,8 @@
   <meta property="og:description" content="Website được thiết kế theo mục tiêu kinh doanh, hiển thị tốt trên mọi thiết bị và bàn giao rõ ràng.">
   <title>Mở Web Studio — Thiết kế website chuyên nghiệp</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=15">
-  <script src="./script.js?v=13" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <script src="./script.js?v=14" defer></script>
   <script type="module" src="./contact.mjs?v=10"></script>
 </head>
 <body>
@@ -31,10 +31,11 @@
         <nav class="nav-links" id="primary-navigation" aria-label="Điều hướng chính">
           <a href="#mau-thiet-ke">Concept</a>
           <a href="#tieu-chuan">Tiêu chuẩn</a>
+          <a href="#khac-biet">Khác biệt</a>
           <a href="#dich-vu">Dịch vụ</a>
           <a href="#bang-gia">Bảng giá</a>
           <a href="#quy-trinh">Quy trình</a>
-          <a class="button button-small button-dark nav-cta" href="#brief" data-magnetic>Liên hệ <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-beam nav-cta" href="#brief" data-magnetic>Liên hệ <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </div>
@@ -43,32 +44,33 @@
 
   <main id="main">
     <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-anim" data-step="0"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO · THIẾT KẾ WEBSITE</p>
+          <p class="eyebrow eyebrow-hero hero-anim" data-step="0"><span class="eyebrow-dot" aria-hidden="true"></span> MỞ WEB STUDIO · DIGITAL CRAFT</p>
           <h1 id="hero-title" class="hero-anim" data-step="1">Thiết kế website để khách hàng hiểu vì sao nên chọn bạn.</h1>
-          <p class="hero-lead hero-anim" data-step="2">Landing page, website doanh nghiệp, cửa hàng trực tuyến và web app — bố cục hiện đại, chuẩn responsive và bàn giao mã nguồn rõ ràng.</p>
+          <p class="hero-lead hero-anim" data-step="2">Landing page, website doanh nghiệp, cửa hàng trực tuyến và web app — thiết kế sắc nét theo chuẩn quốc tế, hiển thị mượt trên mọi thiết bị và bàn giao mã nguồn rõ ràng.</p>
           <div class="hero-actions hero-anim" data-step="3">
-            <a class="button button-accent" href="#mau-thiet-ke" data-magnetic>Xem các concept <span aria-hidden="true">↓</span></a>
-            <a class="button button-ghost" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer" data-magnetic>Nhắn Zalo <span aria-hidden="true">↗</span></a>
+            <a class="button button-beam" href="#mau-thiet-ke" data-magnetic>Xem các concept <span aria-hidden="true">↓</span></a>
+            <a class="button button-dark-ghost" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer" data-magnetic>Nhắn Zalo <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="hero-metrics hero-anim" data-step="4" aria-label="Thông tin dịch vụ">
             <div><dt>Chi phí khởi điểm</dt><dd>Từ 5,9 triệu</dd></div>
-            <div><dt>Thiết bị</dt><dd>Responsive mobile-first</dd></div>
-            <div><dt>Bàn giao</dt><dd>Theo phạm vi đã chốt</dd></div>
+            <div><dt>Kiến trúc</dt><dd>Responsive mobile-first</dd></div>
+            <div><dt>Bàn giao</dt><dd>Mã nguồn &amp; phạm vi rõ</dd></div>
           </dl>
         </div>
         <div class="hero-showcase hero-anim" data-step="2">
           <div class="hero-mosaic" aria-label="Ba ảnh minh họa cho các hướng concept">
-            <a class="hero-photo hero-photo--feature" href="./demos/interior.html" aria-label="Mở concept FORME về nội thất">
+            <a class="hero-photo hero-photo--feature" href="./demos/interior.html" data-spotlight aria-label="Mở concept FORME về nội thất">
               <img src="./images/interior-modern.jpg" alt="Ảnh stock phòng khách hiện đại, dùng minh họa concept nội thất" fetchpriority="high" decoding="async">
               <span class="hero-photo-caption"><span>01 / NỘI THẤT</span><strong>FORME Studio</strong></span>
             </a>
-            <a class="hero-photo hero-photo--saas" href="./demos/saas.html" aria-label="Mở concept KHOÁI FLOW về SaaS">
+            <a class="hero-photo hero-photo--saas" href="./demos/saas.html" data-spotlight aria-label="Mở concept KHOÁI FLOW về SaaS">
               <img src="./images/saas-workspace.jpg" alt="Ảnh stock bàn làm việc công nghệ, dùng minh họa concept SaaS" loading="lazy" decoding="async">
               <span class="hero-photo-caption"><span>02 / CÔNG NGHỆ</span><strong>KHOÁI FLOW</strong></span>
             </a>
-            <a class="hero-photo hero-photo--cafe" href="./demos/cafe.html" aria-label="Mở concept NÂU về cà phê">
+            <a class="hero-photo hero-photo--cafe" href="./demos/cafe.html" data-spotlight aria-label="Mở concept NÂU về cà phê">
               <img src="./images/cafe-espresso.jpg" alt="Ảnh stock tách espresso, dùng minh họa concept cà phê" loading="lazy" decoding="async">
               <span class="hero-photo-caption"><span>03 / ẨM THỰC</span><strong>NÂU Roastery</strong></span>
             </a>
@@ -84,18 +86,18 @@
 
     <div class="studio-marquee" aria-hidden="true">
       <div class="studio-marquee-track">
-        <span>LANDING PAGE</span><i>•</i>
-        <span>WEBSITE DOANH NGHIỆP</span><i>•</i>
-        <span>CỬA HÀNG TRỰC TUYẾN</span><i>•</i>
-        <span>WEB APP THEO YÊU CẦU</span><i>•</i>
-        <span>RESPONSIVE MOBILE-FIRST</span><i>•</i>
-        <span>BÀN GIAO MÃ NGUỒN</span><i>•</i>
-        <span>LANDING PAGE</span><i>•</i>
-        <span>WEBSITE DOANH NGHIỆP</span><i>•</i>
-        <span>CỬA HÀNG TRỰC TUYẾN</span><i>•</i>
-        <span>WEB APP THEO YÊU CẦU</span><i>•</i>
-        <span>RESPONSIVE MOBILE-FIRST</span><i>•</i>
-        <span>BÀN GIAO MÃ NGUỒN</span><i>•</i>
+        <span>LANDING PAGE</span><i>✦</i>
+        <span>WEBSITE DOANH NGHIỆP</span><i>✦</i>
+        <span>CỬA HÀNG TRỰC TUYẾN</span><i>✦</i>
+        <span>WEB APP THEO YÊU CẦU</span><i>✦</i>
+        <span>RESPONSIVE MOBILE-FIRST</span><i>✦</i>
+        <span>BÀN GIAO MÃ NGUỒN</span><i>✦</i>
+        <span>LANDING PAGE</span><i>✦</i>
+        <span>WEBSITE DOANH NGHIỆP</span><i>✦</i>
+        <span>CỬA HÀNG TRỰC TUYẾN</span><i>✦</i>
+        <span>WEB APP THEO YÊU CẦU</span><i>✦</i>
+        <span>RESPONSIVE MOBILE-FIRST</span><i>✦</i>
+        <span>BÀN GIAO MÃ NGUỒN</span><i>✦</i>
       </div>
     </div>
 
@@ -114,7 +116,8 @@
         <p class="concept-note" data-reveal><span class="concept-note-mark" aria-hidden="true">i</span><span><strong>Mẫu concept tự xây dựng.</strong> Thương hiệu, nội dung và số liệu trong demo chỉ để minh họa; ảnh stock không đại diện dự án khách hàng.</span></p>
 
         <div class="work-carousel" id="work-carousel" tabindex="0" aria-label="Danh sách 6 mẫu thiết kế website, có thể lướt ngang">
-          <article class="work-card work-card--portrait" data-reveal data-stagger="0">
+          <article class="work-card work-card--portrait" data-reveal data-stagger="0" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / forme</small></div>
             <a class="work-visual" href="./demos/interior.html" aria-label="Xem website mẫu Không gian nội thất">
               <img class="work-photo" src="./images/interior-modern.jpg" alt="Ảnh chụp thật một phòng khách hiện đại với tường nhấn tối và nội thất tối giản" loading="lazy" decoding="async">
             </a>
@@ -128,7 +131,8 @@
               <a class="demo-card-link" href="./demos/interior.html">Khám phá concept <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card work-card--landscape" data-reveal data-stagger="1">
+          <article class="work-card work-card--landscape" data-reveal data-stagger="1" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / la-hat</small></div>
             <a class="work-visual" href="./demos/store.html" aria-label="Xem website mẫu Cửa hàng thực phẩm">
               <img class="work-photo" src="./images/food-preserves.jpg" alt="Ảnh chụp các hũ thực phẩm bảo quản trên kệ, dùng minh họa website cửa hàng" loading="lazy" decoding="async">
             </a>
@@ -142,7 +146,8 @@
               <a class="demo-card-link" href="./demos/store.html">Khám phá concept <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card work-card--portrait" data-reveal data-stagger="2">
+          <article class="work-card work-card--portrait" data-reveal data-stagger="2" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / an-yen</small></div>
             <a class="work-visual" href="./demos/wellness.html" aria-label="Xem website mẫu Studio chăm sóc sức khỏe">
               <img class="work-photo" src="./images/spa-room.jpg" alt="Ảnh chụp thật một phòng trị liệu thư giãn, dùng minh họa website wellness" loading="lazy" decoding="async">
             </a>
@@ -156,7 +161,8 @@
               <a class="demo-card-link" href="./demos/wellness.html">Khám phá concept <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card work-card--landscape" data-reveal data-stagger="3">
+          <article class="work-card work-card--landscape" data-reveal data-stagger="3" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / nau-roastery</small></div>
             <a class="work-visual" href="./demos/cafe.html" aria-label="Xem website mẫu Quán cà phê rang xay NÂU ROASTERY">
               <img class="work-photo" src="./images/cafe-espresso.jpg" alt="Ảnh chụp thật ly espresso nóng tại không gian quán cà phê ấm cúng" loading="lazy" decoding="async">
             </a>
@@ -170,7 +176,8 @@
               <a class="demo-card-link" href="./demos/cafe.html">Khám phá concept <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card work-card--wide" data-reveal data-stagger="4">
+          <article class="work-card work-card--wide" data-reveal data-stagger="4" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / khoai-flow</small></div>
             <a class="work-visual" href="./demos/saas.html" aria-label="Xem website mẫu Công nghệ & SaaS KHOÁI FLOW">
               <img class="work-photo" src="./images/saas-workspace.jpg" alt="Ảnh chụp thật bàn làm việc lập trình viên và không gian phát triển phần mềm hiện đại" loading="lazy" decoding="async">
             </a>
@@ -184,7 +191,8 @@
               <a class="demo-card-link" href="./demos/saas.html">Khám phá concept <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="work-card work-card--portrait" data-reveal data-stagger="5">
+          <article class="work-card work-card--portrait" data-reveal data-stagger="5" data-spotlight>
+            <div class="work-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><small>concept / bep-mua</small></div>
             <a class="work-visual" href="./demos/restaurant.html" aria-label="Xem website mẫu Nhà hàng ẩm thực BẾP MÙA">
               <img class="work-photo" src="./images/restaurant-wine.jpg" alt="Ảnh chụp thật món bít tết kèm mì Ý và ly rượu vang đỏ trên bàn ăn nhà hàng" loading="lazy" decoding="async">
             </a>
@@ -206,36 +214,102 @@
       </div>
     </section>
 
-    <section class="standards section" id="tieu-chuan" aria-labelledby="standards-title">
+    <section class="standards section section-ink" id="tieu-chuan" aria-labelledby="standards-title">
       <div class="container">
         <div class="section-heading split-heading" data-reveal>
           <div>
-            <p class="eyebrow">02 / Tiêu chuẩn triển khai</p>
-            <h2 id="standards-title">Cấu trúc rõ ràng.<br><span class="text-muted">Hoàn thiện đến từng chi tiết.</span></h2>
+            <p class="eyebrow eyebrow-light">02 / Tiêu chuẩn kỹ thuật</p>
+            <h2 id="standards-title">Thiết kế có hệ thống.<br><span class="text-ink-muted">Kỹ thuật sạch từ lõi.</span></h2>
           </div>
-          <p class="section-intro">Mỗi dự án được xây dựng trên nền tảng gọn nhẹ, dễ đọc, hiển thị chuẩn trên mọi kích thước màn hình và dễ bảo trì về sau.</p>
+          <p class="section-intro">Mỗi website được xây dựng theo cấu trúc rõ ràng, tối ưu trải nghiệm đọc, tốc độ tải và khả năng bảo trì lâu dài.</p>
         </div>
         <div class="bento-grid" data-reveal>
-          <article class="bento-card bento-card--wide">
+          <article class="bento-card bento-card--wide" data-spotlight>
+            <div class="bento-visual bento-visual--grid" aria-hidden="true">
+              <div class="wire-bar"><span></span><span></span><span></span></div>
+              <div class="wire-layout">
+                <div class="wire-hero"><b></b><i></i><i></i></div>
+                <div class="wire-side"><b></b><b></b></div>
+              </div>
+            </div>
             <span class="bento-index">01 / KIẾN TRÚC NỘI DUNG</span>
-            <h3>Hệ thống lưới &amp; phân cấp rõ ràng</h3>
-            <p>Thiết kế xoay quanh thông điệp cốt lõi của doanh nghiệp, loại bỏ chi tiết rối mắt để khách truy cập nắm được giá trị và hành động ngay.</p>
+            <h3>Hệ thống lưới &amp; phân cấp thị giác rõ ràng</h3>
+            <p>Bố cục được tổ chức xoay quanh mục tiêu thuyết phục khách hàng, loại bỏ chi tiết thừa để điểm mạnh thương hiệu luôn nổi bật.</p>
           </article>
-          <article class="bento-card">
+          <article class="bento-card" data-spotlight>
+            <div class="bento-visual bento-visual--devices" aria-hidden="true">
+              <span class="dev-desktop"></span>
+              <span class="dev-tablet"></span>
+              <span class="dev-mobile"></span>
+            </div>
             <span class="bento-index">02 / ĐA THIẾT BỊ</span>
             <h3>Responsive mobile-first</h3>
-            <p>Bố cục, cỡ chữ và khoảng chạm được căn chỉnh riêng cho điện thoại, máy tính bảng và màn hình lớn.</p>
+            <p>Cỡ chữ, khoảng cách và vùng chạm được cân chỉnh riêng cho điện thoại, tablet và desktop.</p>
           </article>
-          <article class="bento-card">
+          <article class="bento-card" data-spotlight>
+            <div class="bento-visual bento-visual--stack" aria-hidden="true">
+              <span>HTML5 Ngữ nghĩa</span>
+              <span>CSS Grid</span>
+              <span>SEO Meta</span>
+              <span>CSP Header</span>
+            </div>
             <span class="bento-index">03 / HIỆU NĂNG &amp; SEO</span>
             <h3>Mã nguồn gọn &amp; chuẩn ngữ nghĩa</h3>
-            <p>HTML ngữ nghĩa chuẩn, tải ảnh tối ưu, cấu trúc thẻ tiêu đề và meta rõ ràng để thân thiện với công cụ tìm kiếm.</p>
+            <p>Tránh cồng kềnh thư viện thừa, tối ưu ảnh cục bộ và cấu trúc thẻ tiêu đề rõ ràng cho công cụ tìm kiếm.</p>
           </article>
-          <article class="bento-card bento-card--wide">
+          <article class="bento-card bento-card--wide" data-spotlight>
+            <div class="bento-visual bento-visual--tree" aria-hidden="true">
+              <code>public/</code>
+              <code>├─ index.html &nbsp;· giao diện chuẩn ngữ nghĩa</code>
+              <code>├─ styles.css &nbsp;· hệ token màu &amp; lưới tách bạch</code>
+              <code>└─ assets/ &nbsp;&nbsp;&nbsp;&nbsp;· hình ảnh &amp; tài nguyên tối ưu</code>
+            </div>
             <span class="bento-index">04 / BÀN GIAO MINH BẠCH</span>
             <h3>Làm rõ phạm vi &amp; quyền sở hữu</h3>
-            <p>Tên miền, hosting và mã nguồn theo phạm vi đã thống nhất trong hợp đồng để bạn chủ động vận hành và nâng cấp lâu dài.</p>
+            <p>Tên miền, hosting và mã nguồn theo phạm vi đã thống nhất trong hợp đồng để bạn hoàn toàn chủ động vận hành và mở rộng.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare section" id="khac-biet" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-heading split-heading" data-reveal>
+          <div>
+            <p class="eyebrow">03 / Khác biệt trong tay nghề</p>
+            <h2 id="compare-title">Không phải mẫu dựng vội.<br><span class="text-muted">Là trải nghiệm có chủ đích.</span></h2>
+          </div>
+          <p class="section-intro">Sự khác biệt giữa một trang web làm cho có và một website khiến khách hàng tin tưởng ngay từ cái nhìn đầu tiên.</p>
+        </div>
+        <div class="compare-grid" data-reveal>
+          <article class="compare-card compare-card--muted">
+            <p class="compare-label">MẪU DỰNG SẴN ĐẠI TRÀ</p>
+            <h3>Chắp vá &amp; dễ trùng lặp</h3>
+            <ul class="compare-list">
+              <li>Dùng chung một khung bố cục cho mọi ngành nghề</li>
+              <li>Chữ và hình dễ xô lệch trên màn hình điện thoại</li>
+              <li>Cài nhiều plugin nặng khiến trang phản hồi chậm</li>
+              <li>Phạm vi chỉnh sửa và quyền bàn giao thiếu rõ ràng</li>
+            </ul>
+          </article>
+          <article class="compare-card compare-card--studio" data-spotlight>
+            <p class="compare-label">THIẾT KẾ TẠI MỞ WEB STUDIO</p>
+            <h3>Kiến trúc riêng &amp; bàn giao trọn vẹn</h3>
+            <ul class="compare-list">
+              <li>Bố cục, hệ màu và nhịp chữ xây riêng theo ngành nghề</li>
+              <li>Kiểm tra hiển thị cẩn thận trên desktop, tablet và mobile</li>
+              <li>Mã nguồn gọn sạch, chuyển động mượt tôn trọng người dùng</li>
+              <li>Thống nhất rõ phạm vi, chi phí và quyền sở hữu trước khi làm</li>
+            </ul>
+          </article>
+        </div>
+        <div class="deliverable-strip" data-reveal aria-label="Hạng mục tiêu chuẩn khi bàn giao">
+          <span>Bố cục riêng theo ngành</span>
+          <span>Responsive đa màn hình</span>
+          <span>SEO On-Page cơ bản</span>
+          <span>Nút liên hệ trực tiếp</span>
+          <span>Cấu hình bảo mật cơ bản</span>
+          <span>Hướng dẫn quản trị</span>
         </div>
       </div>
     </section>
@@ -244,7 +318,7 @@
       <div class="container">
         <div class="section-heading split-heading" data-reveal>
           <div>
-            <p class="eyebrow">03 / Dịch vụ</p>
+            <p class="eyebrow">04 / Dịch vụ</p>
             <h2 id="services-title">Một website đúng với<br><span class="text-muted">cách bạn kinh doanh.</span></h2>
           </div>
           <p class="section-intro">Chọn dạng website phù hợp mục tiêu. Phạm vi, đầu việc và chi phí được trao đổi trước khi bắt đầu.</p>
@@ -263,7 +337,7 @@
     <section class="pricing section section-ink" id="bang-gia" aria-labelledby="pricing-title">
       <div class="container">
         <div class="section-heading pricing-heading" data-reveal>
-          <div><p class="eyebrow eyebrow-light">04 / Chi phí</p><h2 id="pricing-title">Giá rõ ngay từ đầu.<br><span class="text-ink-muted">Phạm vi rõ từng gói.</span></h2></div>
+          <div><p class="eyebrow eyebrow-light">05 / Chi phí</p><h2 id="pricing-title">Giá rõ ngay từ đầu.<br><span class="text-ink-muted">Phạm vi rõ từng gói.</span></h2></div>
           <p class="section-intro">Mức khởi điểm để bạn dự trù ngân sách. Bấm trực tiếp vào gói phù hợp để làm nổi bật gói đó và chuyển tới phần liên hệ.</p>
         </div>
         <p class="plan-selection-status visually-hidden" id="plan-selection-status" role="status" aria-live="polite" aria-atomic="true">Chưa chọn gói.</p>
@@ -296,7 +370,7 @@
             <span class="price-card-cta"><span>Chọn gói này</span><span aria-hidden="true">↗</span></span>
           </a>
         </div>
-        <div class="custom-price-row"><span class="custom-price-icon" aria-hidden="true">✦</span><div><h3>Website đặt lịch, thành viên hoặc web app riêng?</h3><p>Giải pháp theo yêu cầu từ 40 triệu đồng. Phạm vi và chi phí được xác nhận trực tiếp trước khi bắt đầu.</p></div><a class="text-link text-link-light" href="#brief">Liên hệ <span aria-hidden="true">↗</span></a></div>
+        <div class="custom-price-row" data-spotlight><span class="custom-price-icon" aria-hidden="true">✦</span><div><h3>Website đặt lịch, thành viên hoặc web app riêng?</h3><p>Giải pháp theo yêu cầu từ 40 triệu đồng. Phạm vi và chi phí được xác nhận trực tiếp trước khi bắt đầu.</p></div><a class="text-link text-link-light" href="#brief">Liên hệ <span aria-hidden="true">↗</span></a></div>
         <p class="price-disclaimer">Giá trên là mức đề xuất tham khảo, chưa gồm VAT, tên miền, hosting, phí nền tảng hoặc dịch vụ bên thứ ba. Báo giá chi tiết được xác nhận trước khi triển khai.</p>
       </div>
     </section>
@@ -304,14 +378,14 @@
     <section class="process section section-soft" id="quy-trinh" aria-labelledby="process-title">
       <div class="container">
         <div class="section-heading split-heading" data-reveal>
-          <div><p class="eyebrow">05 / Cách làm việc</p><h2 id="process-title">Từ bản brief<br><span class="text-muted">đến website hoàn thiện.</span></h2></div>
+          <div><p class="eyebrow">06 / Cách làm việc</p><h2 id="process-title">Từ bản brief<br><span class="text-muted">đến website hoàn thiện.</span></h2></div>
           <p class="section-intro">Bạn luôn nắm được tiến độ, chi phí và những gì sẽ được bàn giao ở mỗi giai đoạn.</p>
         </div>
         <ol class="process-list" data-reveal>
-          <li class="process-step"><span class="process-number">01</span><span class="process-time">Khảo sát</span><h3>Trao đổi mục tiêu</h3><p>Làm rõ khách hàng, mục tiêu kinh doanh, nội dung và tính năng cần có.</p></li>
-          <li class="process-step"><span class="process-number">02</span><span class="process-time">Trước khi làm</span><h3>Chốt phạm vi &amp; báo giá</h3><p>Thống nhất cấu trúc trang, giải pháp kỹ thuật, thời gian và ngân sách.</p></li>
-          <li class="process-step"><span class="process-number">03</span><span class="process-time">Theo dự án</span><h3>Thiết kế &amp; phát triển</h3><p>Triển khai giao diện, lập trình và cập nhật tiến độ theo các mốc đã thống nhất.</p></li>
-          <li class="process-step"><span class="process-number">04</span><span class="process-time">Trước khi ra mắt</span><h3>Kiểm tra &amp; bàn giao</h3><p>Kiểm tra trên thiết bị, hướng dẫn sử dụng và bàn giao các hạng mục trong hợp đồng.</p></li>
+          <li class="process-step" data-spotlight><span class="process-number">01</span><span class="process-time">Khảo sát</span><h3>Trao đổi mục tiêu</h3><p>Làm rõ khách hàng, mục tiêu kinh doanh, nội dung và tính năng cần có.</p></li>
+          <li class="process-step" data-spotlight><span class="process-number">02</span><span class="process-time">Trước khi làm</span><h3>Chốt phạm vi &amp; báo giá</h3><p>Thống nhất cấu trúc trang, giải pháp kỹ thuật, thời gian và ngân sách.</p></li>
+          <li class="process-step" data-spotlight><span class="process-number">03</span><span class="process-time">Theo dự án</span><h3>Thiết kế &amp; phát triển</h3><p>Triển khai giao diện, lập trình và cập nhật tiến độ theo các mốc đã thống nhất.</p></li>
+          <li class="process-step" data-spotlight><span class="process-number">04</span><span class="process-time">Trước khi ra mắt</span><h3>Kiểm tra &amp; bàn giao</h3><p>Kiểm tra trên thiết bị, hướng dẫn sử dụng và bàn giao các hạng mục trong hợp đồng.</p></li>
         </ol>
         <div class="ownership-note"><span class="ownership-icon" aria-hidden="true">↗</span><p><strong>Quyền sở hữu được làm rõ trong hợp đồng.</strong> Mã nguồn, tài khoản quản trị và tài liệu bàn giao theo phạm vi hai bên đã thống nhất.</p></div>
       </div>
@@ -319,7 +393,7 @@
 
     <section class="faq section" id="cau-hoi" aria-labelledby="faq-title">
       <div class="container faq-layout" data-reveal>
-        <div class="faq-intro"><p class="eyebrow">06 / Câu hỏi thường gặp</p><h2 id="faq-title">Cần biết gì<br><span class="text-muted">trước khi bắt đầu?</span></h2><p class="section-intro">Chưa thấy câu trả lời bạn cần? Liên hệ trực tiếp để cùng trao đổi.</p><a class="text-link" href="#brief">Xem kênh liên hệ <span aria-hidden="true">↗</span></a></div>
+        <div class="faq-intro"><p class="eyebrow">07 / Câu hỏi thường gặp</p><h2 id="faq-title">Cần biết gì<br><span class="text-muted">trước khi bắt đầu?</span></h2><p class="section-intro">Chưa thấy câu trả lời bạn cần? Liên hệ trực tiếp để cùng trao đổi.</p><a class="text-link" href="#brief">Xem kênh liên hệ <span aria-hidden="true">↗</span></a></div>
         <div class="faq-list">
           <details class="faq-item"><summary>Thời gian làm website mất bao lâu?<span class="faq-icon" aria-hidden="true"></span></summary><p>Thời gian phụ thuộc số trang, tính năng và tốc độ duyệt nội dung. Mốc bàn giao cụ thể sẽ có trong kế hoạch và báo giá của từng dự án.</p></details>
           <details class="faq-item"><summary>Giá đã gồm tên miền và hosting chưa?<span class="faq-icon" aria-hidden="true"></span></summary><p>Chưa. Tên miền, hosting, phí nền tảng và dịch vụ bên thứ ba được tách riêng để bạn chủ động sở hữu tài khoản và chọn nhà cung cấp.</p></details>
@@ -330,10 +404,10 @@
       </div>
     </section>
 
-    <section class="contact section section-accent" id="brief" aria-labelledby="contact-title">
+    <section class="contact section section-ink" id="brief" aria-labelledby="contact-title">
       <div class="container contact-layout" data-reveal>
         <div class="contact-copy">
-          <p class="eyebrow">07 / Liên hệ trực tiếp</p>
+          <p class="eyebrow eyebrow-light">08 / Liên hệ trực tiếp</p>
           <h2 id="contact-title">Cùng bắt đầu<br>từ cuộc trò chuyện.</h2>
           <p class="contact-intro">Trao đổi trực tiếp qua Zalo hoặc gọi điện để nhận tư vấn cấu trúc website, tiến độ và báo giá phù hợp nhất với ngành của bạn.</p>
           <ul class="contact-highlights">
@@ -342,7 +416,7 @@
             <li>Hỗ trợ gửi mẫu giao diện tham khảo đúng lĩnh vực</li>
           </ul>
         </div>
-        <div class="contact-card" aria-labelledby="contact-card-title">
+        <div class="contact-card" data-spotlight aria-labelledby="contact-card-title">
           <div class="contact-card-head">
             <span class="contact-card-mark" aria-hidden="true">☎</span>
             <div class="contact-card-title-group">
@@ -355,8 +429,8 @@
           <p class="contact-selected-plan" id="contact-selected-plan" data-selected-plan hidden></p>
           <p class="contact-showroom-summary" id="contact-showroom-summary" hidden></p>
           <div class="contact-card-actions">
-            <a class="button button-dark" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer" data-magnetic>Nhắn Zalo <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="tel:0818756569">Gọi điện <span aria-hidden="true">↗</span></a>
+            <a class="button button-beam" href="https://zalo.me/0818756569" target="_blank" rel="noopener noreferrer" data-magnetic>Nhắn Zalo <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark-ghost" href="tel:0818756569">Gọi điện <span aria-hidden="true">↗</span></a>
           </div>
           <a class="contact-dialog-link" href="#brief" data-open-contact>Xem chi tiết kênh liên hệ <span aria-hidden="true">↗</span></a>
         </div>
@@ -384,7 +458,7 @@
     <div class="container footer-wordmark" aria-hidden="true">MỞ WEB STUDIO</div>
     <div class="container footer-main">
       <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Mở Web<span class="brand-light"> Studio</span></span></a><p class="footer-tagline">Thiết kế website rõ mục tiêu, rõ phạm vi và dễ bàn giao.</p></div>
-      <div class="footer-links"><div><span class="footer-label">Khám phá</span><a href="#mau-thiet-ke">Concept</a><a href="#tieu-chuan">Tiêu chuẩn</a><a href="#dich-vu">Dịch vụ</a><a href="#bang-gia">Bảng giá</a></div><div><span class="footer-label">Bắt đầu</span><a href="#quy-trinh">Quy trình</a><a href="#cau-hoi">Câu hỏi thường gặp</a><a href="#brief">Liên hệ</a></div><div><span class="footer-label">Thông tin</span><a href="./privacy.html">Chính sách bảo mật</a></div></div>
+      <div class="footer-links"><div><span class="footer-label">Khám phá</span><a href="#mau-thiet-ke">Concept</a><a href="#tieu-chuan">Tiêu chuẩn</a><a href="#khac-biet">Khác biệt</a><a href="#dich-vu">Dịch vụ</a></div><div><span class="footer-label">Bắt đầu</span><a href="#bang-gia">Bảng giá</a><a href="#quy-trinh">Quy trình</a><a href="#cau-hoi">Câu hỏi thường gặp</a><a href="#brief">Liên hệ</a></div><div><span class="footer-label">Thông tin</span><a href="./privacy.html">Chính sách bảo mật</a></div></div>
     </div>
     <div class="container footer-bottom"><p>© <span data-year>2026</span> Mở Web Studio</p><p>Thiết kế và phát triển với sự minh bạch.</p></div>
   </footer>

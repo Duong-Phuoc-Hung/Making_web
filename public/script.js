@@ -278,4 +278,17 @@ if (finePointerQuery.matches && !motionQuery.matches) {
       magnetic.style.setProperty("--mag-y", "0px");
     });
   }
+
+  for (const card of document.querySelectorAll("[data-spotlight]")) {
+    if (!(card instanceof HTMLElement)) continue;
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = card.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty("--sx", `${x.toFixed(1)}%`);
+      card.style.setProperty("--sy", `${y.toFixed(1)}%`);
+    }, { passive: true });
+  }
 }
