@@ -27,7 +27,7 @@ export function Navbar() {
 
   return (
     <header className="site-header">
-      <div className="rail-container header-inner">
+      <div className="container header-inner">
         <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name">
@@ -65,7 +65,7 @@ export function Navbar() {
 
       {menuOpen && (
         <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
-          <div className="rail-container mobile-drawer-links">
+          <div className="container mobile-drawer-links">
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
                 {item.label}

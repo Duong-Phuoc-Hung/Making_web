@@ -17,6 +17,18 @@ const VIEWPORTS: readonly { id: ViewportMode; label: string; icon: typeof Laptop
   { id: "mobile", label: "Mobile", icon: Smartphone, width: "390px" }
 ];
 
+const CONCEPT_DOMAINS: Record<string, string> = {
+  interior: "forme-studio.vn",
+  "studio-dark": "vectra-lab.ai",
+  resort: "song-retreat.vn",
+  luxury: "atelier-vo.vn",
+  saas: "khoai-flow.vn",
+  cafe: "nau-roastery.vn",
+  store: "la-va-hat.vn",
+  wellness: "an-yen.vn",
+  restaurant: "bep-mua.vn"
+};
+
 export function LiveConceptStudio() {
   const [category, setCategory] = useState<ConceptCategory>("all");
   const [previewConceptId, setPreviewConceptId] = useState<string | null>(null);
@@ -54,8 +66,8 @@ export function LiveConceptStudio() {
   };
 
   return (
-    <section className="section band-white" id="mau-thiet-ke" aria-labelledby="work-title">
-      <div className="rail-container rail-frame section-inner">
+    <section className="section band-tint" id="mau-thiet-ke" aria-labelledby="work-title">
+      <div className="container">
         <div className="section-head">
           <div>
             <p className="section-label">Mẫu giao diện theo ngành</p>
@@ -172,6 +184,14 @@ export function LiveConceptStudio() {
                 key={item.id}
                 className={`concept-card${isPreviewing ? " is-active" : ""}`}
               >
+                <div className="card-browser-chrome" aria-hidden="true">
+                  <span className="card-chrome-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="card-chrome-url">{CONCEPT_DOMAINS[item.id] ?? `${item.id}.vn`}</span>
+                </div>
                 <a
                   href={item.href}
                   target="_blank"
