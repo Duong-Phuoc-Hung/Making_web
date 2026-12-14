@@ -114,6 +114,7 @@ function selectPlan(selectedCard) {
   }
 
   planSelectionStatus.textContent = `Đã chọn gói ${planName}. Đang chuyển tới phần liên hệ.`;
+  if (typeof syncEstimatorFromPlan === "function") syncEstimatorFromPlan(planName);
 }
 
 for (const card of planSelectionCards) {
@@ -213,14 +214,59 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
 
   workCarousel.addEventListener("pointerleave", stopGlide);
   workCarousel.addEventListener("pointerdown", stopGlide);
+
+  /* --- Concept Category Filter + Live Counter --- */
+  const filterButtons = [...document.querySelectorAll("[data-concept-filter]")].filter((node) => node instanceof HTMLButtonElement);
+  const conceptCards = [...workCarousel.querySelectorAll(".work-card[data-category]")].filter((node) => node instanceof HTMLElement);
+  const conceptCount = document.querySelector("[data-concept-count]");
+  const allowedCategories = new Set(["all", "space", "commerce", "tech"]);
+
+  const applyConceptFilter = (category) => {
+    const safeCategory = allowedCategories.has(category) ? category : "all";
+    let visibleCount = 0;
+    for (const card of conceptCards) {
+      const matches = safeCategory === "all" || card.dataset.category === safeCategory;
+      card.classList.toggle("is-filtered-out", !matches);
+      if (matches) {
+        visibleCount += 1;
+        card.classList.add("is-visible");
+      }
+    }
+    for (const btn of filterButtons) {
+      const isActive = btn.dataset.conceptFilter === safeCategory;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    }
+    if (conceptCount instanceof HTMLElement) {
+      conceptCount.textContent = `Hiển thị ${visibleCount} / ${conceptCards.length} concept`;
+    }
+    workCarousel.scrollTo({ left: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    window.requestAnimationFrame(updateCarouselButtons);
+  };
+
+  for (const btn of filterButtons) {
+    btn.addEventListener("click", () => applyConceptFilter(btn.dataset.conceptFilter || "all"));
+  }
 }
 
-/* --- Scroll reading progress, header elevation, clean reveals & subtle magnetic buttons --- */
+/* --- Scroll reading progress, header elevation, scroll-spy, hero parallax, quick-dock & spotlights --- */
 const siteHeader = document.querySelector(".site-header");
 const scrollProgressBar = document.querySelector("[data-scroll-progress]");
+const quickDock = document.querySelector("[data-quick-dock]");
+const scrollTopButton = document.querySelector("[data-scroll-top]");
+const parallaxFrames = [...document.querySelectorAll("[data-parallax]")].filter((node) => node instanceof HTMLElement);
+const navSectionLinks = [...document.querySelectorAll("#primary-navigation > a[href^='#']:not(.button)")].filter((node) => node instanceof HTMLAnchorElement);
+const spySections = navSectionLinks
+  .map((link) => {
+    const id = link.getAttribute("href")?.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    return section instanceof HTMLElement ? { link, section } : null;
+  })
+  .filter((item) => item !== null);
 const revealTargets = [...document.querySelectorAll("[data-reveal]")].filter((node) => node instanceof HTMLElement);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+const desktopParallaxQuery = window.matchMedia("(min-width: 1025px)");
 
 let scrollTicking = false;
 const syncScrollProgress = () => {
@@ -234,6 +280,31 @@ const syncScrollProgress = () => {
     const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
     scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
+  if (quickDock instanceof HTMLElement) {
+    quickDock.classList.toggle("is-visible", scrollY > 480);
+  }
+  if (parallaxFrames.length > 0 && desktopParallaxQuery.matches && !motionQuery.matches) {
+    const clamped = Math.min(600, Math.max(0, scrollY));
+    const factor = clamped / 600;
+    for (const frame of parallaxFrames) {
+      const slot = Number(frame.dataset.parallax || "0");
+      const offset = slot === 2 ? factor * -14 : factor * 10;
+      frame.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+    }
+  }
+  if (spySections.length > 0) {
+    const probeY = scrollY + 180;
+    let activeLink = null;
+    for (const { link, section } of spySections) {
+      if (section.offsetTop <= probeY) activeLink = link;
+    }
+    for (const { link } of spySections) {
+      const isActive = link === activeLink;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
 };
 
 const requestScrollSync = () => {
@@ -245,6 +316,12 @@ const requestScrollSync = () => {
 window.addEventListener("scroll", requestScrollSync, { passive: true });
 window.addEventListener("resize", requestScrollSync, { passive: true });
 syncScrollProgress();
+
+if (scrollTopButton instanceof HTMLButtonElement) {
+  scrollTopButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: motionQuery.matches ? "auto" : "smooth" });
+  });
+}
 
 if (revealTargets.length > 0) {
   if (motionQuery.matches || typeof IntersectionObserver !== "function") {
@@ -277,5 +354,240 @@ if (finePointerQuery.matches && !motionQuery.matches) {
       magnetic.style.setProperty("--mag-x", "0px");
       magnetic.style.setProperty("--mag-y", "0px");
     });
+  }
+
+  for (const spot of document.querySelectorAll("[data-spotlight]")) {
+    if (!(spot instanceof HTMLElement)) continue;
+    spot.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = spot.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      spot.style.setProperty("--spot-x", `${(event.clientX - rect.left).toFixed(1)}px`);
+      spot.style.setProperty("--spot-y", `${(event.clientY - rect.top).toFixed(1)}px`);
+      spot.style.setProperty("--spot-alpha", "1");
+    }, { passive: true });
+    spot.addEventListener("pointerleave", () => {
+      spot.style.setProperty("--spot-alpha", "0");
+    });
+  }
+}
+
+/* --- Interactive Scope & Budget Estimator (No Form, Pure In-Memory State) --- */
+let syncEstimatorFromPlan = null;
+const estimatorRoot = document.querySelector("[data-estimator]");
+if (estimatorRoot instanceof HTMLElement) {
+  const planButtons = [...estimatorRoot.querySelectorAll("[data-est-plan]")].filter((node) => node instanceof HTMLButtonElement);
+  const addonButtons = [...estimatorRoot.querySelectorAll("[data-est-addon]")].filter((node) => node instanceof HTMLButtonElement);
+  const totalEl = estimatorRoot.querySelector("[data-est-total]");
+  const daysEl = estimatorRoot.querySelector("[data-est-days-output]");
+  const breakdownEl = estimatorRoot.querySelector("[data-est-breakdown]");
+  const applyLink = estimatorRoot.querySelector("[data-est-apply]");
+  const copyBtn = estimatorRoot.querySelector("[data-est-copy]");
+  const statusEl = estimatorRoot.querySelector("[data-est-status]");
+
+  let displayedTotal = 9.9;
+  let totalAnimFrame = 0;
+
+  const formatMillions = (value) => value.toFixed(1).replace(".", ",");
+
+  const getEstimatorState = () => {
+    const activePlan = planButtons.find((btn) => btn.getAttribute("aria-pressed") === "true") || planButtons[0];
+    const planName = activePlan?.dataset.estPlan || "Website doanh nghiệp";
+    const basePrice = Number.parseFloat(activePlan?.dataset.estPrice || "9.9") || 9.9;
+    const baseMinDays = Number.parseInt(activePlan?.dataset.estDaysMin || "10", 10) || 10;
+    const baseMaxDays = Number.parseInt(activePlan?.dataset.estDaysMax || "14", 10) || 14;
+    const selectedAddons = addonButtons.filter((btn) => btn.getAttribute("aria-pressed") === "true");
+    const addonsPrice = selectedAddons.reduce((sum, btn) => sum + (Number.parseFloat(btn.dataset.estPrice || "0") || 0), 0);
+    const addonsDays = selectedAddons.reduce((sum, btn) => sum + (Number.parseInt(btn.dataset.estDays || "0", 10) || 0), 0);
+    const total = Number((basePrice + addonsPrice).toFixed(1));
+    const minDays = baseMinDays + addonsDays;
+    const maxDays = baseMaxDays + addonsDays;
+    const addonNames = selectedAddons.map((btn) => btn.dataset.estAddon || "").filter(Boolean);
+    return { planName, total, minDays, maxDays, addonNames };
+  };
+
+  const animateTotal = (targetValue) => {
+    if (!(totalEl instanceof HTMLElement)) return;
+    if (totalAnimFrame) window.cancelAnimationFrame(totalAnimFrame);
+    if (motionQuery.matches) {
+      displayedTotal = targetValue;
+      totalEl.textContent = formatMillions(targetValue);
+      return;
+    }
+    const startValue = displayedTotal;
+    const startTime = performance.now();
+    const duration = 260;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      displayedTotal = startValue + (targetValue - startValue) * eased;
+      totalEl.textContent = formatMillions(displayedTotal);
+      if (progress < 1) totalAnimFrame = window.requestAnimationFrame(tick);
+      else {
+        displayedTotal = targetValue;
+        totalEl.textContent = formatMillions(targetValue);
+        totalAnimFrame = 0;
+      }
+    };
+    totalAnimFrame = window.requestAnimationFrame(tick);
+  };
+
+  const renderEstimator = () => {
+    const state = getEstimatorState();
+    animateTotal(state.total);
+    if (daysEl instanceof HTMLElement) {
+      daysEl.textContent = `${state.minDays}–${state.maxDays} ngày làm việc`;
+    }
+    if (breakdownEl instanceof HTMLElement) {
+      breakdownEl.textContent = state.addonNames.length > 0
+        ? `${state.planName} + ${state.addonNames.join(" + ")}`
+        : `${state.planName} (gói cơ bản)`;
+    }
+    if (statusEl instanceof HTMLElement) statusEl.textContent = "";
+  };
+
+  syncEstimatorFromPlan = (planName) => {
+    const match = planButtons.find((btn) => btn.dataset.estPlan === planName);
+    if (!match) return;
+    for (const btn of planButtons) {
+      const isSelected = btn === match;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    }
+    renderEstimator();
+  };
+
+  for (const btn of planButtons) {
+    btn.addEventListener("click", () => {
+      for (const other of planButtons) {
+        const isSelected = other === btn;
+        other.classList.toggle("is-active", isSelected);
+        other.setAttribute("aria-pressed", String(isSelected));
+      }
+      renderEstimator();
+    });
+  }
+
+  for (const addon of addonButtons) {
+    addon.addEventListener("click", () => {
+      const next = addon.getAttribute("aria-pressed") !== "true";
+      addon.setAttribute("aria-pressed", String(next));
+      renderEstimator();
+    });
+  }
+
+  if (applyLink instanceof HTMLAnchorElement) {
+    applyLink.addEventListener("click", () => {
+      const state = getEstimatorState();
+      const summary = state.addonNames.length > 0
+        ? `${state.planName} + ${state.addonNames.join(", ")} (ước tính ${formatMillions(state.total)} tr · ${state.minDays}–${state.maxDays} ngày)`
+        : `${state.planName} (ước tính ${formatMillions(state.total)} tr · ${state.minDays}–${state.maxDays} ngày)`;
+      if (contactPlanSummary instanceof HTMLElement) {
+        contactPlanSummary.textContent = `Cấu hình bạn đang quan tâm: ${summary}`;
+        contactPlanSummary.hidden = false;
+      }
+      if (contactOpenButton instanceof HTMLAnchorElement) {
+        contactOpenButton.dataset.contactPlan = summary;
+      }
+    });
+  }
+
+  if (copyBtn instanceof HTMLButtonElement) {
+    copyBtn.addEventListener("click", async () => {
+      const state = getEstimatorState();
+      const addonsText = state.addonNames.length > 0 ? ` + ${state.addonNames.join(", ")}` : "";
+      const clipText = `Mở Web Studio — Quan tâm gói ${state.planName}${addonsText} (ước tính ${formatMillions(state.total)} triệu, dự kiến ${state.minDays}–${state.maxDays} ngày).`;
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          throw new Error("clipboard unavailable");
+        }
+        await navigator.clipboard.writeText(clipText);
+        if (statusEl instanceof HTMLElement) statusEl.textContent = "Đã sao chép tóm tắt — bạn có thể dán trực tiếp vào Zalo.";
+      } catch {
+        if (statusEl instanceof HTMLElement) statusEl.textContent = "Trình duyệt chưa cấp quyền sao chép — hãy bấm chuyển xuống liên hệ.";
+      }
+    });
+  }
+
+  renderEstimator();
+}
+
+/* --- Interactive 4-Step Process Deliverable Inspector --- */
+const processSteps = [...document.querySelectorAll("[data-process-step]")].filter((node) => node instanceof HTMLElement);
+const processProgress = document.querySelector("[data-process-progress]");
+const processKicker = document.querySelector("[data-process-kicker]");
+const processHeading = document.querySelector("[data-process-heading]");
+const processList = document.querySelector("[data-process-list]");
+
+if (processSteps.length === 4 && processKicker instanceof HTMLElement && processHeading instanceof HTMLElement && processList instanceof HTMLElement) {
+  const PROCESS_DETAILS = Object.freeze([
+    Object.freeze({
+      kicker: "HẠNG MỤC BƯỚC 01 — KHẢO SÁT",
+      heading: "Tài liệu định hướng & cấu trúc nội dung sơ bộ",
+      items: [
+        "Xác định mục tiêu chuyển đổi và nhóm khách hàng chính",
+        "Đề xuất sơ đồ trang (sitemap) phù hợp ngành nghề",
+        "Danh sách nội dung & hình ảnh doanh nghiệp cần chuẩn bị"
+      ]
+    }),
+    Object.freeze({
+      kicker: "HẠNG MỤC BƯỚC 02 — CHỐT PHẠM VI",
+      heading: "Báo giá minh bạch & lộ trình từng mốc duyệt",
+      items: [
+        "Xác nhận chi phí trọn gói, không phát sinh ẩn",
+        "Lịch trình rõ ngày duyệt giao diện & ngày bàn giao",
+        "Điều khoản rõ ràng về quyền sở hữu mã nguồn & tài khoản"
+      ]
+    }),
+    Object.freeze({
+      kicker: "HẠNG MỤC BƯỚC 03 — THIẾT KẾ & LẬP TRÌNH",
+      heading: "Bản xem trước trực tuyến trên điện thoại & máy tính",
+      items: [
+        "Thiết kế giao diện riêng theo màu sắc & nhịp chữ thương hiệu",
+        "Lập trình mã nguồn sạch, tối ưu tốc độ tải & SEO on-page",
+        "Gửi link kiểm thử trực tiếp để góp ý chỉnh sửa theo từng vòng"
+      ]
+    }),
+    Object.freeze({
+      kicker: "HẠNG MỤC BƯỚC 04 — KIỂM TRA & BÀN GIAO",
+      heading: "Kiểm thử đa thiết bị & bàn giao toàn quyền vận hành",
+      items: [
+        "Kiểm tra hiển thị trên iOS, Android, tablet và desktop",
+        "Cấu hình tên miền, HTTPS và tối ưu ảnh trước khi mở chính thức",
+        "Bàn giao mã nguồn, tài khoản quản trị và hướng dẫn sử dụng"
+      ]
+    })
+  ]);
+
+  const setProcessStep = (index) => {
+    const safeIndex = Math.min(PROCESS_DETAILS.length - 1, Math.max(0, index));
+    const detail = PROCESS_DETAILS[safeIndex];
+    for (let i = 0; i < processSteps.length; i += 1) {
+      const stepEl = processSteps[i];
+      const isActive = i === safeIndex;
+      stepEl.classList.toggle("is-active", isActive);
+      const trigger = stepEl.querySelector(".process-trigger");
+      if (trigger instanceof HTMLButtonElement) trigger.setAttribute("aria-pressed", String(isActive));
+    }
+    if (processProgress instanceof HTMLElement) {
+      processProgress.style.transform = `scaleX(${((safeIndex + 1) / PROCESS_DETAILS.length).toFixed(2)})`;
+    }
+    processKicker.textContent = detail.kicker;
+    processHeading.textContent = detail.heading;
+    processList.replaceChildren(
+      ...detail.items.map((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      })
+    );
+  };
+
+  for (const stepEl of processSteps) {
+    const trigger = stepEl.querySelector(".process-trigger");
+    const stepIndex = Number.parseInt(stepEl.dataset.processStep || "0", 10);
+    if (trigger instanceof HTMLButtonElement) {
+      trigger.addEventListener("click", () => setProcessStep(stepIndex));
+    }
   }
 }

@@ -379,3 +379,28 @@ test("obsolete business workflow pages and scripts have been removed", () => {
     "demos/booking.mjs", "demos/quote.mjs", "demos/demo-common.mjs", "thank-you.html"
   ]) assert.equal(fs.existsSync(path.join(publicRoot, relativePath)), false, `${relativePath} should not remain`);
 });
+
+test("interactive concept filter, budget estimator, process stepper and quick-dock stay form-free and CSP-safe", () => {
+  const html = readPublicFile("index.html");
+  const styles = readPublicFile("styles.css");
+  const script = readPublicFile("script.js");
+
+  assert.match(html, /data-concept-filter="all"/);
+  assert.match(html, /data-concept-count/);
+  assert.match(html, /id="budget-estimator"/);
+  assert.match(html, /data-est-plan="Website doanh nghiệp"/);
+  assert.match(html, /data-est-addon="Song ngữ Việt \/ Anh"/);
+  assert.match(html, /data-est-total/);
+  assert.match(html, /data-process-step="0"/);
+  assert.match(html, /data-process-progress/);
+  assert.match(html, /data-quick-dock/);
+  assert.doesNotMatch(html, /<form\b|type="submit"|\bstyle="/i);
+  assert.match(styles, /\[data-spotlight\]::before/);
+  assert.match(styles, /\.estimator-panel\s*\{/);
+  assert.match(styles, /\.process-deliverables\s*\{/);
+  assert.match(styles, /\.quick-dock\s*\{/);
+  assert.match(script, /applyConceptFilter/);
+  assert.match(script, /renderEstimator/);
+  assert.match(script, /setProcessStep/);
+  assert.doesNotMatch(script, /innerHTML|insertAdjacentHTML/);
+});
