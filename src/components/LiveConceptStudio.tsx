@@ -1,6 +1,14 @@
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Laptop, Smartphone, Tablet } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Laptop,
+  Smartphone,
+  Tablet
+} from "lucide-react";
 import { CONCEPTS, type ConceptCategory } from "../data/studioData";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
@@ -26,18 +34,35 @@ interface LiveConceptStudioProps {
 export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConceptStudioProps) {
   const [category, setCategory] = useState<ConceptCategory>("all");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
+  const [iframeLoadedId, setIframeLoadedId] = useState<string>("");
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   const filtered = useMemo(
     () => (category === "all" ? CONCEPTS : CONCEPTS.filter((item) => item.category === category)),
     [category]
   );
 
-  const activeConcept = useMemo(
-    () => CONCEPTS.find((c) => c.id === activeConceptId) ?? CONCEPTS[0],
-    [activeConceptId]
-  );
+  const activeIdx = useMemo(() => {
+    const idx = CONCEPTS.findIndex((c) => c.id === activeConceptId);
+    return idx >= 0 ? idx : 0;
+  }, [activeConceptId]);
 
+  const activeConcept = CONCEPTS[activeIdx] ?? CONCEPTS[0];
   const activeViewport = VIEWPORTS.find((v) => v.id === viewport) ?? VIEWPORTS[0];
+  const isLoading = iframeLoadedId !== activeConcept.id;
+
+  const handleCardSelect = (id: string) => {
+    onSelectConcept(id);
+    if (stageRef.current) {
+      const top = stageRef.current.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
+  const stepConcept = (delta: number) => {
+    const nextIdx = (activeIdx + delta + CONCEPTS.length) % CONCEPTS.length;
+    onSelectConcept(CONCEPTS[nextIdx].id);
+  };
 
   return (
     <section className="section band-dark work-section" id="mau-thiet-ke" aria-labelledby="work-title">
@@ -52,18 +77,38 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             </h2>
           </div>
           <p className="section-intro">
-            Mỗi ngành nghề đòi hỏi một hệ màu, tỷ lệ chữ và nhịp ảnh khác nhau. Chuyển đổi trực tiếp khung nhìn Desktop, Tablet, Mobile hoặc mở toàn màn hình để xem đầy đủ từng concept.
+            Mỗi ngành nghề đòi hỏi một hệ màu, tỷ lệ chữ và nhịp ảnh khác nhau. Chuyển trực tiếp khung nhìn Desktop, Tablet, Mobile hoặc lật qua từng concept ngay trên sân khấu xem trước.
           </p>
         </div>
 
         {/* Minimalist Gallery Screen */}
-        <div className="gallery-stage">
+        <div ref={stageRef} className="gallery-stage">
           <div className="gallery-stage-bar">
-            <div className="gallery-stage-title-group">
-              <span className="gallery-live-dot" aria-hidden="true" />
-              <strong>{activeConcept.name}</strong>
-              <span className="gallery-stage-sep">/</span>
-              <span className="gallery-stage-tag">{activeConcept.tag}</span>
+            <div className="gallery-stage-left">
+              <div className="gallery-nav-arrows" role="group" aria-label="Chuyển concept trước hoặc sau">
+                <button
+                  type="button"
+                  className="gallery-arrow-btn"
+                  aria-label="Concept trước"
+                  onClick={() => stepConcept(-1)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="gallery-arrow-btn"
+                  aria-label="Concept tiếp theo"
+                  onClick={() => stepConcept(1)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              <div className="gallery-stage-title-group">
+                <span className="gallery-counter">0{activeIdx + 1}/0{CONCEPTS.length}</span>
+                <strong>{activeConcept.name}</strong>
+                <span className="gallery-stage-sep">/</span>
+                <span className="gallery-stage-tag">{activeConcept.tag}</span>
+              </div>
             </div>
 
             <div className="viewport-switcher" role="group" aria-label="Chọn kích thước thiết bị xem trước">
@@ -82,7 +127,7 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
                       <motion.span
                         layoutId="vp-pill"
                         className="vp-pill-bg"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        transition={{ type: "spring", stiffness: 460, damping: 36 }}
                       />
                     )}
                     <span className="vp-btn-inner">
@@ -108,13 +153,19 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
             <motion.div
               className={`gallery-device-frame gallery-device-frame--${viewport}`}
               animate={{ maxWidth: activeViewport.width }}
-              transition={{ type: "spring", stiffness: 280, damping: 30 }}
+              transition={{ type: "spring", stiffness: 300, damping: 32 }}
             >
+              {isLoading && (
+                <div className="gallery-iframe-loading" aria-hidden="true">
+                  <span>Đang tải {activeConcept.name}...</span>
+                </div>
+              )}
               <iframe
                 key={activeConcept.id}
                 src={activeConcept.href}
                 title={`Xem trước trực tiếp concept ${activeConcept.name}`}
                 loading="lazy"
+                onLoad={() => setIframeLoadedId(activeConcept.id)}
               />
             </motion.div>
           </div>
@@ -150,68 +201,61 @@ export function LiveConceptStudio({ activeConceptId, onSelectConcept }: LiveConc
           </span>
         </div>
 
-        <motion.div layout className="concept-grid">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((item) => {
-              const isSelected = item.id === activeConcept.id;
-              return (
-                <motion.article
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className={`concept-card${isSelected ? " is-selected" : ""}`}
+        <div className="concept-grid">
+          {filtered.map((item) => {
+            const isSelected = item.id === activeConcept.id;
+            return (
+              <article
+                key={item.id}
+                className={`concept-card${isSelected ? " is-selected" : ""}`}
+              >
+                <button
+                  type="button"
+                  className="concept-card-preview-btn"
+                  onClick={() => handleCardSelect(item.id)}
+                  aria-label={`Tải concept ${item.name} lên khung xem trước`}
                 >
-                  <button
-                    type="button"
-                    className="concept-card-preview-btn"
-                    onClick={() => onSelectConcept(item.id)}
-                    aria-label={`Tải concept ${item.name} vào khung xem trước`}
-                  >
-                    <div className="concept-card-media">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        className={item.imageTop ? "img-top" : undefined}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="concept-card-status">
-                        {isSelected ? "Đang hiển thị" : "Xem trực tiếp"}
-                      </span>
-                    </div>
-                  </button>
-
-                  <div className="concept-card-body">
-                    <div className="concept-card-meta">
-                      <span className="concept-tag">{item.tag}</span>
-                      <span className="swatches" aria-hidden="true">
-                        {item.palette.map((hex) => (
-                          <i key={hex} style={{ backgroundColor: hex }} />
-                        ))}
-                      </span>
-                    </div>
-                    <h3>{item.name}</h3>
-                    <p>{item.summary}</p>
-                    <div className="concept-card-foot">
-                      <span>{item.pills[0]} · {item.pills[1]}</span>
-                      <a
-                        className="concept-open-link"
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Mở trang <ArrowUpRight size={14} />
-                      </a>
-                    </div>
+                  <div className="concept-card-media">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className={item.imageTop ? "img-top" : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="concept-card-status">
+                      {isSelected ? "Đang hiển thị phía trên" : "Xem trực tiếp ↑"}
+                    </span>
                   </div>
-                </motion.article>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                </button>
+
+                <div className="concept-card-body">
+                  <div className="concept-card-meta">
+                    <span className="concept-tag">{item.tag}</span>
+                    <span className="swatches" aria-hidden="true">
+                      {item.palette.map((hex) => (
+                        <i key={hex} style={{ backgroundColor: hex }} />
+                      ))}
+                    </span>
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p>{item.summary}</p>
+                  <div className="concept-card-foot">
+                    <span>{item.pills[0]} · {item.pills[1]}</span>
+                    <a
+                      className="concept-open-link"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Mở trang <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

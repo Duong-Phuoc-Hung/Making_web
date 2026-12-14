@@ -30,6 +30,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export function App() {
   const [activeConceptId, setActiveConceptId] = useState<string>(CONCEPTS[0].id);
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
+  const [wizardStep, setWizardStep] = useState<number>(0);
   const [appliedBrief, setAppliedBrief] = useState<string>("");
   const [activeProcessIdx, setActiveProcessIdx] = useState<number>(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
@@ -188,7 +189,10 @@ export function App() {
                     <a
                       href="#tro-ly-du-an"
                       className={`btn ${tier.featured ? "btn-light" : "btn-dark"} pricing-cta`}
-                      onClick={() => setSelectedPlanId(tier.id)}
+                      onClick={() => {
+                        setSelectedPlanId(tier.id);
+                        setWizardStep(2);
+                      }}
                     >
                       Cấu hình gói này <ArrowRight size={14} />
                     </a>
@@ -204,6 +208,8 @@ export function App() {
 
         {/* 04 — 4-Step Project Brief & Budget Wizard (Warm Alabaster) */}
         <ProjectBriefWizard
+          step={wizardStep}
+          onStepChange={setWizardStep}
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
           onApplyBrief={(summary) => {
@@ -254,36 +260,33 @@ export function App() {
               </div>
 
               <div className="process-detail" role="tabpanel">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeProcess.number}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25, ease: EASE }}
-                    className="process-detail-sheet"
-                  >
-                    <span className="process-detail-badge">
-                      Chặng {activeProcess.number} · {activeProcess.phase}
-                    </span>
-                    <h3>{activeProcess.heading}</h3>
-                    <ul className="process-deliverables">
-                      {activeProcess.deliverables.map((deliv) => (
-                        <li key={deliv}>
-                          <Check size={15} />
-                          <span>{deliv}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                </AnimatePresence>
+                <motion.div
+                  key={activeProcess.number}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18, ease: EASE }}
+                  className="process-detail-sheet"
+                >
+                  <span className="process-detail-badge">
+                    Chặng {activeProcess.number} · {activeProcess.phase}
+                  </span>
+                  <h3>{activeProcess.heading}</h3>
+                  <ul className="process-deliverables">
+                    {activeProcess.deliverables.map((deliv) => (
+                      <li key={deliv}>
+                        <Check size={15} />
+                        <span>{deliv}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 06 — Minimal Hairline FAQ Accordion (Pure White) */}
-        <section className="section band-white faq-section" id="cau-hoi" aria-labelledby="faq-title">
+        {/* 06 — Minimal Hairline FAQ Accordion (Warm Alabaster for clean section separation) */}
+        <section className="section band-alabaster faq-section" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head">
               <div>
