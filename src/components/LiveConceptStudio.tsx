@@ -85,7 +85,7 @@ export function LiveConceptStudio() {
   };
 
   return (
-    <section className="section band-tint" id="mau-thiet-ke" aria-labelledby="work-title">
+    <section className="section band-white" id="mau-thiet-ke" aria-labelledby="work-title">
       <div className="container">
         <div className="section-head">
           <div>

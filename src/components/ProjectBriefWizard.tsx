@@ -100,7 +100,7 @@ export function ProjectBriefWizard({
   };
 
   return (
-    <section className="section band-tint" id="tro-ly-du-an" aria-labelledby="wizard-title">
+    <section className="section band-white" id="tro-ly-du-an" aria-labelledby="wizard-title">
       <div className="container">
         <div className="section-head">
           <div>
@@ -191,8 +191,13 @@ export function ProjectBriefWizard({
                 </label>
 
                 <div className="est-field est-field--stepper">
-                  <span>Thêm trang nội dung phụ (+0,8 tr/trang)</span>
-                  <div className="est-stepper">
+                  <div className="est-slider-head">
+                    <span>Thêm trang nội dung phụ (+0,8 tr / trang)</span>
+                    <strong className="est-slider-badge">
+                      {extraPages === 0 ? "Theo gói chuẩn" : `+${extraPages} trang (+${formatMillions(extraPagesCost)} tr)`}
+                    </strong>
+                  </div>
+                  <div className="est-slider-row">
                     <button
                       type="button"
                       className="est-step-btn"
@@ -202,9 +207,16 @@ export function ProjectBriefWizard({
                     >
                       <Minus size={14} />
                     </button>
-                    <strong className="est-step-val">
-                      {extraPages === 0 ? "Theo gói chuẩn" : `+${extraPages} trang phụ`}
-                    </strong>
+                    <input
+                      type="range"
+                      min={0}
+                      max={10}
+                      step={1}
+                      value={extraPages}
+                      onChange={(event) => setExtraPages(Number(event.target.value))}
+                      className="est-range"
+                      aria-label="Chọn số trang nội dung phụ"
+                    />
                     <button
                       type="button"
                       className="est-step-btn"

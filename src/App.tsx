@@ -76,7 +76,7 @@ export function App() {
         <LiveConceptStudio />
 
         {/* Enterprise Services, Pricing Cards & Detailed Comparison Table */}
-        <section className="section band-white" id="dich-vu" aria-labelledby="pricing-title">
+        <section className="section band-platinum" id="dich-vu" aria-labelledby="pricing-title">
           <div className="container" id="bang-gia">
             <div className="section-head">
               <div>
@@ -168,7 +168,7 @@ export function App() {
         />
 
         {/* 4-Step Implementation Process */}
-        <section className="section band-white" id="quy-trinh" aria-labelledby="process-title">
+        <section className="section band-platinum" id="quy-trinh" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
               <div>
@@ -210,49 +210,57 @@ export function App() {
           </div>
         </section>
 
-        {/* Smooth Framer Motion FAQ Accordion */}
-        <section className="section band-tint" id="cau-hoi" aria-labelledby="faq-title">
+        {/* 2-Column Sticky FAQ Accordion */}
+        <section className="section band-white" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
-            <div className="section-head">
-              <div>
+            <div className="faq-split">
+              <div className="faq-aside">
                 <p className="section-label">Câu hỏi thường gặp</p>
                 <h2 id="faq-title">Thông tin cần biết trước khi triển khai.</h2>
+                <p className="faq-aside-lead">
+                  Giải đáp thẳng thắn về thời gian bàn giao, tên miền, quyền sở hữu mã nguồn và bảo trì mở rộng.
+                </p>
+                <a
+                  className="btn btn-outline btn-sm"
+                  href={STUDIO_CONTACT.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Hỏi trực tiếp qua Zalo <ArrowUpRight size={14} />
+                </a>
               </div>
-              <p className="section-intro">
-                Giải đáp rõ ràng về thời gian, tên miền, quyền sở hữu mã nguồn và bảo trì mở rộng.
-              </p>
-            </div>
 
-            <div className="faq-list">
-              {FAQS.map((item, idx) => {
-                const isOpen = openFaqIdx === idx;
-                return (
-                  <div key={item.num} className={`faq-item${isOpen ? " is-open" : ""}`}>
-                    <button
-                      type="button"
-                      className="faq-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    >
-                      <span className="faq-question">{item.question}</span>
-                      <ChevronDown className="faq-chevron" size={18} />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: EASE }}
-                          className="faq-body-wrap"
-                        >
-                          <p className="faq-answer">{item.answer}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
+              <div className="faq-list">
+                {FAQS.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={item.num} className={`faq-item${isOpen ? " is-open" : ""}`}>
+                      <button
+                        type="button"
+                        className="faq-trigger"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                      >
+                        <span className="faq-question">{item.question}</span>
+                        <ChevronDown className="faq-chevron" size={18} />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22, ease: EASE }}
+                            className="faq-body-wrap"
+                          >
+                            <p className="faq-answer">{item.answer}</p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
