@@ -1,27 +1,17 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
+import { STUDIO_CONTACT } from "../data/studioData";
 
 const NAV_ITEMS = [
-  { href: "#mau-thiet-ke", label: "9 Concept" },
-  { href: "#dich-vu", label: "Dịch vụ & Giá" },
-  { href: "#tro-ly-du-an", label: "Dự trù" },
+  { href: "#mau-thiet-ke", label: "Mẫu giao diện" },
+  { href: "#dich-vu", label: "Dịch vụ & Bảng giá" },
+  { href: "#tro-ly-du-an", label: "Dự trù chi phí" },
   { href: "#quy-trinh", label: "Quy trình" },
   { href: "#cau-hoi", label: "Hỏi đáp" }
 ] as const;
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -36,12 +26,12 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
-          <span className="brand-dot" aria-hidden="true" />
+          <span className="brand-square" aria-hidden="true">M</span>
           <span className="brand-name">
-            Mở Web<span> Studio</span>
+            Mở Web <span>Studio</span>
           </span>
         </a>
 
@@ -54,8 +44,11 @@ export function Navbar() {
         </nav>
 
         <div className="header-right">
-          <a className="btn btn-dark btn-sm header-cta" href="#brief">
-            Liên hệ <ArrowUpRight size={14} />
+          <a className="header-phone" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+            <Phone size={14} /> {STUDIO_CONTACT.phoneDisplay}
+          </a>
+          <a className="btn btn-primary btn-sm header-cta" href="#brief">
+            Liên hệ tư vấn
           </a>
 
           <button
@@ -78,16 +71,12 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a className="btn btn-dark" href="#brief" onClick={() => setMenuOpen(false)}>
-              Liên hệ trực tiếp <ArrowUpRight size={15} />
+            <a className="btn btn-primary" href="#brief" onClick={() => setMenuOpen(false)}>
+              Liên hệ tư vấn ({STUDIO_CONTACT.phoneDisplay})
             </a>
           </div>
         </div>
       )}
-
-      <div className="scroll-progress" aria-hidden="true">
-        <motion.span className="scroll-progress-bar" style={{ scaleX }} />
-      </div>
     </header>
   );
 }

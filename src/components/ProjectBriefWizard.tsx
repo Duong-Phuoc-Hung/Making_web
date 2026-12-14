@@ -17,25 +17,6 @@ function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
 }
 
-function buildDeliveryPhases(maxDays: number) {
-  const p1 = Math.max(1, Math.round(maxDays * 0.16));
-  const p2 = Math.max(2, Math.round(maxDays * 0.30));
-  const p3 = Math.max(2, Math.round(maxDays * 0.38));
-  const p4 = Math.max(1, maxDays - p1 - p2 - p3);
-
-  const d1End = p1;
-  const d2End = d1End + p2;
-  const d3End = d2End + p3;
-  const d4End = d3End + p4;
-
-  return [
-    { label: "Khảo sát", range: `N1–${d1End}`, weight: p1 },
-    { label: "Thiết kế UI", range: `N${d1End + 1}–${d2End}`, weight: p2 },
-    { label: "Lập trình", range: `N${d2End + 1}–${d3End}`, weight: p3 },
-    { label: "Bàn giao", range: `N${d3End + 1}–${d4End}`, weight: p4 }
-  ] as const;
-}
-
 export function ProjectBriefWizard({
   selectedPlanId,
   onSelectPlanId,
@@ -56,7 +37,6 @@ export function ProjectBriefWizard({
   const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0);
   const minDays = activeTier.daysMin + extraDays;
   const maxDays = activeTier.daysMax + extraDays;
-  const phases = buildDeliveryPhases(maxDays);
 
   const toggleAddon = (id: string) => {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -69,8 +49,8 @@ export function ProjectBriefWizard({
   };
 
   const buildBriefText = () => {
-    const addonsText = activeAddons.length > 0 ? activeAddons.map((a) => a.name).join(", ") : "Gói cơ bản";
-    return `Mở Web Studio — Brief dự án: Ngành ${industry} | Phong cách: ${activeStyle.name} | Gói: ${activeTier.name} (${addonsText}) | Dự trù: ${formatMillions(totalMillions)} triệu · ${minDays}–${maxDays} ngày làm việc.`;
+    const addonsText = activeAddons.length > 0 ? activeAddons.map((a) => a.name).join(", ") : "Gói tiêu chuẩn";
+    return `Mở Web Studio — Yêu cầu báo giá: Ngành ${industry} | Định hướng: ${activeStyle.name} | Gói: ${activeTier.name} (${addonsText}) | Dự trù: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày làm việc.`;
   };
 
   const handleCopyBrief = async () => {
@@ -80,80 +60,68 @@ export function ProjectBriefWizard({
         throw new Error("clipboard unavailable");
       }
       await navigator.clipboard.writeText(text);
-      setCopyStatus("Đã sao chép brief — bạn có thể dán thẳng vào Zalo.");
+      setCopyStatus("Đã sao chép bảng tóm tắt — bạn có thể gửi trực tiếp qua Zalo.");
     } catch {
-      setCopyStatus("Trình duyệt chưa cấp quyền sao chép — bấm Chuyển brief xuống liên hệ.");
+      setCopyStatus("Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Chuyển xuống liên hệ.");
     }
   };
 
   return (
-    <section className="section band-alabaster wizard-section" id="tro-ly-du-an" aria-labelledby="wizard-title">
+    <section className="section band-white" id="tro-ly-du-an" aria-labelledby="wizard-title">
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">03 / Cấu hình dự án &amp; lộ trình trực tiếp</p>
-            <h2 id="wizard-title">
-              Chọn phạm vi cần làm,
-              <br />
-              <span className="ink-muted">thấy ngay chi phí &amp; tiến độ.</span>
-            </h2>
+            <p className="section-label">Dự trù ngân sách</p>
+            <h2 id="wizard-title">Ước tính chi phí &amp; thời gian triển khai.</h2>
           </div>
           <p className="section-intro">
-            Hệ thống tự tính ngân sách, chia mốc lộ trình 4 chặng theo số ngày thực tế và soạn sẵn bản mô tả ngắn để bạn gửi trực tiếp qua Zalo.
+            Chọn gói cơ bản, lĩnh vực hoạt động và các hạng mục mở rộng để ước tính ngân sách sơ bộ trước khi trao đổi trực tiếp.
           </p>
         </div>
 
-        <div className="config-shell">
-          {/* Left Single-Screen Configurator */}
-          <div className="config-main">
-            {/* 01 — Base Package */}
-            <div className="config-block">
-              <div className="config-block-head">
-                <span className="config-step-label">01 · Gói nền tảng</span>
+        <div className="estimator-grid">
+          <div className="estimator-form-panel">
+            <div className="estimator-group">
+              <div className="estimator-group-head">
+                <h3>1. Chọn gói nền tảng</h3>
                 {addonIds.length > 0 && (
-                  <button type="button" className="wizard-reset" onClick={resetConfig}>
-                    <RotateCcw size={12} /> Đặt lại tùy chọn
+                  <button type="button" className="btn-text-reset" onClick={resetConfig}>
+                    <RotateCcw size={13} /> Đặt lại tùy chọn
                   </button>
                 )}
               </div>
-              <div className="wizard-tier-grid">
+              <div className="tier-select-grid">
                 {PRICING_TIERS.map((tier) => {
                   const active = tier.id === activeTier.id;
                   return (
                     <button
                       key={tier.id}
                       type="button"
-                      className={`wizard-tier-card${active ? " is-active" : ""}`}
+                      className={`tier-option${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => onSelectPlanId(tier.id)}
                     >
-                      <div className="wizard-choice-top">
-                        <strong>{tier.name}</strong>
-                        <i className="choice-dot" aria-hidden="true" />
-                      </div>
-                      <span className="wizard-tier-meta">
-                        {tier.daysMin}–{tier.daysMax} ngày
-                      </span>
-                      <span className="wizard-tier-price">{tier.priceDisplay} tr</span>
+                      <strong>{tier.name}</strong>
+                      <span className="tier-option-meta">{tier.daysMin}–{tier.daysMax} ngày</span>
+                      <span className="tier-option-price">{tier.priceDisplay} triệu</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* 02 — Industry & Style Compact Pills */}
-            <div className="config-block">
-              <div className="config-block-head">
-                <span className="config-step-label">02 · Ngành nghề &amp; phong cách</span>
+            <div className="estimator-group">
+              <div className="estimator-group-head">
+                <h3>2. Lĩnh vực &amp; định hướng giao diện</h3>
               </div>
-              <div className="config-pill-group" role="group" aria-label="Chọn ngành nghề">
+              <div className="chip-row" role="group" aria-label="Chọn lĩnh vực hoạt động">
                 {WIZARD_INDUSTRIES.map((ind) => {
                   const active = industry === ind;
                   return (
                     <button
                       key={ind}
                       type="button"
-                      className={`config-pill${active ? " is-active" : ""}`}
+                      className={`chip-btn${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => setIndustry(ind)}
                     >
@@ -162,14 +130,14 @@ export function ProjectBriefWizard({
                   );
                 })}
               </div>
-              <div className="config-pill-group config-pill-group--sub" role="group" aria-label="Chọn phong cách thẩm mỹ">
+              <div className="chip-row chip-row--secondary" role="group" aria-label="Chọn định hướng giao diện">
                 {WIZARD_STYLES.map((st) => {
                   const active = styleId === st.id;
                   return (
                     <button
                       key={st.id}
                       type="button"
-                      className={`config-pill config-pill--style${active ? " is-active" : ""}`}
+                      className={`chip-btn${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => setStyleId(st.id)}
                     >
@@ -180,31 +148,28 @@ export function ProjectBriefWizard({
               </div>
             </div>
 
-            {/* 03 — Optional Add-ons */}
-            <div className="config-block">
-              <div className="config-block-head">
-                <span className="config-step-label">03 · Tính năng mở rộng (tùy chọn)</span>
+            <div className="estimator-group">
+              <div className="estimator-group-head">
+                <h3>3. Hạng mục mở rộng (tùy chọn)</h3>
               </div>
-              <div className="wizard-addon-grid">
+              <div className="addon-grid">
                 {WIZARD_ADDONS.map((addon) => {
                   const active = addonIds.includes(addon.id);
                   return (
                     <button
                       key={addon.id}
                       type="button"
-                      className={`wizard-addon-card${active ? " is-active" : ""}`}
+                      className={`addon-row${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => toggleAddon(addon.id)}
                     >
-                      <div>
-                        <strong>{addon.name}</strong>
-                        <span>
-                          +{formatMillions(addon.price)} tr · +{addon.days} ngày
-                        </span>
-                      </div>
-                      <span className="switch-track" aria-hidden="true">
-                        <span className="switch-thumb" />
+                      <span className="addon-check" aria-hidden="true">
+                        {active ? "✓" : ""}
                       </span>
+                      <div className="addon-info">
+                        <strong>{addon.name}</strong>
+                        <span>+{formatMillions(addon.price)} triệu · +{addon.days} ngày</span>
+                      </div>
                     </button>
                   );
                 })}
@@ -212,49 +177,28 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          {/* Right Paper-Clean Live Quote & Proportional Timeline Sheet */}
-          <aside className="wizard-receipt" aria-live="polite">
-            <div className="receipt-top">
-              <div className="receipt-head">
-                <span className="receipt-kicker">BẢNG DỰ TRÙ &amp; LỘ TRÌNH</span>
-                <span className="receipt-days">{minDays}–{maxDays} ngày</span>
+          <aside className="estimator-summary" aria-live="polite">
+            <div className="summary-top">
+              <div className="summary-head">
+                <span>CHI PHÍ DỰ TRÙ</span>
+                <span className="summary-days">{minDays}–{maxDays} ngày làm việc</span>
               </div>
-              <p className="receipt-total">
+              <p className="summary-total">
                 <strong>{formatMillions(totalMillions)}</strong> <span>triệu đồng</span>
               </p>
 
-              {/* Dynamic Proportional 4-Phase Delivery Timeline */}
-              <div className="receipt-timeline" aria-label="Lộ trình triển khai dự kiến 4 chặng">
-                <div className="timeline-bar">
-                  {phases.map((p, idx) => (
-                    <span
-                      key={p.label}
-                      className={`timeline-seg timeline-seg--${idx + 1}`}
-                      style={{ flexGrow: p.weight }}
-                    />
-                  ))}
-                </div>
-                <div className="timeline-labels">
-                  {phases.map((p) => (
-                    <div key={p.label}>
-                      <strong>{p.label}</strong>
-                      <span>{p.range}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <dl className="receipt-context">
+              <dl className="summary-meta">
                 <div>
-                  <dt>Ngành nghề</dt>
+                  <dt>Lĩnh vực</dt>
                   <dd>{industry}</dd>
                 </div>
                 <div>
-                  <dt>Phong cách</dt>
+                  <dt>Định hướng</dt>
                   <dd>{activeStyle.name}</dd>
                 </div>
               </dl>
-              <ul className="receipt-lines">
+
+              <ul className="summary-lines">
                 <li>
                   <span>{activeTier.name}</span>
                   <strong>{activeTier.priceDisplay} tr</strong>
@@ -266,25 +210,21 @@ export function ProjectBriefWizard({
                   </li>
                 ))}
               </ul>
-              <div className="receipt-brief-box">
-                <span>Bản brief tạo tự động</span>
-                <p>{buildBriefText()}</p>
-              </div>
             </div>
 
-            <div className="receipt-actions">
+            <div className="summary-actions">
               <a
-                className="btn btn-dark"
+                className="btn btn-primary"
                 href="#brief"
                 onClick={() => onApplyBrief(buildBriefText())}
               >
-                Chuyển brief xuống liên hệ <ArrowDown size={15} />
+                Chuyển thông tin xuống liên hệ <ArrowDown size={15} />
               </a>
               <button type="button" className="btn btn-outline" onClick={handleCopyBrief}>
-                <Copy size={14} /> Sao chép brief gửi Zalo
+                <Copy size={14} /> Sao chép tóm tắt gửi Zalo
               </button>
               {copyStatus && (
-                <p className="receipt-status" role="status" aria-live="polite">
+                <p className="summary-status" role="status" aria-live="polite">
                   {copyStatus}
                 </p>
               )}

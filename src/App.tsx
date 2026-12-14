@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -15,7 +14,6 @@ import { Hero } from "./components/Hero";
 import { LiveConceptStudio } from "./components/LiveConceptStudio";
 import { ProjectBriefWizard } from "./components/ProjectBriefWizard";
 import {
-  CONCEPTS,
   FAQS,
   PRICING_TIERS,
   PROCESS_STEPS,
@@ -23,10 +21,7 @@ import {
   STUDIO_CONTACT
 } from "./data/studioData";
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 export function App() {
-  const [activeConceptId, setActiveConceptId] = useState<string>(CONCEPTS[0].id);
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
   const [appliedBrief, setAppliedBrief] = useState<string>("");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
@@ -43,7 +38,7 @@ export function App() {
       await navigator.clipboard.writeText(STUDIO_CONTACT.phoneRaw);
       setPhoneCopyStatus(`Đã sao chép số ${STUDIO_CONTACT.phoneDisplay}`);
     } catch {
-      setPhoneCopyStatus("Trình duyệt chưa hỗ trợ sao chép tự động — hãy bấm gọi trực tiếp.");
+      setPhoneCopyStatus("Trình duyệt chưa hỗ trợ sao chép tự động — vui lòng gọi trực tiếp.");
     }
   };
 
@@ -54,9 +49,9 @@ export function App() {
         throw new Error("clipboard unavailable");
       }
       await navigator.clipboard.writeText(appliedBrief);
-      setBriefCopyStatus("Đã sao chép bản brief — dán ngay vào Zalo.");
+      setBriefCopyStatus("Đã sao chép yêu cầu — bạn có thể dán trực tiếp vào Zalo.");
     } catch {
-      setBriefCopyStatus("Không thể sao chép tự động — hãy bôi đen đoạn brief phía trên.");
+      setBriefCopyStatus("Không thể sao chép tự động — vui lòng bôi đen đoạn tóm tắt phía trên.");
     }
   };
 
@@ -69,29 +64,22 @@ export function App() {
       <Navbar />
 
       <main id="main">
-        {/* Hero — Kinetic Split-Stage with 3D Multi-Device Proof & Trust Commitments */}
-        <Hero onSelectConcept={setActiveConceptId} />
+        {/* Enterprise B2B Navy Hero */}
+        <Hero />
 
-        {/* 01 — Live Concept Preview Studio (Dark Gallery Cinema Band) */}
-        <LiveConceptStudio
-          activeConceptId={activeConceptId}
-          onSelectConcept={setActiveConceptId}
-        />
+        {/* 9 Industry Portfolio Grid + On-Demand Live Device Previewer */}
+        <LiveConceptStudio />
 
-        {/* 02 — Unified Services & Pricing (Pure White — Zero Duplication) */}
-        <section className="section band-white pricing-section" id="dich-vu" aria-labelledby="pricing-title">
+        {/* Enterprise Services & Pricing Table */}
+        <section className="section band-slate" id="dich-vu" aria-labelledby="pricing-title">
           <div className="container" id="bang-gia">
             <div className="section-head">
               <div>
-                <p className="eyebrow">02 / Dịch vụ &amp; bảng giá minh bạch</p>
-                <h2 id="pricing-title">
-                  Chi phí rõ từ đầu,
-                  <br />
-                  <span className="ink-muted">không phát sinh ẩn.</span>
-                </h2>
+                <p className="section-label">Dịch vụ &amp; Bảng giá</p>
+                <h2 id="pricing-title">Các gói triển khai chuẩn cho doanh nghiệp.</h2>
               </div>
               <p className="section-intro">
-                Ba gói nền tảng phổ biến cùng hai phạm vi triển khai chuyên biệt cho đặt lịch và web app. Chọn bất kỳ gói nào để tùy chỉnh chi tiết ở công cụ dự trù ngay bên dưới.
+                Chi phí minh bạch ngay từ đầu, không phát sinh ẩn. Chọn một gói để đưa trực tiếp xuống bảng dự trù ngân sách bên dưới.
               </p>
             </div>
 
@@ -105,7 +93,7 @@ export function App() {
                   >
                     <div className="pricing-top">
                       <span className="pricing-kicker">{tier.kicker}</span>
-                      {tier.featured && <span className="pricing-badge">Phổ biến cho SME</span>}
+                      {tier.featured && <span className="pricing-badge">Khuyên dùng</span>}
                     </div>
                     <h3>{tier.name}</h3>
                     <p className="pricing-amount">
@@ -119,7 +107,7 @@ export function App() {
                     <ul className="pricing-features">
                       {tier.features.map((feat) => (
                         <li key={feat}>
-                          <Check size={14} />
+                          <Check size={15} />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -127,28 +115,26 @@ export function App() {
 
                     <a
                       href="#tro-ly-du-an"
-                      className={`btn ${tier.featured ? "btn-light" : "btn-dark"} pricing-cta`}
+                      className={`btn ${tier.featured ? "btn-primary" : "btn-outline"} pricing-cta`}
                       onClick={() => setSelectedPlanId(tier.id)}
                     >
-                      Chọn &amp; tính dự trù <ArrowRight size={14} />
+                      Chọn gói &amp; dự trù <ArrowRight size={14} />
                     </a>
                   </article>
                 );
               })}
             </div>
 
-            {/* Compact Specialized Scope Strip (Services 04 & 05 — Zero Repetition) */}
-            <div className="specialized-strip" role="list" aria-label="Phạm vi triển khai chuyên biệt">
+            <div className="specialized-table" role="list" aria-label="Dịch vụ triển khai theo yêu cầu">
               {specializedServices.map((service) => (
                 <article key={service.index} role="listitem" className="specialized-row">
-                  <span className="service-index">{service.index}</span>
-                  <div className="service-copy">
+                  <div className="specialized-copy">
                     <h3>{service.name}</h3>
                     <p>{service.desc}</p>
                   </div>
-                  <div className="service-meta">
-                    <strong className="service-price">{service.price}</strong>
-                    <span className="service-time">{service.timeline}</span>
+                  <div className="specialized-meta">
+                    <strong>{service.price}</strong>
+                    <span>{service.timeline}</span>
                   </div>
                 </article>
               ))}
@@ -156,7 +142,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 03 — Single-Screen Apple Configurator (Warm Alabaster) */}
+        {/* Clean Enterprise Budget Estimator */}
         <ProjectBriefWizard
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
@@ -166,36 +152,32 @@ export function App() {
           }}
         />
 
-        {/* 04 — Compact 4-Column Process Grid (Pure White) */}
-        <section className="section band-white process-section" id="quy-trinh" aria-labelledby="process-title">
+        {/* Enterprise 4-Step Implementation Process */}
+        <section className="section band-slate" id="quy-trinh" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">04 / Quy trình 4 chặng</p>
-                <h2 id="process-title">
-                  Rõ ràng từng mốc,
-                  <br />
-                  <span className="ink-muted">duyệt giao diện trước khi code.</span>
-                </h2>
+                <p className="section-label">Quy trình triển khai</p>
+                <h2 id="process-title">Bốn bước làm việc minh bạch, kiểm soát từng mốc.</h2>
               </div>
               <p className="section-intro">
-                Mọi dự án đều đi qua 4 chặng cố định với đầu ra rõ ràng để bạn kiểm soát chất lượng, tiến độ và quyền sở hữu.
+                Mỗi giai đoạn đều có hạng mục nghiệm thu rõ ràng trước khi chuyển sang bước tiếp theo.
               </p>
             </div>
 
             <div className="process-grid">
               {PROCESS_STEPS.map((item) => (
-                <article key={item.number} className="process-col">
-                  <div className="process-col-head">
-                    <span className="process-num">{item.number}</span>
+                <article key={item.number} className="process-card">
+                  <div className="process-card-top">
+                    <span className="process-step-num">Bước {item.number}</span>
                     <span className="process-phase">{item.phase}</span>
                   </div>
                   <h3>{item.title}</h3>
-                  <p className="process-col-desc">{item.desc}</p>
-                  <ul className="process-col-list">
+                  <p className="process-desc">{item.desc}</p>
+                  <ul className="process-list">
                     {item.deliverables.map((deliv) => (
                       <li key={deliv}>
-                        <Check size={13} />
+                        <Check size={14} />
                         <span>{deliv}</span>
                       </li>
                     ))}
@@ -206,20 +188,16 @@ export function App() {
           </div>
         </section>
 
-        {/* 05 — Hairline FAQ Accordion (Warm Alabaster) */}
-        <section className="section band-alabaster faq-section" id="cau-hoi" aria-labelledby="faq-title">
+        {/* FAQ */}
+        <section className="section band-white" id="cau-hoi" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="eyebrow">05 / Câu hỏi thường gặp</p>
-                <h2 id="faq-title">
-                  Giải đáp thẳng thắn
-                  <br />
-                  <span className="ink-muted">trước khi hợp tác.</span>
-                </h2>
+                <p className="section-label">Câu hỏi thường gặp</p>
+                <h2 id="faq-title">Thông tin cần biết trước khi triển khai.</h2>
               </div>
               <p className="section-intro">
-                Thông tin rõ ràng về tiến độ, tên miền, quyền sở hữu mã nguồn và khả năng nâng cấp sau bàn giao.
+                Giải đáp rõ ràng về thời gian, tên miền, quyền sở hữu mã nguồn và bảo trì mở rộng.
               </p>
             </div>
 
@@ -234,23 +212,14 @@ export function App() {
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                     >
-                      <span className="faq-num">{item.num}</span>
                       <span className="faq-question">{item.question}</span>
                       <ChevronDown className="faq-chevron" size={18} />
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24, ease: EASE }}
-                          className="faq-body-wrap"
-                        >
-                          <p className="faq-answer">{item.answer}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {isOpen && (
+                      <div className="faq-body">
+                        <p className="faq-answer">{item.answer}</p>
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -258,25 +227,21 @@ export function App() {
           </div>
         </section>
 
-        {/* 06 — Closing Architectural Contact Band (Deep Obsidian) */}
-        <section className="section band-dark contact-section" id="brief" aria-labelledby="contact-title">
+        {/* Enterprise Navy Contact Band */}
+        <section className="section band-navy contact-section" id="brief" aria-labelledby="contact-title">
           <div className="container">
-            <div className="contact-editorial">
+            <div className="contact-grid">
               <div className="contact-left">
-                <p className="eyebrow">06 / Liên hệ trực tiếp</p>
-                <h2 id="contact-title">
-                  Bắt đầu cuộc trò chuyện
-                  <br />
-                  <span className="ink-muted">về website tiếp theo của bạn.</span>
-                </h2>
+                <p className="section-label section-label--navy">Liên hệ tư vấn</p>
+                <h2 id="contact-title">Trao đổi trực tiếp về dự án website của doanh nghiệp.</h2>
                 <p className="contact-lead">
-                  Không biểu mẫu phức tạp, không thu thập dữ liệu ngầm. Nhắn trực tiếp qua Zalo hoặc gọi điện để chốt hướng thiết kế và báo giá chi tiết.
+                  Website không thu thập thông tin qua biểu mẫu. Vui lòng nhắn trực tiếp qua Zalo hoặc gọi hotline để nhận tư vấn cấu trúc và báo giá chi tiết.
                 </p>
 
                 {appliedBrief && (
                   <div className="applied-brief-box">
                     <div className="applied-brief-head">
-                      <span>Brief bạn vừa cấu hình</span>
+                      <span>Tóm tắt dự trù của bạn</span>
                       <button
                         type="button"
                         className="applied-brief-copy"
@@ -296,21 +261,18 @@ export function App() {
 
                 <div className="contact-actions">
                   <a
-                    className="btn btn-light"
+                    className="btn btn-primary"
                     href={STUDIO_CONTACT.zaloUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <MessageCircle size={16} /> Nhắn Zalo ngay <ArrowUpRight size={15} />
                   </a>
-                  <a className="btn btn-light-outline" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+                  <a className="btn btn-navy-outline" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
                     <Phone size={15} /> Gọi {STUDIO_CONTACT.phoneDisplay}
                   </a>
-                </div>
-
-                <div className="contact-utility-links">
-                  <button type="button" className="text-link-btn" onClick={handleCopyPhone}>
-                    <Copy size={13} /> Sao chép số điện thoại
+                  <button type="button" className="btn btn-navy-outline" onClick={handleCopyPhone}>
+                    <Copy size={14} /> Sao chép số
                   </button>
                 </div>
 
@@ -321,23 +283,23 @@ export function App() {
                 )}
               </div>
 
-              <div className="contact-right">
-                <span className="contact-number-label">HOTLINE &amp; ZALO TRỰC TIẾP</span>
-                <a className="contact-big-number" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
+              <div className="contact-info-card">
+                <span className="contact-info-label">KÊNH LIÊN HỆ CHÍNH THỨC</span>
+                <a className="contact-phone-display" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
                   {STUDIO_CONTACT.phoneDisplay}
                 </a>
-                <dl className="contact-ledger">
+                <dl className="contact-details">
                   <div>
                     <dt>Zalo tư vấn</dt>
                     <dd>zalo.me/{STUDIO_CONTACT.phoneRaw}</dd>
                   </div>
                   <div>
-                    <dt>Giờ phản hồi</dt>
-                    <dd>8:30 – 20:00 · Trong ngày làm việc</dd>
+                    <dt>Giờ làm việc</dt>
+                    <dd>Thứ 2 – Thứ 7 · 8:30 – 20:00</dd>
                   </div>
                   <div>
-                    <dt>Minh bạch dữ liệu</dt>
-                    <dd>Không form · Không lưu thông tin cá nhân</dd>
+                    <dt>Chính sách dữ liệu</dt>
+                    <dd>Không form · Không lưu dữ liệu cá nhân</dd>
                   </div>
                 </dl>
               </div>
@@ -349,29 +311,29 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <a className="brand brand--light" href="#top">
-              <span className="brand-dot" aria-hidden="true" />
+            <a className="brand brand--navy" href="#top">
+              <span className="brand-square" aria-hidden="true">M</span>
               <span className="brand-name">
-                Mở Web<span> Studio</span>
+                Mở Web <span>Studio</span>
               </span>
             </a>
-            <p>Thiết kế &amp; phát triển website chuẩn quốc tế — rõ cấu trúc, mượt 60fps và bàn giao toàn quyền mã nguồn.</p>
+            <p>Thiết kế và phát triển website doanh nghiệp — cấu trúc rõ ràng, vận hành ổn định và bàn giao toàn quyền mã nguồn.</p>
           </div>
 
           <div className="footer-links">
-            <a href="#mau-thiet-ke">9 Concept</a>
-            <a href="#dich-vu">Dịch vụ &amp; Giá</a>
-            <a href="#tro-ly-du-an">Dự trù</a>
+            <a href="#mau-thiet-ke">Mẫu giao diện</a>
+            <a href="#dich-vu">Dịch vụ &amp; Bảng giá</a>
+            <a href="#tro-ly-du-an">Dự trù chi phí</a>
             <a href="#quy-trinh">Quy trình</a>
             <a href="/privacy.html">Thông tin dữ liệu</a>
             <a href="#top" className="footer-top-link">
-              Lên đầu trang <ArrowUp size={13} />
+              Về đầu trang <ArrowUp size={13} />
             </a>
           </div>
         </div>
         <div className="container footer-bottom">
           <p>© {STUDIO_CONTACT.brand} · Hotline / Zalo: {STUDIO_CONTACT.phoneDisplay}</p>
-          <p>09 concept tự xây dựng · Thiết kế và phát triển với sự minh bạch.</p>
+          <p>09 mẫu concept minh họa · Thiết kế và phát triển với sự minh bạch.</p>
         </div>
       </footer>
     </div>
