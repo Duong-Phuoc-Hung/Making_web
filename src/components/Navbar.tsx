@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
 
@@ -12,6 +13,16 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -26,7 +37,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
           <span className="brand-mark" aria-hidden="true" />
@@ -77,6 +88,10 @@ export function Navbar() {
           </div>
         </div>
       )}
+
+      <div className="scroll-progress" aria-hidden="true">
+        <motion.span className="scroll-progress-bar" style={{ scaleX }} />
+      </div>
     </header>
   );
 }

@@ -110,7 +110,16 @@ export function LiveConceptStudio() {
                   aria-pressed={active}
                   onClick={() => setCategory(cat.id)}
                 >
-                  {cat.label} ({cat.count})
+                  {active && (
+                    <motion.span
+                      layoutId="filter-tab-pill"
+                      className="filter-tab-bg"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="filter-tab-label">
+                    {cat.label} ({cat.count})
+                  </span>
                 </button>
               );
             })}
