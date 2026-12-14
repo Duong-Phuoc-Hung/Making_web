@@ -3,18 +3,19 @@ import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
-  CalendarCheck,
+  CalendarCheck2,
   Check,
   ChevronDown,
   Clock,
   Copy,
-  FileText,
+  FilePenLine,
   Gauge,
-  Globe,
+  Languages,
   MessageCircle,
   Minus,
   Plus,
-  RotateCcw
+  RotateCcw,
+  ShieldCheck
 } from "lucide-react";
 import {
   PRICING_TIERS,
@@ -31,17 +32,23 @@ interface ProjectBriefWizardProps {
 }
 
 const EXTRA_PAGE_PRICE = 0.8;
-const MAX_EXTRA_PAGES = 10;
-
-const ADDON_ICONS: Record<string, typeof Globe> = {
-  bilingual: Globe,
-  seo: Gauge,
-  content: FileText,
-  booking: CalendarCheck
-};
+const SLIDER_TICKS = [0, 2, 4, 6, 8, 10] as const;
 
 function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
+}
+
+function renderAddonIcon(id: string) {
+  switch (id) {
+    case "bilingual":
+      return <Languages size={16} />;
+    case "seo":
+      return <Gauge size={16} />;
+    case "copy":
+      return <FilePenLine size={16} />;
+    default:
+      return <CalendarCheck2 size={16} />;
+  }
 }
 
 export function ProjectBriefWizard({
@@ -63,12 +70,14 @@ export function ProjectBriefWizard({
   const addonsCost = activeAddons.reduce((sum, a) => sum + a.price, 0);
   const totalMillions = Number((activeTier.price + extraPagesCost + addonsCost).toFixed(1));
   const depositMillions = Number((totalMillions * 0.5).toFixed(1));
+  const balanceMillions = Number((totalMillions - depositMillions).toFixed(1));
 
   const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0) + Math.ceil(extraPages / 2);
   const minDays = activeTier.daysMin + extraDays;
   const maxDays = activeTier.daysMax + extraDays;
 
   const hasCustomizations = extraPages > 0 || addonIds.length > 0;
+  const sliderPct = `${(extraPages / 10) * 100}%`;
 
   const toggleAddon = (id: string) => {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -107,7 +116,7 @@ export function ProjectBriefWizard({
     setCopyStatus(
       ok
         ? "Đã sao chép bảng ước tính — bạn có thể dán thẳng vào Zalo."
-        : "Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Chuyển xuống liên hệ."
+        : "Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Gửi qua liên hệ."
     );
   };
 
@@ -138,7 +147,7 @@ export function ProjectBriefWizard({
         <div className="est-layout">
           {/* Left Compact & Complete Configurator */}
           <div className="est-panel">
-            {/* Row 1: Package Selection */}
+            {/* Step 1: Package Selection */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
@@ -164,7 +173,7 @@ export function ProjectBriefWizard({
                       <div className="est-tier-top">
                         <strong>{tier.name}</strong>
                         <span className="tier-radio" aria-hidden="true">
-                          {active && <Check size={11} />}
+                          {active && <Check size={11} strokeWidth={2.8} />}
                         </span>
                       </div>
                       <span className="est-tier-sub">{tier.daysMin}–{tier.daysMax} ngày</span>
@@ -175,7 +184,7 @@ export function ProjectBriefWizard({
               </div>
             </div>
 
-            {/* Row 2: Clean 2-Column Selects + Extra Pages Stepper */}
+            {/* Step 2: Custom Styled Selects + Tactile Range Slider with Scale */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
@@ -185,7 +194,7 @@ export function ProjectBriefWizard({
               <div className="est-fields-grid">
                 <label className="est-field">
                   <span>Lĩnh vực hoạt động</span>
-                  <span className="est-select-wrap">
+                  <div className="est-select-wrap">
                     <select
                       value={industry}
                       onChange={(event) => setIndustry(event.target.value)}
@@ -197,13 +206,13 @@ export function ProjectBriefWizard({
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={15} className="est-select-chevron" aria-hidden="true" />
-                  </span>
+                    <ChevronDown size={15} className="est-select-caret" aria-hidden="true" />
+                  </div>
                 </label>
 
                 <label className="est-field">
                   <span>Định hướng giao diện</span>
-                  <span className="est-select-wrap">
+                  <div className="est-select-wrap">
                     <select
                       value={styleId}
                       onChange={(event) => setStyleId(event.target.value)}
@@ -215,8 +224,8 @@ export function ProjectBriefWizard({
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={15} className="est-select-chevron" aria-hidden="true" />
-                  </span>
+                    <ChevronDown size={15} className="est-select-caret" aria-hidden="true" />
+                  </div>
                 </label>
 
                 <div className="est-field est-field--stepper">
@@ -240,38 +249,37 @@ export function ProjectBriefWizard({
                       <input
                         type="range"
                         min={0}
-                        max={MAX_EXTRA_PAGES}
+                        max={10}
                         step={1}
                         value={extraPages}
                         onChange={(event) => setExtraPages(Number(event.target.value))}
                         className="est-range"
-                        style={{ "--range-pct": `${(extraPages / MAX_EXTRA_PAGES) * 100}%` } as CSSProperties}
+                        style={{ "--slider-pct": sliderPct } as CSSProperties}
                         aria-label="Chọn số trang nội dung phụ"
                       />
                       <button
                         type="button"
                         className="est-step-btn"
                         aria-label="Tăng số trang phụ"
-                        disabled={extraPages >= MAX_EXTRA_PAGES}
-                        onClick={() => setExtraPages((p) => Math.min(MAX_EXTRA_PAGES, p + 1))}
+                        disabled={extraPages >= 10}
+                        onClick={() => setExtraPages((p) => Math.min(10, p + 1))}
                       >
                         <Plus size={14} />
                       </button>
                     </div>
                     <div className="est-slider-ticks" aria-hidden="true">
-                      <span>0</span>
-                      <span>2</span>
-                      <span>4</span>
-                      <span>6</span>
-                      <span>8</span>
-                      <span>10 trang</span>
+                      {SLIDER_TICKS.map((tick) => (
+                        <span key={tick} className={extraPages === tick ? "is-current" : undefined}>
+                          {tick === 10 ? "10 trang" : tick}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Row 3: Optional Feature Add-ons */}
+            {/* Step 3: Optional Feature Add-ons with Distinct Icons */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
@@ -281,7 +289,6 @@ export function ProjectBriefWizard({
               <div className="addon-grid">
                 {WIZARD_ADDONS.map((addon) => {
                   const active = addonIds.includes(addon.id);
-                  const AddonIcon = ADDON_ICONS[addon.id] ?? Globe;
                   return (
                     <button
                       key={addon.id}
@@ -290,12 +297,14 @@ export function ProjectBriefWizard({
                       aria-pressed={active}
                       onClick={() => toggleAddon(addon.id)}
                     >
-                      <span className="addon-icon" aria-hidden="true">
-                        <AddonIcon size={16} />
-                      </span>
-                      <div className="addon-info">
-                        <strong>{addon.name}</strong>
-                        <span>+{formatMillions(addon.price)} tr · +{addon.days} ngày</span>
+                      <div className="addon-left">
+                        <span className="addon-icon" aria-hidden="true">
+                          {renderAddonIcon(addon.id)}
+                        </span>
+                        <div className="addon-info">
+                          <strong>{addon.name}</strong>
+                          <span>+{formatMillions(addon.price)} tr · +{addon.days} ngày</span>
+                        </div>
                       </div>
                       <span className="ios-switch" aria-hidden="true">
                         <span className="ios-switch-thumb" />
@@ -313,7 +322,7 @@ export function ProjectBriefWizard({
               <div className="est-quote-bar">
                 <span>ƯỚC TÍNH TRỌN GÓI</span>
                 <span className="est-days-pill">
-                  <Clock size={12} aria-hidden="true" /> {minDays}–{maxDays} ngày
+                  <Clock size={12} /> {minDays}–{maxDays} ngày
                 </span>
               </div>
 
@@ -330,13 +339,13 @@ export function ProjectBriefWizard({
               </div>
 
               <div className="est-payment-split">
-                <div className="est-split-cell">
+                <div className="est-pay-col">
                   <span>Đợt 1 · Khởi tạo (50%)</span>
                   <strong>{formatMillions(depositMillions)} tr</strong>
                 </div>
-                <div className="est-split-cell">
+                <div className="est-pay-col">
                   <span>Đợt 2 · Bàn giao (50%)</span>
-                  <strong>{formatMillions(totalMillions - depositMillions)} tr</strong>
+                  <strong>{formatMillions(balanceMillions)} tr</strong>
                 </div>
               </div>
 
@@ -359,7 +368,7 @@ export function ProjectBriefWizard({
                 ))}
               </ul>
 
-              <p className="est-context-line">
+              <p className="est-context-pill">
                 {industry} · {activeStyle.name}
               </p>
             </div>
@@ -380,6 +389,9 @@ export function ProjectBriefWizard({
                   <Copy size={13} /> Sao chép báo giá
                 </button>
               </div>
+              <p className="est-trust-note">
+                <ShieldCheck size={13} /> Không chi phí ẩn · Bàn giao 100% mã nguồn
+              </p>
               {copyStatus && (
                 <p className="summary-status" role="status" aria-live="polite">
                   {copyStatus}

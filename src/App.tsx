@@ -6,7 +6,11 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Code2,
   Copy,
+  Gauge,
+  Headphones,
+  Layers,
   MessageCircle,
   Phone
 } from "lucide-react";
@@ -206,6 +210,51 @@ export function App() {
                   </ul>
                 </motion.article>
               ))}
+            </div>
+
+            <div className="deliverables-bar" aria-label="Bộ hồ sơ bàn giao sản phẩm hoàn chỉnh">
+              <div className="deliverables-head">
+                <span>HỒ SƠ BÀN GIAO SẢN PHẨM THỰC TẾ</span>
+                <strong>04 hạng mục doanh nghiệp toàn quyền sở hữu sau nghiệm thu</strong>
+              </div>
+              <div className="deliverables-grid">
+                <div className="deliverable-item">
+                  <span className="deliverable-icon" aria-hidden="true">
+                    <Layers size={18} />
+                  </span>
+                  <div>
+                    <h3>Thiết kế riêng theo thương hiệu</h3>
+                    <p>Duyệt bản mẫu Desktop &amp; Mobile trước khi lập trình, không dùng theme đại trà.</p>
+                  </div>
+                </div>
+                <div className="deliverable-item">
+                  <span className="deliverable-icon" aria-hidden="true">
+                    <Code2 size={18} />
+                  </span>
+                  <div>
+                    <h3>100% mã nguồn &amp; tên miền</h3>
+                    <p>Bàn giao toàn bộ source code sạch, tài khoản hosting và quyền quản trị cao nhất.</p>
+                  </div>
+                </div>
+                <div className="deliverable-item">
+                  <span className="deliverable-icon" aria-hidden="true">
+                    <Gauge size={18} />
+                  </span>
+                  <div>
+                    <h3>Kiểm định tốc độ &amp; bảo mật</h3>
+                    <p>Tối ưu tốc độ tải trang, chuẩn SEO Google on-page và cấu hình sẵn HTTPS/CSP.</p>
+                  </div>
+                </div>
+                <div className="deliverable-item">
+                  <span className="deliverable-icon" aria-hidden="true">
+                    <Headphones size={18} />
+                  </span>
+                  <div>
+                    <h3>Hướng dẫn &amp; hỗ trợ 1-1</h3>
+                    <p>Tài liệu vận hành trực quan kèm hỗ trợ kỹ thuật trực tiếp qua Zalo sau bàn giao.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
