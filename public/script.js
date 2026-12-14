@@ -213,68 +213,38 @@ if (workCarousel instanceof HTMLElement && workPrevButton instanceof HTMLButtonE
 
   workCarousel.addEventListener("pointerleave", stopGlide);
   workCarousel.addEventListener("pointerdown", stopGlide);
-
-  if (hoverPointer.matches && !reducedMotion.matches) {
-    for (const card of workCarousel.querySelectorAll(".work-card")) {
-      if (!(card instanceof HTMLElement)) continue;
-      card.addEventListener("pointermove", (event) => {
-        if (event.pointerType !== "mouse") return;
-        const rect = card.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
-        card.style.setProperty("--my", `${y.toFixed(1)}%`);
-      }, { passive: true });
-    }
-  }
 }
 
-/* --- Choreographed scroll progress, parallax & editorial reveals --- */
+/* --- Scroll reading progress, header elevation, clean reveals & subtle magnetic buttons --- */
 const siteHeader = document.querySelector(".site-header");
 const scrollProgressBar = document.querySelector("[data-scroll-progress]");
-const parallaxTargets = [...document.querySelectorAll("[data-parallax]")].filter((node) => node instanceof HTMLElement);
 const revealTargets = [...document.querySelectorAll("[data-reveal]")].filter((node) => node instanceof HTMLElement);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const desktopMotionQuery = window.matchMedia("(min-width: 960px)");
+const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 let scrollTicking = false;
-const syncScrollChoreography = () => {
+const syncScrollProgress = () => {
   scrollTicking = false;
   const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
   if (siteHeader instanceof HTMLElement) {
-    siteHeader.classList.toggle("is-scrolled", scrollY > 18);
+    siteHeader.classList.toggle("is-scrolled", scrollY > 12);
   }
   if (scrollProgressBar instanceof HTMLElement) {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
     scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
-  if (parallaxTargets.length > 0) {
-    const enableParallax = !motionQuery.matches && desktopMotionQuery.matches;
-    const clampedY = Math.min(scrollY, 900);
-    for (const target of parallaxTargets) {
-      if (!enableParallax) {
-        target.style.removeProperty("--parallax-y");
-        continue;
-      }
-      const speed = Number.parseFloat(target.dataset.parallax || "0");
-      if (Number.isFinite(speed)) {
-        target.style.setProperty("--parallax-y", `${(clampedY * speed).toFixed(1)}px`);
-      }
-    }
-  }
 };
 
 const requestScrollSync = () => {
   if (scrollTicking) return;
   scrollTicking = true;
-  window.requestAnimationFrame(syncScrollChoreography);
+  window.requestAnimationFrame(syncScrollProgress);
 };
 
 window.addEventListener("scroll", requestScrollSync, { passive: true });
 window.addEventListener("resize", requestScrollSync, { passive: true });
-syncScrollChoreography();
+syncScrollProgress();
 
 if (revealTargets.length > 0) {
   if (motionQuery.matches || typeof IntersectionObserver !== "function") {
@@ -291,79 +261,15 @@ if (revealTargets.length > 0) {
   }
 }
 
-/* --- Signature creative-developer physics: spring cursor, magnetic buttons, 3D tilt, service lens & rail velocity skew --- */
-const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-const ALLOWED_SERVICE_PREVIEWS = new Set([
-  "./images/cafe-espresso.jpg",
-  "./images/interior-modern.jpg",
-  "./images/food-preserves.jpg",
-  "./images/spa-room.jpg",
-  "./images/saas-workspace.jpg"
-]);
-
 if (finePointerQuery.matches && !motionQuery.matches) {
-  const cursorElement = document.querySelector("[data-studio-cursor]");
-  const cursorLabel = document.querySelector("[data-studio-cursor-label]");
-  if (cursorElement instanceof HTMLElement && cursorLabel instanceof HTMLElement) {
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
-    let cursorFrame = 0;
-
-    const tickCursor = () => {
-      currentX += (targetX - currentX) * 0.2;
-      currentY += (targetY - currentY) * 0.2;
-      cursorElement.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
-        cursorFrame = window.requestAnimationFrame(tickCursor);
-      } else {
-        cursorFrame = 0;
-      }
-    };
-
-    const updateCursorContext = (target) => {
-      if (!(target instanceof Element)) return;
-      const customTarget = target.closest("[data-cursor]");
-      if (customTarget instanceof HTMLElement && customTarget.dataset.cursor) {
-        cursorLabel.textContent = customTarget.dataset.cursor;
-        cursorElement.classList.add("is-pill");
-        cursorElement.classList.remove("is-hover");
-        return;
-      }
-      if (target.closest(".price-card")) {
-        cursorLabel.textContent = "CHỌN GÓI ↗";
-        cursorElement.classList.add("is-pill");
-        cursorElement.classList.remove("is-hover");
-        return;
-      }
-      cursorLabel.textContent = "";
-      cursorElement.classList.remove("is-pill");
-      cursorElement.classList.toggle("is-hover", Boolean(target.closest("a, button, summary")));
-    };
-
-    document.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-      cursorElement.classList.add("is-visible");
-      updateCursorContext(event.target);
-      if (!cursorFrame) cursorFrame = window.requestAnimationFrame(tickCursor);
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => {
-      cursorElement.classList.remove("is-visible", "is-pill", "is-hover");
-    });
-  }
-
   for (const magnetic of document.querySelectorAll("[data-magnetic]")) {
     if (!(magnetic instanceof HTMLElement)) continue;
     magnetic.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse") return;
       const rect = magnetic.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const offsetX = ((event.clientX - rect.left) / rect.width - 0.5) * 14;
-      const offsetY = ((event.clientY - rect.top) / rect.height - 0.5) * 10;
+      const offsetX = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+      const offsetY = ((event.clientY - rect.top) / rect.height - 0.5) * 7;
       magnetic.style.setProperty("--mag-x", `${offsetX.toFixed(1)}px`);
       magnetic.style.setProperty("--mag-y", `${offsetY.toFixed(1)}px`);
     }, { passive: true });
@@ -371,106 +277,5 @@ if (finePointerQuery.matches && !motionQuery.matches) {
       magnetic.style.setProperty("--mag-x", "0px");
       magnetic.style.setProperty("--mag-y", "0px");
     });
-  }
-
-  for (const tiltCard of document.querySelectorAll("[data-tilt]")) {
-    if (!(tiltCard instanceof HTMLElement)) continue;
-    tiltCard.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = tiltCard.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const px = (event.clientX - rect.left) / rect.width - 0.5;
-      const py = (event.clientY - rect.top) / rect.height - 0.5;
-      tiltCard.style.setProperty("--rx", `${(-py * 6).toFixed(2)}deg`);
-      tiltCard.style.setProperty("--ry", `${(px * 6).toFixed(2)}deg`);
-    }, { passive: true });
-    tiltCard.addEventListener("pointerleave", () => {
-      tiltCard.style.setProperty("--rx", "0deg");
-      tiltCard.style.setProperty("--ry", "0deg");
-    });
-  }
-
-  const heroSection = document.querySelector(".hero");
-  if (heroSection instanceof HTMLElement) {
-    heroSection.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = heroSection.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      heroSection.style.setProperty("--hero-x", `${x.toFixed(1)}%`);
-      heroSection.style.setProperty("--hero-y", `${y.toFixed(1)}%`);
-    }, { passive: true });
-  }
-
-  const serviceList = document.querySelector("[data-service-list]");
-  const serviceLens = document.querySelector("[data-service-lens]");
-  const serviceLensImg = document.querySelector("[data-service-lens-img]");
-  if (serviceList instanceof HTMLElement && serviceLens instanceof HTMLElement && serviceLensImg instanceof HTMLImageElement) {
-    let lensTargetX = 0;
-    let lensTargetY = 0;
-    let lensX = 0;
-    let lensY = 0;
-    let lensFrame = 0;
-    let lensVisible = false;
-
-    const tickLens = () => {
-      const dx = lensTargetX - lensX;
-      lensX += dx * 0.16;
-      lensY += (lensTargetY - lensY) * 0.16;
-      const rotation = Math.max(-6, Math.min(6, dx * 0.18));
-      serviceLens.style.transform = `translate3d(${lensX.toFixed(1)}px, ${lensY.toFixed(1)}px, 0) scale(${lensVisible ? 1 : 0.88}) rotate(${rotation.toFixed(2)}deg)`;
-      if (Math.abs(dx) > 0.2 || Math.abs(lensTargetY - lensY) > 0.2) {
-        lensFrame = window.requestAnimationFrame(tickLens);
-      } else {
-        lensFrame = 0;
-      }
-    };
-
-    for (const row of serviceList.querySelectorAll(".service-row[data-service-preview]")) {
-      if (!(row instanceof HTMLElement)) continue;
-      row.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return;
-        const previewPath = row.dataset.servicePreview || "";
-        if (!ALLOWED_SERVICE_PREVIEWS.has(previewPath)) return;
-        if (serviceLensImg.getAttribute("src") !== previewPath) serviceLensImg.setAttribute("src", previewPath);
-        lensTargetX = event.clientX + 26;
-        lensTargetY = event.clientY - 86;
-        if (!lensVisible) {
-          lensX = lensTargetX;
-          lensY = lensTargetY;
-        }
-        lensVisible = true;
-        serviceLens.classList.add("is-active");
-        if (!lensFrame) lensFrame = window.requestAnimationFrame(tickLens);
-      });
-    }
-
-    serviceList.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || !lensVisible) return;
-      lensTargetX = Math.min(window.innerWidth - 280, event.clientX + 26);
-      lensTargetY = Math.max(84, Math.min(window.innerHeight - 190, event.clientY - 86));
-      if (!lensFrame) lensFrame = window.requestAnimationFrame(tickLens);
-    }, { passive: true });
-
-    serviceList.addEventListener("pointerleave", () => {
-      lensVisible = false;
-      serviceLens.classList.remove("is-active");
-    });
-  }
-
-  if (workCarousel instanceof HTMLElement) {
-    let lastScrollLeft = workCarousel.scrollLeft;
-    let skewResetTimer = 0;
-    workCarousel.addEventListener("scroll", () => {
-      const velocity = workCarousel.scrollLeft - lastScrollLeft;
-      lastScrollLeft = workCarousel.scrollLeft;
-      const skew = Math.max(-1.8, Math.min(1.8, velocity * -0.045));
-      workCarousel.style.setProperty("--rail-skew", `${skew.toFixed(2)}deg`);
-      if (skewResetTimer) window.clearTimeout(skewResetTimer);
-      skewResetTimer = window.setTimeout(() => {
-        workCarousel.style.setProperty("--rail-skew", "0deg");
-      }, 90);
-    }, { passive: true });
   }
 }
