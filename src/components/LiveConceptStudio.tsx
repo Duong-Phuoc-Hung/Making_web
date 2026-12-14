@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Laptop, MonitorSmartphone, Smartphone, Tablet, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Laptop, MonitorSmartphone, Smartphone, Tablet, X } from "lucide-react";
 import { CONCEPTS, type ConceptCategory } from "../data/studioData";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
@@ -40,10 +40,17 @@ export function LiveConceptStudio() {
     setPreviewConceptId(id);
     window.requestAnimationFrame(() => {
       if (previewRef.current) {
-        const top = previewRef.current.getBoundingClientRect().top + window.scrollY - 92;
+        const top = previewRef.current.getBoundingClientRect().top + window.scrollY - 88;
         window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       }
     });
+  };
+
+  const stepPreview = (delta: number) => {
+    if (!previewConcept) return;
+    const idx = CONCEPTS.findIndex((c) => c.id === previewConcept.id);
+    const nextIdx = (idx + delta + CONCEPTS.length) % CONCEPTS.length;
+    setPreviewConceptId(CONCEPTS[nextIdx].id);
   };
 
   return (
@@ -84,6 +91,14 @@ export function LiveConceptStudio() {
           <div ref={previewRef} className="preview-drawer" aria-label={`Xem thử giao diện ${previewConcept.name}`}>
             <div className="preview-drawer-bar">
               <div className="preview-drawer-title">
+                <div className="preview-step-arrows" role="group" aria-label="Chuyển mẫu trước hoặc sau">
+                  <button type="button" className="preview-arrow-btn" aria-label="Mẫu trước" onClick={() => stepPreview(-1)}>
+                    <ChevronLeft size={15} />
+                  </button>
+                  <button type="button" className="preview-arrow-btn" aria-label="Mẫu tiếp theo" onClick={() => stepPreview(1)}>
+                    <ChevronRight size={15} />
+                  </button>
+                </div>
                 <strong>{previewConcept.name}</strong>
                 <span>{previewConcept.tag}</span>
               </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
 
 export function Hero() {
@@ -33,13 +33,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Asymmetric 65 / 35 Flagship Editorial Showcase (Clay x Vercel) */}
+        {/* Pixel-Aligned Asymmetric 65 / 35 Flagship Editorial Showcase */}
         <div className="hero-showcase-grid">
           <a
             href="/demos/interior.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="showcase-tile showcase-tile--wide"
+            className="showcase-tile"
             aria-label="Mở mẫu FORME Studio"
           >
             <div className="showcase-media">
@@ -83,42 +83,26 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Asymmetric 2026 Bento Capability Strip (Replaces 2018 Small Icon Boxes) */}
+        {/* Clean Symmetrical 3-Column Capability Strip */}
         <div className="bento-strip" id="nang-luc" aria-label="Tiêu chuẩn kỹ thuật tại Mở Web Studio">
-          <article className="bento-cell bento-cell--metrics">
+          <article className="bento-cell">
             <span className="bento-kicker">Chi phí &amp; tiến độ</span>
-            <div className="bento-big-row">
-              <div>
-                <strong>5,9 tr</strong>
-                <span>Khởi điểm trọn gói</span>
-              </div>
-              <div>
-                <strong>5–21 ngày</strong>
-                <span>Hoàn thiện &amp; nghiệm thu</span>
-              </div>
-            </div>
-            <p>Báo giá chi tiết từng hạng mục trước khi triển khai, không phát sinh chi phí ẩn.</p>
+            <h3>Minh bạch từ đầu</h3>
+            <p>Khởi điểm từ <strong>5,9 triệu đồng</strong>, hoàn thiện trong <strong>5–21 ngày</strong> và chốt phạm vi trọn gói trước khi thực hiện.</p>
           </article>
 
           <article className="bento-cell">
-            <span className="bento-kicker">Hiệu năng &amp; SEO</span>
-            <h3>Font Việt hóa tự host, tải tức thì</h3>
-            <p>Tối ưu ảnh đúng kích thước, cấu trúc thẻ SEO rõ ràng và hiển thị sắc nét trên mọi dòng điện thoại.</p>
-            <div className="bento-bars" aria-hidden="true">
-              <div><span>Tốc độ tải</span><b>Nhanh</b></div>
-              <i className="bar-fill bar-fill--96" />
-              <div><span>Chuẩn đa thiết bị</span><b>390px → 1440px</b></div>
-              <i className="bar-fill bar-fill--100" />
-            </div>
+            <span className="bento-kicker">Hiệu năng &amp; đa thiết bị</span>
+            <h3>Tối ưu SEO &amp; tốc độ tải</h3>
+            <p>Font tiếng Việt tự host, ảnh nén đúng chuẩn và kiểm thử hiển thị sắc nét từ màn hình 390px đến 1440px.</p>
           </article>
 
           <article className="bento-cell">
             <span className="bento-kicker">Bảo mật &amp; sở hữu</span>
-            <h3>Toàn quyền mã nguồn &amp; tên miền</h3>
+            <h3>Bàn giao 100% mã nguồn</h3>
             <ul className="bento-checks">
-              <li><Check size={14} /> Cấu hình sẵn HTTPS &amp; header CSP nghiêm ngặt</li>
-              <li><Check size={14} /> Không khóa nền tảng, dễ mở rộng tính năng</li>
-              <li><Lock size={14} /> Làm việc trực tiếp 1-1 qua Zalo {STUDIO_CONTACT.phoneDisplay}</li>
+              <li><Check size={14} /> Cấu hình sẵn HTTPS &amp; header CSP chuẩn</li>
+              <li><Check size={14} /> Tên miền &amp; mã nguồn đứng tên doanh nghiệp</li>
             </ul>
           </article>
         </div>

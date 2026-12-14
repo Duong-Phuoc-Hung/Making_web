@@ -366,9 +366,7 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
 }
 
@@ -567,14 +565,10 @@ h2 {
 
 .showcase-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  height: clamp(280px, 31vw, 390px);
   overflow: hidden;
   background: var(--tint);
   border-bottom: 1px solid var(--line);
-}
-
-.showcase-tile--wide .showcase-media {
-  aspect-ratio: 16 / 9;
 }
 
 .showcase-media img {
@@ -807,6 +801,29 @@ h2 {
   align-items: center;
   gap: 10px;
   font-size: 0.9rem;
+}
+
+.preview-step-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.preview-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.preview-arrow-btn:hover {
+  border-color: var(--ink);
+  background: var(--tint);
 }
 
 .preview-drawer-title span {
@@ -1733,6 +1750,7 @@ h2 {
   margin: 0;
   color: var(--white);
   text-align: right;
+  white-space: nowrap;
 }
 
 /* Footer */

@@ -299,7 +299,7 @@ export function App() {
                   </div>
                   <div>
                     <dt>Chính sách dữ liệu</dt>
-                    <dd>Không form · Không lưu dữ liệu cá nhân</dd>
+                    <dd>Không form · Không lưu dữ liệu</dd>
                   </div>
                 </dl>
               </div>
