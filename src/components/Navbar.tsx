@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
+import { BrandLogo } from "./BrandLogo";
 
 const NAV_ITEMS = [
   { href: "#mau-thiet-ke", label: "Dự án mẫu" },
@@ -40,10 +41,7 @@ export function Navbar() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">
-            Mở Web <span>Studio</span>
-          </span>
+          <BrandLogo variant="light" />
         </a>
 
         <nav className="nav-desktop" aria-label="Điều hướng chính">

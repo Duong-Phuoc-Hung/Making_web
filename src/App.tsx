@@ -8,13 +8,14 @@ import {
   ChevronDown,
   Copy,
   MessageCircle,
-  Minus,
   Phone
 } from "lucide-react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { LiveConceptStudio } from "./components/LiveConceptStudio";
+import { ComparisonMatrix } from "./components/ComparisonMatrix";
 import { ProjectBriefWizard } from "./components/ProjectBriefWizard";
+import { BrandLogo } from "./components/BrandLogo";
 import {
   FAQS,
   PRICING_TIERS,
@@ -24,22 +25,6 @@ import {
 } from "./data/studioData";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-const COMPARISON_ROWS = [
-  { label: "Số lượng trang tiêu chuẩn", landing: "1 trang dài", business: "Tối đa 6 trang", commerce: "Đa trang + 30 SP" },
-  { label: "Thời gian hoàn thiện", landing: "5–7 ngày", business: "10–14 ngày", commerce: "14–21 ngày" },
-  { label: "Thiết kế giao diện riêng theo thương hiệu", landing: true, business: true, commerce: true },
-  { label: "Tối ưu hiển thị di động & SEO on-page", landing: true, business: true, commerce: true },
-  { label: "Số vòng chỉnh sửa giao diện chi tiết", landing: "1 vòng", business: "2 vòng", commerce: "2 vòng" },
-  { label: "Giỏ hàng, bộ lọc & trang chi tiết sản phẩm", landing: false, business: false, commerce: true },
-  { label: "Bàn giao 100% mã nguồn & cấu hình bảo mật", landing: true, business: true, commerce: true }
-] as const;
-
-function renderCellValue(val: string | boolean) {
-  if (val === true) return <Check size={16} className="cmp-yes" aria-label="Có" />;
-  if (val === false) return <Minus size={16} className="cmp-no" aria-label="Không gồm" />;
-  return <span>{val}</span>;
-}
 
 export function App() {
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
@@ -149,35 +134,11 @@ export function App() {
               })}
             </div>
 
-            {/* Detailed Side-by-Side Comparison Matrix */}
-            <div className="comparison-wrap" aria-label="Bảng đối chiếu chi tiết 3 gói website">
-              <div className="comparison-head-bar">
-                <h3>So sánh chi tiết hạng mục giữa các gói</h3>
-                <span>Áp dụng cho mọi dự án mới</span>
-              </div>
-              <div className="comparison-scroll">
-                <table className="comparison-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Tiêu chí triển khai</th>
-                      <th scope="col">Landing page<small>5,9 tr</small></th>
-                      <th scope="col" className="is-col-featured">Website doanh nghiệp<small>9,9 tr</small></th>
-                      <th scope="col">Website bán hàng<small>18,9 tr</small></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {COMPARISON_ROWS.map((row) => (
-                      <tr key={row.label}>
-                        <th scope="row">{row.label}</th>
-                        <td>{renderCellValue(row.landing)}</td>
-                        <td className="is-col-featured">{renderCellValue(row.business)}</td>
-                        <td>{renderCellValue(row.commerce)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            {/* Interactive Grouped Comparison Matrix (Design, Motion, Tech & Delivery) */}
+            <ComparisonMatrix
+              selectedPlanId={selectedPlanId}
+              onSelectPlanId={setSelectedPlanId}
+            />
 
             <div className="specialized-table" role="list" aria-label="Dịch vụ triển khai theo yêu cầu">
               {specializedServices.map((service) => (
@@ -380,11 +341,8 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <a className="brand brand--dark" href="#top">
-              <span className="brand-mark" aria-hidden="true" />
-              <span className="brand-name">
-                Mở Web <span>Studio</span>
-              </span>
+            <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
+              <BrandLogo variant="dark" />
             </a>
             <p>Thiết kế và phát triển website doanh nghiệp — cấu trúc rõ ràng, vận hành ổn định và bàn giao toàn quyền mã nguồn.</p>
           </div>

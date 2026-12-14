@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, Copy, MessageCircle, RotateCcw } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Check, Copy, MessageCircle, Minus, Plus, RotateCcw } from "lucide-react";
 import {
   PRICING_TIERS,
   STUDIO_CONTACT,
@@ -14,6 +15,8 @@ interface ProjectBriefWizardProps {
   readonly onApplyBrief: (summary: string) => void;
 }
 
+const EXTRA_PAGE_PRICE = 0.8;
+
 function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
 }
@@ -25,6 +28,7 @@ export function ProjectBriefWizard({
 }: ProjectBriefWizardProps) {
   const [industry, setIndustry] = useState<string>(WIZARD_INDUSTRIES[0]);
   const [styleId, setStyleId] = useState<string>(WIZARD_STYLES[0].id);
+  const [extraPages, setExtraPages] = useState<number>(0);
   const [addonIds, setAddonIds] = useState<string[]>([]);
   const [copyStatus, setCopyStatus] = useState("");
 
@@ -32,12 +36,16 @@ export function ProjectBriefWizard({
   const activeStyle = WIZARD_STYLES.find((s) => s.id === styleId) ?? WIZARD_STYLES[0];
   const activeAddons = WIZARD_ADDONS.filter((a) => addonIds.includes(a.id));
 
-  const totalMillions = Number(
-    (activeTier.price + activeAddons.reduce((sum, a) => sum + a.price, 0)).toFixed(1)
-  );
-  const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0);
+  const extraPagesCost = Number((extraPages * EXTRA_PAGE_PRICE).toFixed(1));
+  const addonsCost = activeAddons.reduce((sum, a) => sum + a.price, 0);
+  const totalMillions = Number((activeTier.price + extraPagesCost + addonsCost).toFixed(1));
+  const depositMillions = Number((totalMillions * 0.5).toFixed(1));
+
+  const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0) + Math.ceil(extraPages / 2);
   const minDays = activeTier.daysMin + extraDays;
   const maxDays = activeTier.daysMax + extraDays;
+
+  const hasCustomizations = extraPages > 0 || addonIds.length > 0;
 
   const toggleAddon = (id: string) => {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -45,13 +53,17 @@ export function ProjectBriefWizard({
   };
 
   const resetConfig = () => {
+    setExtraPages(0);
     setAddonIds([]);
     setCopyStatus("");
   };
 
   const buildBriefText = () => {
-    const addonsText = activeAddons.length > 0 ? activeAddons.map((a) => a.name).join(", ") : "Gói tiêu chuẩn";
-    return `Mở Web Studio — Yêu cầu báo giá: Ngành ${industry} | Định hướng: ${activeStyle.name} | Gói: ${activeTier.name} (${addonsText}) | Dự trù: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày làm việc.`;
+    const extras: string[] = [];
+    if (extraPages > 0) extras.push(`+${extraPages} trang phụ`);
+    for (const a of activeAddons) extras.push(a.name);
+    const extrasText = extras.length > 0 ? extras.join(", ") : "Gói tiêu chuẩn";
+    return `Mở Web Studio — Yêu cầu báo giá: Ngành ${industry} | Phong cách: ${activeStyle.name} | Gói: ${activeTier.name} (${extrasText}) | Ước tính: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày làm việc.`;
   };
 
   const copySummary = async (): Promise<boolean> => {
@@ -71,7 +83,7 @@ export function ProjectBriefWizard({
     const ok = await copySummary();
     setCopyStatus(
       ok
-        ? "Đã sao chép bảng tóm tắt — bạn có thể dán trực tiếp vào Zalo."
+        ? "Đã sao chép bảng ước tính — bạn có thể dán thẳng vào Zalo."
         : "Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Chuyển xuống liên hệ."
     );
   };
@@ -81,8 +93,8 @@ export function ProjectBriefWizard({
     onApplyBrief(buildBriefText());
     setCopyStatus(
       ok
-        ? "Đã sao chép sẵn nội dung & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
-        : "Đã mở Zalo — bạn có thể sao chép nội dung ở phần Liên hệ bên dưới."
+        ? "Đã sao chép nội dung & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
+        : "Đã mở Zalo — bạn có thể lấy nội dung ở phần Liên hệ bên dưới."
     );
     window.open(STUDIO_CONTACT.zaloUrl, "_blank", "noopener,noreferrer");
   };
@@ -92,97 +104,126 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="section-label">Dự trù ngân sách</p>
-            <h2 id="wizard-title">Ước tính chi phí &amp; gửi nhanh qua Zalo.</h2>
+            <p className="section-label">Ước tính chi phí</p>
+            <h2 id="wizard-title">Tính nhanh ngân sách &amp; thời gian triển khai.</h2>
           </div>
           <p className="section-intro">
-            Tùy chọn phạm vi dự án ngay bên trái — bảng dự trù bên phải tự cập nhật tổng chi phí, thời gian và soạn sẵn nội dung gửi Zalo trong 1 chạm.
+            Chọn gói nền tảng, số trang mở rộng và tính năng cần có — bảng tổng hợp bên phải tự cập nhật chi phí trọn gói, mức đặt cọc và thời gian hoàn thiện ngay lập tức.
           </p>
         </div>
 
-        <div className="estimator-grid">
-          {/* Left Crisp White Configurator Panel */}
-          <div className="estimator-form-panel">
-            <div className="estimator-group">
-              <div className="estimator-group-head">
+        <div className="est-layout">
+          {/* Left Compact & Complete Configurator */}
+          <div className="est-panel">
+            {/* Row 1: Package Selection */}
+            <div className="est-section">
+              <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">01</span> Chọn gói nền tảng
+                  <span className="est-step-badge">1</span> Gói nền tảng
                 </h3>
-                {addonIds.length > 0 && (
+                {hasCustomizations && (
                   <button type="button" className="btn-text-reset" onClick={resetConfig}>
-                    <RotateCcw size={13} /> Đặt lại tùy chọn
+                    <RotateCcw size={13} /> Đặt lại mặc định
                   </button>
                 )}
               </div>
-              <div className="tier-select-grid">
+              <div className="est-tier-grid">
                 {PRICING_TIERS.map((tier) => {
                   const active = tier.id === activeTier.id;
                   return (
                     <button
                       key={tier.id}
                       type="button"
-                      className={`tier-option${active ? " is-active" : ""}`}
+                      className={`est-tier-card${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => onSelectPlanId(tier.id)}
                     >
-                      <div className="tier-option-top">
+                      <div className="est-tier-top">
                         <strong>{tier.name}</strong>
                         <span className="tier-radio" aria-hidden="true">
                           {active && <Check size={11} />}
                         </span>
                       </div>
-                      <span className="tier-option-meta">{tier.daysMin}–{tier.daysMax} ngày làm việc</span>
-                      <span className="tier-option-price">{tier.priceDisplay} triệu</span>
+                      <span className="est-tier-sub">{tier.daysMin}–{tier.daysMax} ngày</span>
+                      <span className="est-tier-price">{tier.priceDisplay} triệu</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="estimator-group">
-              <div className="estimator-group-head">
+            {/* Row 2: Clean 2-Column Selects + Extra Pages Stepper */}
+            <div className="est-section">
+              <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">02</span> Lĩnh vực &amp; định hướng giao diện
+                  <span className="est-step-badge">2</span> Ngành nghề, phong cách &amp; quy mô trang
                 </h3>
               </div>
-              <div className="chip-row" role="group" aria-label="Chọn lĩnh vực hoạt động">
-                {WIZARD_INDUSTRIES.map((ind) => {
-                  const active = industry === ind;
-                  return (
+              <div className="est-fields-grid">
+                <label className="est-field">
+                  <span>Lĩnh vực hoạt động</span>
+                  <select
+                    value={industry}
+                    onChange={(event) => setIndustry(event.target.value)}
+                    className="est-select"
+                  >
+                    {WIZARD_INDUSTRIES.map((ind) => (
+                      <option key={ind} value={ind}>
+                        {ind}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="est-field">
+                  <span>Định hướng giao diện</span>
+                  <select
+                    value={styleId}
+                    onChange={(event) => setStyleId(event.target.value)}
+                    className="est-select"
+                  >
+                    {WIZARD_STYLES.map((st) => (
+                      <option key={st.id} value={st.id}>
+                        {st.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className="est-field est-field--stepper">
+                  <span>Thêm trang nội dung phụ (+0,8 tr/trang)</span>
+                  <div className="est-stepper">
                     <button
-                      key={ind}
                       type="button"
-                      className={`chip-btn${active ? " is-active" : ""}`}
-                      aria-pressed={active}
-                      onClick={() => setIndustry(ind)}
+                      className="est-step-btn"
+                      aria-label="Giảm số trang phụ"
+                      disabled={extraPages === 0}
+                      onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
                     >
-                      {ind}
+                      <Minus size={14} />
                     </button>
-                  );
-                })}
-              </div>
-              <div className="chip-row chip-row--secondary" role="group" aria-label="Chọn định hướng giao diện">
-                {WIZARD_STYLES.map((st) => {
-                  const active = styleId === st.id;
-                  return (
+                    <strong className="est-step-val">
+                      {extraPages === 0 ? "Theo gói chuẩn" : `+${extraPages} trang phụ`}
+                    </strong>
                     <button
-                      key={st.id}
                       type="button"
-                      className={`chip-btn chip-btn--style${active ? " is-active" : ""}`}
-                      aria-pressed={active}
-                      onClick={() => setStyleId(st.id)}
+                      className="est-step-btn"
+                      aria-label="Tăng số trang phụ"
+                      disabled={extraPages >= 10}
+                      onClick={() => setExtraPages((p) => Math.min(10, p + 1))}
                     >
-                      {st.name}
+                      <Plus size={14} />
                     </button>
-                  );
-                })}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="estimator-group">
-              <div className="estimator-group-head">
+            {/* Row 3: Optional Feature Add-ons */}
+            <div className="est-section">
+              <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">03</span> Tính năng mở rộng (tùy chọn)
+                  <span className="est-step-badge">3</span> Tính năng mở rộng (tùy chọn)
                 </h3>
               </div>
               <div className="addon-grid">
@@ -198,7 +239,7 @@ export function ProjectBriefWizard({
                     >
                       <div className="addon-info">
                         <strong>{addon.name}</strong>
-                        <span>+{formatMillions(addon.price)} triệu · +{addon.days} ngày</span>
+                        <span>+{formatMillions(addon.price)} tr · +{addon.days} ngày</span>
                       </div>
                       <span className="ios-switch" aria-hidden="true">
                         <span className="ios-switch-thumb" />
@@ -210,61 +251,77 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          {/* Right High-Contrast Obsidian Quote Receipt Card */}
-          <aside className="estimator-summary estimator-summary--dark" aria-live="polite">
-            <div className="summary-top">
-              <div className="summary-head">
-                <span>BẢNG DỰ TRÙ TẠM TÍNH</span>
-                <span className="summary-days">{minDays}–{maxDays} ngày</span>
+          {/* Right Compact Obsidian Quote Card */}
+          <aside className="est-quote-card" aria-live="polite">
+            <div className="est-quote-top">
+              <div className="est-quote-bar">
+                <span>ƯỚC TÍNH TRỌN GÓI</span>
+                <span className="est-days-pill">{minDays}–{maxDays} ngày</span>
               </div>
-              <p className="summary-total">
-                <strong>{formatMillions(totalMillions)}</strong> <span>triệu đồng</span>
-              </p>
 
-              <dl className="summary-meta">
+              <div className="est-price-display">
+                <motion.strong
+                  key={totalMillions}
+                  initial={{ opacity: 0.4, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {formatMillions(totalMillions)}
+                </motion.strong>
+                <span>triệu đồng</span>
+              </div>
+
+              <div className="est-payment-split">
                 <div>
-                  <dt>Lĩnh vực</dt>
-                  <dd>{industry}</dd>
+                  <span>Tạm ứng đợt 1 (50%)</span>
+                  <strong>{formatMillions(depositMillions)} tr</strong>
                 </div>
                 <div>
-                  <dt>Định hướng</dt>
-                  <dd>{activeStyle.name}</dd>
+                  <span>Nghiệm thu bàn giao (50%)</span>
+                  <strong>{formatMillions(totalMillions - depositMillions)} tr</strong>
                 </div>
-              </dl>
+              </div>
 
-              <ul className="summary-lines">
+              <ul className="est-breakdown">
                 <li>
                   <span>{activeTier.name}</span>
                   <strong>{activeTier.priceDisplay} tr</strong>
                 </li>
+                {extraPages > 0 && (
+                  <li className="is-extra">
+                    <span>+ {extraPages} trang nội dung phụ</span>
+                    <strong>+{formatMillions(extraPagesCost)} tr</strong>
+                  </li>
+                )}
                 {activeAddons.map((addon) => (
-                  <li key={addon.id} className="is-addon">
+                  <li key={addon.id} className="is-extra">
                     <span>+ {addon.name}</span>
                     <strong>+{formatMillions(addon.price)} tr</strong>
                   </li>
                 ))}
               </ul>
 
-              <div className="summary-brief-box">
-                <span>Nội dung gửi nhanh</span>
-                <p>{buildBriefText()}</p>
-              </div>
+              <p className="est-context-line">
+                {industry} · {activeStyle.name}
+              </p>
             </div>
 
-            <div className="summary-actions">
+            <div className="est-quote-actions">
               <button type="button" className="btn btn-primary" onClick={handleCopyAndOpenZalo}>
                 <MessageCircle size={15} /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} />
               </button>
-              <a
-                className="btn btn-navy-outline"
-                href="#brief"
-                onClick={() => onApplyBrief(buildBriefText())}
-              >
-                Chuyển xuống phần liên hệ <ArrowDown size={14} />
-              </a>
-              <button type="button" className="btn-text-copy btn-text-copy--dark" onClick={handleCopyBrief}>
-                <Copy size={13} /> Chỉ sao chép đoạn tóm tắt
-              </button>
+              <div className="est-secondary-row">
+                <a
+                  className="est-sub-btn"
+                  href="#brief"
+                  onClick={() => onApplyBrief(buildBriefText())}
+                >
+                  <ArrowDown size={13} /> Đưa xuống liên hệ
+                </a>
+                <button type="button" className="est-sub-btn" onClick={handleCopyBrief}>
+                  <Copy size={13} /> Sao chép tóm tắt
+                </button>
+              </div>
               {copyStatus && (
                 <p className="summary-status" role="status" aria-live="polite">
                   {copyStatus}
