@@ -478,75 +478,311 @@ h2 {
 }
 
 /* ==========================================================================
-   Hero — Oversized Swiss Editorial Typography + Full-Bleed Cinema Reel
+   Hero — Kinetic Split-Stage (Editorial Copy + 3D Desktop/Phone Sculpture)
    ========================================================================== */
 .hero {
-  padding-top: clamp(114px, 11vw, 148px);
+  padding-top: clamp(108px, 10vw, 138px);
   padding-bottom: clamp(56px, 6vw, 84px);
   background: var(--alabaster);
 }
 
-.hero-eyebrow-row {
-  display: flex;
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(36px, 4.5vw, 68px);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 24px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--line-light);
+  margin-bottom: clamp(48px, 5.5vw, 72px);
 }
 
-.hero-eyebrow-row .eyebrow {
+.hero-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.hero-badge-row .eyebrow {
   margin: 0;
 }
 
 .hero-availability {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald);
+  background: rgba(22, 128, 92, 0.09);
+  padding: 4px 11px;
+  border-radius: 999px;
 }
 
 .hero-availability i {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--emerald);
 }
 
 .hero-title {
-  font-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.55rem, 4.5vw, 3.95rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.03;
-  max-width: 19ch;
+  letter-spacing: -0.042em;
+  line-height: 1.06;
   color: var(--ink);
-  margin-bottom: 36px;
-}
-
-.hero-subrow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin-bottom: 52px;
+  margin-bottom: 22px;
 }
 
 .hero-lead {
-  margin: 0;
-  font-size: 1.08rem;
+  margin: 0 0 24px;
+  font-size: 1.04rem;
   color: var(--ink-secondary);
   max-width: 50ch;
+}
+
+.hero-guarantees {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-guarantees li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero-guarantees svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Sculptural 3D Multi-Device Showcase */
+.hero-sculpture-wrap {
+  perspective: 1200px;
+}
+
+.hero-sculpture {
+  position: relative;
+  padding-bottom: 28px;
+  padding-right: 26px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sculpture-desktop {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--obsidian);
+  border: 1px solid rgba(17, 17, 19, 0.14);
+  box-shadow: 0 32px 72px rgba(17, 17, 19, 0.18), 0 4px 16px rgba(17, 17, 19, 0.08);
+}
+
+.sculpture-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #141418;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.sculpture-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-on-dark);
+}
+
+.sculpture-spec {
+  font-size: 0.74rem;
+  color: var(--ink-on-dark-dim);
+}
+
+.sculpture-screen {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.sculpture-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sculpture-screen img.img-top {
+  object-position: center 14%;
+}
+
+.sculpture-screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.04) 30%, rgba(11, 11, 13, 0.78) 100%);
+}
+
+.sculpture-screen-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  color: var(--white);
+}
+
+.sculpture-screen-caption span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4c6b5;
+  margin-bottom: 3px;
+}
+
+.sculpture-screen-caption strong {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+}
+
+/* Overlapping Sculptural iPhone Frame */
+.sculpture-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  max-width: 176px;
+  aspect-ratio: 9 / 17.5;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #111114;
+  border: 5px solid #1c1c21;
+  box-shadow: 0 24px 56px rgba(11, 11, 13, 0.34);
+  transform: translateZ(28px);
+}
+
+.sculpture-phone-notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 10px;
+  border-radius: 999px;
+  background: #0b0b0d;
+  z-index: 2;
+}
+
+.sculpture-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sculpture-phone-badge {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.84);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.sculpture-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sculpture-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light);
+  background: var(--white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.2s var(--ease);
+}
+
+.sculpture-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.sculpture-pill.is-active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+/* 4 Verifiable Trust Commitments Bar */
+.trust-commitments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-light);
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trust-num {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.trust-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.trust-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
 /* Full-Bleed Cinema Reel */
@@ -2545,9 +2781,14 @@ h2 {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1080px) {
+  .hero-split,
   .section-head,
   .contact-editorial {
     grid-template-columns: 1fr;
+  }
+
+  .trust-commitments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-intro {
@@ -2590,7 +2831,7 @@ h2 {
     width: min(100% - 32px, 1260px);
   }
 
-  .hero-ledger,
+  .trust-commitments,
   .concept-grid,
   .pricing-grid,
   .process-grid,

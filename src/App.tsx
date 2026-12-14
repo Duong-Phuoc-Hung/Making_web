@@ -69,8 +69,8 @@ export function App() {
       <Navbar />
 
       <main id="main">
-        {/* Hero — Concise Swiss Editorial Warm Alabaster */}
-        <Hero />
+        {/* Hero — Kinetic Split-Stage with 3D Multi-Device Proof & Trust Commitments */}
+        <Hero onSelectConcept={setActiveConceptId} />
 
         {/* 01 — Live Concept Preview Studio (Dark Gallery Cinema Band) */}
         <LiveConceptStudio
