@@ -409,6 +409,8 @@ if (estimatorRoot instanceof HTMLElement) {
   const totalEl = estimatorRoot.querySelector("[data-est-total]");
   const daysEl = estimatorRoot.querySelector("[data-est-days-output]");
   const breakdownEl = estimatorRoot.querySelector("[data-est-breakdown]");
+  const receiptEl = estimatorRoot.querySelector("[data-est-receipt]");
+  const resetBtn = estimatorRoot.querySelector("[data-est-reset]");
   const applyLink = estimatorRoot.querySelector("[data-est-apply]");
   const copyBtn = estimatorRoot.querySelector("[data-est-copy]");
   const statusEl = estimatorRoot.querySelector("[data-est-status]");
@@ -430,8 +432,14 @@ if (estimatorRoot instanceof HTMLElement) {
     const total = Number((basePrice + addonsPrice).toFixed(1));
     const minDays = baseMinDays + addonsDays;
     const maxDays = baseMaxDays + addonsDays;
-    const addonNames = selectedAddons.map((btn) => btn.dataset.estAddon || "").filter(Boolean);
-    return { planName, total, minDays, maxDays, addonNames };
+    const addonItems = selectedAddons
+      .map((btn) => ({
+        name: btn.dataset.estAddon || "",
+        price: Number.parseFloat(btn.dataset.estPrice || "0") || 0
+      }))
+      .filter((item) => item.name);
+    const addonNames = addonItems.map((item) => item.name);
+    return { planName, basePrice, total, minDays, maxDays, addonNames, addonItems };
   };
 
   const animateTotal = (targetValue) => {
@@ -471,8 +479,35 @@ if (estimatorRoot instanceof HTMLElement) {
         ? `${state.planName} + ${state.addonNames.join(" + ")}`
         : `${state.planName} (gói cơ bản)`;
     }
+    if (receiptEl instanceof HTMLElement) {
+      const makeRow = (label, priceText, isAddon) => {
+        const li = document.createElement("li");
+        if (isAddon) li.className = "is-addon";
+        const span = document.createElement("span");
+        span.textContent = label;
+        const strong = document.createElement("strong");
+        strong.textContent = priceText;
+        li.append(span, strong);
+        return li;
+      };
+      const rows = [
+        makeRow(state.planName, `${formatMillions(state.basePrice)} tr`, false),
+        ...state.addonItems.map((item) => makeRow(`+ ${item.name}`, `+${formatMillions(item.price)} tr`, true))
+      ];
+      receiptEl.replaceChildren(...rows);
+    }
+    if (resetBtn instanceof HTMLButtonElement) {
+      resetBtn.hidden = state.addonItems.length === 0;
+    }
     if (statusEl instanceof HTMLElement) statusEl.textContent = "";
   };
+
+  if (resetBtn instanceof HTMLButtonElement) {
+    resetBtn.addEventListener("click", () => {
+      for (const addon of addonButtons) addon.setAttribute("aria-pressed", "false");
+      renderEstimator();
+    });
+  }
 
   syncEstimatorFromPlan = (planName) => {
     const match = planButtons.find((btn) => btn.dataset.estPlan === planName);

@@ -13,8 +13,8 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/plus-jakarta-sans-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/inter-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=27">
-  <script src="./script.js?v=19" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=28">
+  <script src="./script.js?v=20" defer></script>
   <script type="module" src="./contact.mjs?v=10"></script>
 </head>
 <body>
@@ -359,38 +359,74 @@
         <div class="estimator-panel" id="budget-estimator" data-estimator data-spotlight data-reveal aria-labelledby="estimator-title">
           <div class="estimator-controls">
             <div class="estimator-head">
-              <p class="eyebrow eyebrow-light">Ước tính nhanh phạm vi</p>
+              <div class="estimator-head-row">
+                <p class="eyebrow eyebrow-light">Ước tính nhanh phạm vi</p>
+                <button type="button" class="est-reset" data-est-reset hidden>Đặt lại</button>
+              </div>
               <h3 id="estimator-title">Tự tính ngân sách &amp; tiến độ dự kiến</h3>
-              <p class="estimator-sub">Chọn nền tảng chính và bật các hạng mục mở rộng để dự trù ngân sách tham khảo trước khi trao đổi.</p>
+              <p class="estimator-sub">Chọn gói nền tảng và bật các hạng mục mở rộng để xem ngay bảng dự trù chi phí &amp; thời gian thực hiện.</p>
             </div>
             <div class="estimator-group">
-              <span class="estimator-label">1. Chọn nền tảng website</span>
+              <span class="estimator-label">01 · Chọn nền tảng website</span>
               <div class="estimator-options" role="group" aria-label="Chọn gói website nền tảng">
-                <button type="button" class="est-chip" data-est-plan="Landing page" data-est-price="5.9" data-est-days-min="5" data-est-days-max="7" aria-pressed="false">Landing page <span>5,9 tr</span></button>
-                <button type="button" class="est-chip is-active" data-est-plan="Website doanh nghiệp" data-est-price="9.9" data-est-days-min="10" data-est-days-max="14" aria-pressed="true">Website doanh nghiệp <span>9,9 tr</span></button>
-                <button type="button" class="est-chip" data-est-plan="Website bán hàng" data-est-price="18.9" data-est-days-min="14" data-est-days-max="21" aria-pressed="false">Website bán hàng <span>18,9 tr</span></button>
+                <button type="button" class="est-chip" data-est-plan="Landing page" data-est-price="5.9" data-est-days-min="5" data-est-days-max="7" aria-pressed="false">
+                  <span class="est-chip-top"><strong>Landing page</strong><i class="est-chip-dot" aria-hidden="true"></i></span>
+                  <span class="est-chip-meta">1 trang · 5–7 ngày</span>
+                  <span class="est-chip-price">5,9 tr</span>
+                </button>
+                <button type="button" class="est-chip is-active" data-est-plan="Website doanh nghiệp" data-est-price="9.9" data-est-days-min="10" data-est-days-max="14" aria-pressed="true">
+                  <span class="est-chip-top"><strong>Website doanh nghiệp</strong><i class="est-chip-dot" aria-hidden="true"></i></span>
+                  <span class="est-chip-meta">Tối đa 6 trang · 10–14 ngày</span>
+                  <span class="est-chip-price">9,9 tr</span>
+                </button>
+                <button type="button" class="est-chip" data-est-plan="Website bán hàng" data-est-price="18.9" data-est-days-min="14" data-est-days-max="21" aria-pressed="false">
+                  <span class="est-chip-top"><strong>Website bán hàng</strong><i class="est-chip-dot" aria-hidden="true"></i></span>
+                  <span class="est-chip-meta">Tối đa 30 SP · 14–21 ngày</span>
+                  <span class="est-chip-price">18,9 tr</span>
+                </button>
               </div>
             </div>
             <div class="estimator-group">
-              <span class="estimator-label">2. Hạng mục mở rộng (tùy chọn)</span>
+              <span class="estimator-label">02 · Hạng mục mở rộng (tùy chọn)</span>
               <div class="estimator-addons" role="group" aria-label="Chọn hạng mục mở rộng">
-                <button type="button" class="est-addon" data-est-addon="Song ngữ Việt / Anh" data-est-price="2.0" data-est-days="3" aria-pressed="false"><span class="est-addon-check" aria-hidden="true"></span><span class="est-addon-name">Song ngữ Việt / Anh</span><span class="est-addon-cost">+2,0 tr</span></button>
-                <button type="button" class="est-addon" data-est-addon="SEO &amp; tối ưu tốc độ nâng cao" data-est-price="1.5" data-est-days="2" aria-pressed="false"><span class="est-addon-check" aria-hidden="true"></span><span class="est-addon-name">SEO &amp; tốc độ nâng cao</span><span class="est-addon-cost">+1,5 tr</span></button>
-                <button type="button" class="est-addon" data-est-addon="Hỗ trợ biên tập nội dung" data-est-price="1.5" data-est-days="2" aria-pressed="false"><span class="est-addon-check" aria-hidden="true"></span><span class="est-addon-name">Hỗ trợ biên tập nội dung</span><span class="est-addon-cost">+1,5 tr</span></button>
-                <button type="button" class="est-addon" data-est-addon="Đặt lịch / tích hợp thanh toán" data-est-price="3.0" data-est-days="4" aria-pressed="false"><span class="est-addon-check" aria-hidden="true"></span><span class="est-addon-name">Đặt lịch / thanh toán</span><span class="est-addon-cost">+3,0 tr</span></button>
+                <button type="button" class="est-addon" data-est-addon="Song ngữ Việt / Anh" data-est-price="2.0" data-est-days="3" aria-pressed="false">
+                  <span class="est-addon-copy"><span class="est-addon-name">Song ngữ Việt / Anh</span><span class="est-addon-sub">+2,0 tr · +3 ngày</span></span>
+                  <span class="est-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="est-addon" data-est-addon="SEO &amp; tối ưu tốc độ nâng cao" data-est-price="1.5" data-est-days="2" aria-pressed="false">
+                  <span class="est-addon-copy"><span class="est-addon-name">SEO &amp; tốc độ nâng cao</span><span class="est-addon-sub">+1,5 tr · +2 ngày</span></span>
+                  <span class="est-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="est-addon" data-est-addon="Hỗ trợ biên tập nội dung" data-est-price="1.5" data-est-days="2" aria-pressed="false">
+                  <span class="est-addon-copy"><span class="est-addon-name">Hỗ trợ biên tập nội dung</span><span class="est-addon-sub">+1,5 tr · +2 ngày</span></span>
+                  <span class="est-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="est-addon" data-est-addon="Đặt lịch / tích hợp thanh toán" data-est-price="3.0" data-est-days="4" aria-pressed="false">
+                  <span class="est-addon-copy"><span class="est-addon-name">Đặt lịch / thanh toán</span><span class="est-addon-sub">+3,0 tr · +4 ngày</span></span>
+                  <span class="est-switch" aria-hidden="true"></span>
+                </button>
               </div>
             </div>
           </div>
           <div class="estimator-summary" aria-live="polite">
-            <span class="estimator-summary-kicker">ƯỚC TÍNH THAM KHẢO</span>
-            <p class="estimator-total"><strong data-est-total>9,9</strong> <span>triệu đồng</span></p>
-            <p class="estimator-timeline">Tiến độ dự kiến: <strong data-est-days-output>10–14 ngày làm việc</strong></p>
-            <p class="estimator-breakdown" data-est-breakdown>Website doanh nghiệp (cơ bản)</p>
-            <div class="estimator-actions">
-              <a class="button button-light-solid" href="#brief" data-est-apply>Chuyển cấu hình xuống liên hệ <span aria-hidden="true">↓</span></a>
-              <button type="button" class="button button-dark-outline" data-est-copy>Sao chép tóm tắt gửi Zalo</button>
+            <div class="estimator-summary-top">
+              <div class="estimator-summary-head">
+                <span class="estimator-summary-kicker">BẢN DỰ TRÙ TRỰC TIẾP</span>
+                <span class="estimator-timeline-pill"><strong data-est-days-output>10–14 ngày làm việc</strong></span>
+              </div>
+              <p class="estimator-total"><strong data-est-total>9,9</strong> <span>triệu đồng</span></p>
+              <p class="estimator-breakdown visually-hidden" data-est-breakdown>Website doanh nghiệp (cơ bản)</p>
+              <ul class="estimator-receipt" data-est-receipt aria-label="Chi tiết hạng mục dự kiến">
+                <li><span>Website doanh nghiệp</span><strong>9,9 tr</strong></li>
+              </ul>
             </div>
-            <p class="estimator-copy-status" data-est-status role="status" aria-live="polite"></p>
+            <div class="estimator-summary-foot">
+              <div class="estimator-actions">
+                <a class="button button-light-solid" href="#brief" data-est-apply>Chuyển cấu hình xuống liên hệ <span aria-hidden="true">↓</span></a>
+                <button type="button" class="button button-dark-outline" data-est-copy>Sao chép tóm tắt gửi Zalo</button>
+              </div>
+              <p class="estimator-copy-status" data-est-status role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
         <div class="custom-price-row"><div><h3>Website đặt lịch, thành viên hoặc web app riêng?</h3><p>Giải pháp theo yêu cầu từ 40 triệu đồng. Phạm vi và chi phí được xác nhận trực tiếp trước khi bắt đầu.</p></div><a class="text-link text-link-light" href="#brief">Liên hệ trao đổi <span aria-hidden="true">↗</span></a></div>
