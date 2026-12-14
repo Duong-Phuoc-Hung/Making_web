@@ -197,6 +197,13 @@ test("homepage uses a service-first message and a varied concept portfolio", () 
     assert.match(atlas, new RegExp(`\\n  ${concept}: Object\\.freeze\\(\\{`), `missing allowlisted concept ${concept}`);
   }
   assert.match(styles, /\.hero-mosaic\s*\{/);
+  assert.match(styles, /@font-face\s*\{\s*font-family:\s*"Plus Jakarta Sans"/);
+  assert.match(styles, /@font-face\s*\{\s*font-family:\s*"Inter"/);
+  for (const [, fontRel] of styles.matchAll(/url\("\.\/(fonts\/[^"]+\.woff2)"\)/g)) {
+    const fontPath = path.join(publicRoot, fontRel);
+    assert.ok(fs.existsSync(fontPath), `missing self-hosted font ${fontRel}`);
+    assert.equal(fs.readFileSync(fontPath).subarray(0, 4).toString("ascii"), "wOF2", `${fontRel} must be a valid WOFF2 file`);
+  }
   assert.match(styles, /\.concept-note\s*\{/);
   assert.match(styles, /\.studio-marquee\s*\{/);
   assert.match(styles, /\.scroll-progress\s*\{/);
