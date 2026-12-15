@@ -410,6 +410,10 @@ h3 {
   color: var(--alabaster);
 }
 
+.brand-lockup--dark .brand-wordmark span {
+  color: #ff8a6b;
+}
+
 .nav-desktop {
   display: flex;
   align-items: center;
