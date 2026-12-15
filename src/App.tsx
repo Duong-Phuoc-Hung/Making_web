@@ -153,9 +153,9 @@ export function App() {
               onSelectPlanId={setSelectedPlanId}
             />
 
-            <div className="specialized-table" role="list" aria-label="Dịch vụ triển khai theo yêu cầu">
+            <ul className="specialized-table" aria-label="Dịch vụ triển khai theo yêu cầu">
               {specializedServices.map((service) => (
-                <article key={service.index} role="listitem" className="specialized-row">
+                <li key={service.index} className="specialized-row">
                   <div className="specialized-copy">
                     <span className="specialized-idx">{service.index}</span>
                     <div>
@@ -167,9 +167,9 @@ export function App() {
                     <strong>{service.price}</strong>
                     <span>{service.timeline}</span>
                   </div>
-                </article>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

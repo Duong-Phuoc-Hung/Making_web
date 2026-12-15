@@ -1,0 +1,29 @@
+# Mở Web Studio
+
+> Studio thiết kế và phát triển website chuẩn quốc tế cho doanh nghiệp Việt Nam — báo giá trọn gói minh bạch, không chi phí ẩn, bàn giao 100% mã nguồn và tài khoản quản trị.
+
+## Dịch vụ & Bảng giá
+
+- **Landing page chuyển đổi**: Từ 5,9 triệu đồng (5–7 ngày làm việc, 1 trang dài tối ưu chuyển đổi, chuẩn SEO & di động).
+- **Website doanh nghiệp đa trang**: Từ 9,9 triệu đồng (10–14 ngày làm việc, tối đa 6 trang, thiết kế riêng theo thương hiệu, hiệu ứng 60fps).
+- **Website bán hàng trực tuyến**: Từ 18,9 triệu đồng (14–21 ngày làm việc, danh mục sản phẩm tối đa 30 SP ban đầu, bộ lọc & giỏ hàng).
+- **Thiết kế hệ thống & Web App theo yêu cầu**: Từ 40 triệu đồng (báo giá theo phạm vi kỹ thuật).
+
+## 09 Mẫu giao diện thực tế (Live Concepts)
+
+- [FORME Studio — Kiến trúc & Nội thất](https://mo-web-studio-five.vercel.app/demos/interior.html)
+- [VECTRA Lab — AI & Công nghệ nền tối](https://mo-web-studio-five.vercel.app/demos/studio-dark.html)
+- [SÓNG Retreat — Nghỉ dưỡng & Resort](https://mo-web-studio-five.vercel.app/demos/resort.html)
+- [ATELIER VÕ — Thời trang & Luxury](https://mo-web-studio-five.vercel.app/demos/luxury.html)
+- [KHOÁI Flow — Phần mềm SaaS B2B](https://mo-web-studio-five.vercel.app/demos/saas.html)
+- [NÂU Roastery — Cà phê & F&B](https://mo-web-studio-five.vercel.app/demos/cafe.html)
+- [LÁ & HẠT — Thương mại & Bán lẻ](https://mo-web-studio-five.vercel.app/demos/store.html)
+- [AN YÊN Studio — Dịch vụ & Wellness](https://mo-web-studio-five.vercel.app/demos/wellness.html)
+- [BẾP MÙA — Nhà hàng & Ẩm thực](https://mo-web-studio-five.vercel.app/demos/restaurant.html)
+
+## Chính sách & Liên hệ trực tiếp
+
+- [Trang chủ & Công cụ dự trù chi phí](https://mo-web-studio-five.vercel.app/)
+- [Thông tin quyền riêng tư (Không biểu mẫu, không lưu dữ liệu)](https://mo-web-studio-five.vercel.app/privacy.html)
+- Hotline / Zalo tư vấn trực tiếp: `0818 756 569` · https://zalo.me/0818756569
+- Giờ làm việc: Thứ 2 – Thứ 7, 8:30 – 20:00 (GMT+7)

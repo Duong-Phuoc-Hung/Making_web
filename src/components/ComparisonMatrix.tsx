@@ -113,15 +113,15 @@ const COLUMNS: readonly { id: PlanCol; name: string; price: string; recommended?
 function renderVal(val: string | boolean, spotlight = false) {
   if (val === true) {
     return (
-      <span className={`cmp-check-pill${spotlight ? " is-featured" : ""}`} aria-label="Bao gồm">
-        <Check size={14} strokeWidth={2.6} />
+      <span role="img" className={`cmp-check-pill${spotlight ? " is-featured" : ""}`} aria-label="Bao gồm">
+        <Check size={14} strokeWidth={2.6} aria-hidden="true" />
       </span>
     );
   }
   if (val === false) {
     return (
-      <span className="cmp-minus-pill" aria-label="Không bao gồm">
-        <Minus size={14} />
+      <span role="img" className="cmp-minus-pill" aria-label="Không bao gồm">
+        <Minus size={14} aria-hidden="true" />
       </span>
     );
   }

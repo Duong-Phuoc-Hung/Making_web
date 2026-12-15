@@ -200,4 +200,13 @@ test("technical SEO, OpenGraph, JSON-LD, sitemap.xml, robots.txt and webmanifest
   const manifest = JSON.parse(readFile(publicRoot, "site.webmanifest"));
   assert.equal(manifest.lang, "vi");
   assert.equal(manifest.start_url, "/");
+
+  const llmsTxt = readFile(publicRoot, "llms.txt");
+  assert.match(llmsTxt, /^# Mở Web Studio/m);
+  assert.match(llmsTxt, /0818 756 569/);
+
+  const appTsx = readFile(srcRoot, "App.tsx");
+  const matrixTsx = readFile(srcRoot, "components/ComparisonMatrix.tsx");
+  assert.doesNotMatch(appTsx, /<article[^>]+role="listitem"/, "must not override article role with listitem");
+  assert.match(matrixTsx, /<span role="img" className=\{`cmp-check-pill/, "aria-label on span requires explicit non-generic role");
 });
