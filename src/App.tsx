@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -103,7 +103,7 @@ export function App() {
                 const isSpotlight = activePricingId === tier.id;
                 const isSelected = selectedPlanId === tier.id;
                 return (
-                  <motion.article
+                  <m.article
                     key={tier.id}
                     className={`pricing-col${isSpotlight ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
                     onMouseEnter={() => setHoveredPlanId(tier.id)}
@@ -142,7 +142,7 @@ export function App() {
                     >
                       Chọn gói &amp; dự trù <ArrowRight size={14} />
                     </a>
-                  </motion.article>
+                  </m.article>
                 );
               })}
             </div>
@@ -198,7 +198,7 @@ export function App() {
 
             <div className="process-ledger">
               {PROCESS_STEPS.map((item, idx) => (
-                <motion.article
+                <m.article
                   key={item.number}
                   className="process-col"
                   initial={{ opacity: 0, y: 16 }}
@@ -220,7 +220,7 @@ export function App() {
                       </li>
                     ))}
                   </ul>
-                </motion.article>
+                </m.article>
               ))}
             </div>
 
@@ -310,7 +310,7 @@ export function App() {
                       </button>
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -318,7 +318,7 @@ export function App() {
                             className="faq-body-wrap"
                           >
                             <p className="faq-answer">{item.answer}</p>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </div>

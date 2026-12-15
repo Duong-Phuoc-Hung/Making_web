@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -450,14 +450,14 @@ export function ProjectBriefWizard({
               </div>
 
               <div className="est-price-display">
-                <motion.strong
+                <m.strong
                   key={totalMillions}
                   initial={{ opacity: 0.4, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                 >
                   {formatMillions(totalMillions)}
-                </motion.strong>
+                </m.strong>
                 <span>triệu đồng</span>
               </div>
 

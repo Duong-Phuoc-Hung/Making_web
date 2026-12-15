@@ -597,6 +597,7 @@ h3 {
   background: #141418;
 }
 
+.theater-stage picture,
 .theater-stage img {
   position: absolute;
   inset: 0;

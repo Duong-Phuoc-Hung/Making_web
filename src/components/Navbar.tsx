@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
 import { BrandLogo } from "./BrandLogo";
@@ -89,7 +89,7 @@ export function Navbar() {
       )}
 
       <div className="scroll-progress" aria-hidden="true">
-        <motion.span className="scroll-progress-bar" style={{ scaleX }} />
+        <m.span className="scroll-progress-bar" style={{ scaleX }} />
       </div>
     </header>
   );

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
 
 type MatrixGroup = "all" | "design" | "tech" | "delivery";
@@ -162,13 +161,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                 className={`matrix-tab${active ? " is-active" : ""}`}
                 onClick={() => setGroup(tab.id)}
               >
-                {active && (
-                  <motion.span
-                    layoutId="matrix-tab-pill"
-                    className="matrix-tab-bg"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  />
-                )}
+                {active && <span className="matrix-tab-bg" aria-hidden="true" />}
                 <span className="matrix-tab-label">
                   {tab.label}
                   <em className="matrix-tab-count">{tab.count}</em>

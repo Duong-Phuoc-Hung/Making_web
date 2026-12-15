@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -110,13 +110,7 @@ export function LiveConceptStudio() {
                   aria-pressed={active}
                   onClick={() => setCategory(cat.id)}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="gallery-tab-bg"
-                      className="gallery-tab-bg"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
+                  {active && <span className="gallery-tab-bg" aria-hidden="true" />}
                   <span className="gallery-tab-label">
                     {cat.label} <em>{cat.count}</em>
                   </span>
@@ -150,7 +144,7 @@ export function LiveConceptStudio() {
 
         {/* On-Demand Live Device Preview Drawer */}
         {previewConcept && (
-          <motion.div
+          <m.div
             ref={previewRef}
             className="preview-drawer"
             aria-label={`Xem thử giao diện ${previewConcept.name}`}
@@ -229,7 +223,7 @@ export function LiveConceptStudio() {
                 />
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
 
         {/* Asymmetric Editorial Gallery Grid */}
@@ -255,7 +249,7 @@ export function LiveConceptStudio() {
               const meta = CONCEPT_META[item.id] ?? { domain: `${item.id}.vn`, budget: "Từ 9,9 tr" };
               const numLabel = String(idx + 1).padStart(2, "0");
               return (
-                <motion.article
+                <m.article
                   key={item.id}
                   className={`concept-card${isLead ? " concept-card--lead" : ""}${isPreviewing ? " is-active" : ""}`}
                   initial={{ opacity: 0, y: 18 }}
@@ -270,13 +264,19 @@ export function LiveConceptStudio() {
                     className="concept-card-media"
                     aria-label={`Mở trang mẫu ${item.name}`}
                   >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      className={item.imageTop ? "img-top" : undefined}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcSet={item.image.replace(/\.jpg$/, ".webp")}
+                      />
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className={item.imageTop ? "img-top" : undefined}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <span className="card-index-chip">{numLabel}</span>
                     <span className="card-hover-domain">{meta.domain} ↗</span>
                   </a>
@@ -311,7 +311,7 @@ export function LiveConceptStudio() {
                       </button>
                     </div>
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
           </div>

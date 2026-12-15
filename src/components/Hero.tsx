@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 
@@ -66,7 +66,7 @@ export function Hero() {
       <div className="container">
         {/* Top Architectural Masthead */}
         <div className="hero-masthead">
-          <motion.div
+          <m.div
             className="hero-headline-col"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,9 +80,9 @@ export function Hero() {
               Thiết kế website{" "}
               <span className="hero-title-em">tạo vị thế</span> cho doanh nghiệp.
             </h1>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             className="hero-manifesto-col"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -104,11 +104,11 @@ export function Hero() {
                 Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Full-Width Interactive Obsidian Showcase Theater */}
-        <motion.div
+        <m.div
           className="hero-theater"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -125,23 +125,35 @@ export function Hero() {
             aria-label={`Mở trang mẫu ${current.name}`}
           >
             <AnimatePresence mode="wait">
-              <motion.img
+              <m.picture
                 key={current.id}
-                src={current.image}
-                srcSet={
-                  current.id === "resort"
-                    ? "/images/resort-villa-sm.jpg 640w, /images/resort-villa.jpg 1200w"
-                    : undefined
-                }
-                sizes={current.id === "resort" ? "(max-width: 768px) 100vw, 66vw" : undefined}
-                alt={`Giao diện mẫu ${current.name}`}
-                fetchPriority="high"
-                decoding="async"
                 initial={{ opacity: 0.2, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.2 }}
                 transition={{ duration: 0.5, ease: EASE }}
-              />
+              >
+                <source
+                  type="image/webp"
+                  srcSet={
+                    current.id === "resort"
+                      ? "/images/resort-villa-sm.webp 640w, /images/resort-villa.webp 1200w"
+                      : current.image.replace(/\.jpg$/, ".webp")
+                  }
+                  sizes={current.id === "resort" ? "(max-width: 768px) 100vw, 66vw" : undefined}
+                />
+                <img
+                  src={current.image}
+                  srcSet={
+                    current.id === "resort"
+                      ? "/images/resort-villa-sm.jpg 640w, /images/resort-villa.jpg 1200w"
+                      : undefined
+                  }
+                  sizes={current.id === "resort" ? "(max-width: 768px) 100vw, 66vw" : undefined}
+                  alt={`Giao diện mẫu ${current.name}`}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </m.picture>
             </AnimatePresence>
             <div className="theater-scrim" />
             <div className="theater-top-bar">
@@ -191,7 +203,7 @@ export function Hero() {
               <span>Duyệt giao diện trực tiếp trước khi lập trình</span>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Flush 4-Column Swiss Proof Ledger */}
         <dl className="hero-ledger" id="nang-luc">
