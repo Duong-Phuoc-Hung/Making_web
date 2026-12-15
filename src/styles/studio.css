@@ -129,9 +129,9 @@
   --ink-muted: #5c5c66;
   --line: rgba(14, 14, 16, 0.13);
   --line-strong: rgba(14, 14, 16, 0.24);
-  --accent: #c23b19;
-  --accent-hover: #a63012;
-  --accent-soft: rgba(194, 59, 25, 0.1);
+  --accent: #b53515;
+  --accent-hover: #992a0e;
+  --accent-soft: rgba(181, 53, 21, 0.1);
   --emerald: #047857;
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -855,7 +855,7 @@ h3 {
 .gallery-tab-label em {
   font-style: normal;
   font-size: 0.72rem;
-  opacity: 0.75;
+  opacity: 0.95;
 }
 
 .gallery-tab.is-active {
@@ -873,7 +873,7 @@ h3 {
   left: 13px;
   top: 50%;
   transform: translateY(-50%);
-  color: #7c7c88;
+  color: #a4a4b0;
   pointer-events: none;
 }
 
@@ -889,7 +889,7 @@ h3 {
 }
 
 .gallery-search-input::placeholder {
-  color: #7c7c88;
+  color: #a4a4b0;
 }
 
 .gallery-search-input::-webkit-search-cancel-button {

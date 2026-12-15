@@ -128,6 +128,12 @@ export function Hero() {
               <motion.img
                 key={current.id}
                 src={current.image}
+                srcSet={
+                  current.id === "resort"
+                    ? "/images/resort-villa-sm.jpg 640w, /images/resort-villa.jpg 1200w"
+                    : undefined
+                }
+                sizes={current.id === "resort" ? "(max-width: 768px) 100vw, 66vw" : undefined}
                 alt={`Giao diện mẫu ${current.name}`}
                 fetchPriority="high"
                 decoding="async"
