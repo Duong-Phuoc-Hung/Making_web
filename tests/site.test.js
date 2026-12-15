@@ -170,3 +170,34 @@ test("remaining helper scripts in public/ pass node --check", () => {
     assert.equal(result.status, 0, result.stderr || `${relativePath} should pass node --check`);
   }
 });
+
+test("technical SEO, OpenGraph, JSON-LD, sitemap.xml, robots.txt and webmanifest are valid and factual", () => {
+  const rootHtml = readFile(projectRoot, "index.html");
+  assert.match(rootHtml, /<link rel="canonical" href="https:\/\/mo-web-studio-five\.vercel\.app\/">/);
+  assert.match(rootHtml, /<meta property="og:image" content="https:\/\/mo-web-studio-five\.vercel\.app\/images\/[^"]+\.jpg">/);
+  assert.match(rootHtml, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(rootHtml, /<link rel="manifest" href="\/site\.webmanifest">/);
+  assert.match(rootHtml, /<noscript>/);
+
+  const ldMatch = rootHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "index.html should contain JSON-LD structured data");
+  const ldJson = JSON.parse(ldMatch[1]);
+  assert.equal(ldJson["@context"], "https://schema.org");
+  assert.ok(Array.isArray(ldJson["@graph"]) && ldJson["@graph"].length >= 3);
+  const types = ldJson["@graph"].map((node) => node["@type"]);
+  assert.ok(types.includes("ProfessionalService"));
+  assert.ok(types.includes("WebSite"));
+  assert.ok(types.includes("FAQPage"));
+  assert.doesNotMatch(ldMatch[1], /AggregateRating/i, "must not fabricate fake AggregateRating schema");
+
+  const robots = readFile(publicRoot, "robots.txt");
+  assert.match(robots, /Sitemap:\s*https:\/\/mo-web-studio-five\.vercel\.app\/sitemap\.xml/);
+
+  const sitemap = readFile(publicRoot, "sitemap.xml");
+  assert.match(sitemap, /<loc>https:\/\/mo-web-studio-five\.vercel\.app\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/mo-web-studio-five\.vercel\.app\/demos\/resort\.html<\/loc>/);
+
+  const manifest = JSON.parse(readFile(publicRoot, "site.webmanifest"));
+  assert.equal(manifest.lang, "vi");
+  assert.equal(manifest.start_url, "/");
+});

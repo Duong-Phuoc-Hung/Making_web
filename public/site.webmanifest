@@ -1,0 +1,17 @@
+{
+  "name": "Mở Web Studio — Thiết kế website chuẩn quốc tế",
+  "short_name": "Mở Web Studio",
+  "description": "Thiết kế và phát triển website doanh nghiệp chuẩn quốc tế, báo giá minh bạch và bàn giao 100% mã nguồn.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
