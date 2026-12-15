@@ -33,11 +33,13 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function App() {
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
+  const [hoveredPlanId, setHoveredPlanId] = useState<string | null>(null);
   const [appliedBrief, setAppliedBrief] = useState<string>("");
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
   const [phoneCopyStatus, setPhoneCopyStatus] = useState<string>("");
   const [briefCopyStatus, setBriefCopyStatus] = useState<string>("");
 
+  const activePricingId = hoveredPlanId ?? selectedPlanId;
   const specializedServices = SERVICES.slice(3);
 
   const handleCopyPhone = async () => {
@@ -93,13 +95,19 @@ export function App() {
               </p>
             </div>
 
-            <div className="pricing-ledger">
+            <div
+              className="pricing-ledger"
+              onMouseLeave={() => setHoveredPlanId(null)}
+            >
               {PRICING_TIERS.map((tier, idx) => {
+                const isSpotlight = activePricingId === tier.id;
                 const isSelected = selectedPlanId === tier.id;
                 return (
                   <motion.article
                     key={tier.id}
-                    className={`pricing-col${tier.featured ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
+                    className={`pricing-col${isSpotlight ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
+                    onMouseEnter={() => setHoveredPlanId(tier.id)}
+                    onFocus={() => setHoveredPlanId(tier.id)}
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
@@ -129,7 +137,7 @@ export function App() {
 
                     <a
                       href="#tro-ly-du-an"
-                      className={`btn ${tier.featured ? "btn-accent" : "btn-outline-ink"} pricing-cta`}
+                      className={`btn ${isSpotlight ? "btn-accent" : "btn-outline-ink"} pricing-cta`}
                       onClick={() => setSelectedPlanId(tier.id)}
                     >
                       Chọn gói &amp; dự trù <ArrowRight size={14} />

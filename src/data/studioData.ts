@@ -286,21 +286,28 @@ export const WIZARD_INDUSTRIES = [
   "Nhà hàng & Cà phê",
   "Nghỉ dưỡng & Resort",
   "Công nghệ & SaaS / AI",
-  "Dịch vụ & Doanh nghiệp"
+  "Dịch vụ & Doanh nghiệp",
+  "Y tế, Spa & Giáo dục",
+  "Ngành nghề khác (tự nhập)"
 ] as const;
 
 export const WIZARD_STYLES = [
   { id: "dark-pro", name: "Dark Editorial Apple Pro", desc: "Nền đen carbon sang trọng, chữ lớn, ảnh rực nét" },
   { id: "light-swiss", name: "Sáng tối giản Stripe / Swiss", desc: "Nền sáng thoáng, cấu trúc rõ ràng, dễ đọc" },
   { id: "warm-luxury", name: "Warm Luxury Lookbook", desc: "Tông kem ấm, vàng champagne, tinh tế như tạp chí" },
-  { id: "bold-contrast", name: "Tương phản Editorial", desc: "Kết hợp xen kẽ nền sáng & đảo tối nổi bật" }
+  { id: "bold-contrast", name: "Tương phản Editorial", desc: "Kết hợp xen kẽ nền sáng & đảo tối nổi bật" },
+  { id: "brand-guide", name: "Theo bộ nhận diện sẵn có", desc: "Bám sát logo, bảng màu và tài liệu thương hiệu của bạn" }
 ] as const;
 
 export const WIZARD_ADDONS: readonly AddonItem[] = [
   { id: "bilingual", name: "Song ngữ Việt / Anh", desc: "Chuyển ngôn ngữ mượt cho khách quốc tế", price: 2.0, days: 3 },
   { id: "seo-speed", name: "SEO & tốc độ nâng cao", desc: "Tối ưu Core Web Vitals & dữ liệu cấu trúc", price: 1.5, days: 2 },
-  { id: "copywriting", name: "Hỗ trợ biên tập nội dung", desc: "Tổ chức lại thông điệp bán hàng mạch lạc", price: 1.5, days: 2 },
-  { id: "booking-pay", name: "Đặt lịch / tích hợp thanh toán", desc: "Kết nối lịch hẹn hoặc cổng thanh toán theo nghiệp vụ", price: 3.0, days: 4 }
+  { id: "copywriting", name: "Biên tập nội dung & ảnh", desc: "Tổ chức lại thông điệp bán hàng mạch lạc", price: 1.5, days: 2 },
+  { id: "booking-pay", name: "Đặt lịch / Thanh toán", desc: "Kết nối lịch hẹn hoặc cổng thanh toán trực tuyến", price: 3.0, days: 4 },
+  { id: "cms-blog", name: "Blog / Tự quản trị CMS", desc: "Tự đăng bài viết, tin tức & cập nhật sản phẩm", price: 2.0, days: 3 },
+  { id: "chat-crm", name: "Chat Zalo / CRM & Analytics", desc: "Gắn nút chat trực tiếp, đo lường chuyển đổi GA4", price: 1.0, days: 1 },
+  { id: "domain-mail", name: "Cấu hình Domain & Email DN", desc: "Trỏ tên miền, SSL và email theo tên miền riêng", price: 1.5, days: 1 },
+  { id: "care-12m", name: "Bảo trì & nâng cấp 12 tháng", desc: "Sao lưu định kỳ, cập nhật kỹ thuật ưu tiên 1-1", price: 2.5, days: 0 }
 ];
 
 export const PROCESS_STEPS: readonly ProcessStep[] = [

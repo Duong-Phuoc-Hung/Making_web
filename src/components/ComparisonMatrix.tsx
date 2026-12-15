@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
 
 type MatrixGroup = "all" | "design" | "tech" | "delivery";
+type PlanCol = "landing" | "business" | "commerce";
 
 interface MatrixRow {
   readonly group: Exclude<MatrixGroup, "all">;
@@ -103,10 +104,16 @@ const MATRIX_TABS: readonly { id: MatrixGroup; label: string; count: number }[] 
   { id: "delivery", label: "Vận hành & Bàn giao", count: MATRIX_ROWS.filter((r) => r.group === "delivery").length }
 ];
 
-function renderVal(val: string | boolean, featured = false) {
+const COLUMNS: readonly { id: PlanCol; name: string; price: string; recommended?: boolean }[] = [
+  { id: "landing", name: "Landing page", price: "Từ 5,9 triệu" },
+  { id: "business", name: "Website doanh nghiệp", price: "Từ 9,9 triệu", recommended: true },
+  { id: "commerce", name: "Website bán hàng", price: "Từ 18,9 triệu" }
+];
+
+function renderVal(val: string | boolean, spotlight = false) {
   if (val === true) {
     return (
-      <span className={`cmp-check-pill${featured ? " is-featured" : ""}`} aria-label="Bao gồm">
+      <span className={`cmp-check-pill${spotlight ? " is-featured" : ""}`} aria-label="Bao gồm">
         <Check size={14} strokeWidth={2.6} />
       </span>
     );
@@ -118,7 +125,7 @@ function renderVal(val: string | boolean, featured = false) {
       </span>
     );
   }
-  return <span className={`cmp-text${featured ? " is-featured" : ""}`}>{val}</span>;
+  return <span className={`cmp-text${spotlight ? " is-featured" : ""}`}>{val}</span>;
 }
 
 interface ComparisonMatrixProps {
@@ -128,14 +135,19 @@ interface ComparisonMatrixProps {
 
 export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonMatrixProps) {
   const [group, setGroup] = useState<MatrixGroup>("all");
+  const [hoveredCol, setHoveredCol] = useState<PlanCol | null>(null);
   const rows = group === "all" ? MATRIX_ROWS : MATRIX_ROWS.filter((r) => r.group === group);
+
+  const activeCol: PlanCol =
+    hoveredCol ??
+    (selectedPlanId === "landing" || selectedPlanId === "commerce" ? selectedPlanId : "business");
 
   return (
     <div className="comparison-wrap" aria-label="Bảng đối chiếu chi tiết các hạng mục giữa 3 gói">
       <div className="comparison-head-bar">
         <div>
           <h3>Đối chiếu chi tiết thiết kế, hiệu ứng &amp; kỹ thuật</h3>
-          <p>Minh bạch từng hạng mục bàn giao để doanh nghiệp dễ dàng chọn đúng gói phù hợp.</p>
+          <p>Di chuột vào bất kỳ cột gói nào để làm nổi bật toàn bộ quyền lợi bàn giao tương ứng.</p>
         </div>
 
         <div className="matrix-tabs" role="tablist" aria-label="Lọc nhóm tiêu chí so sánh">
@@ -167,24 +179,26 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
         </div>
       </div>
 
-      <div className="comparison-scroll">
+      <div className="comparison-scroll" onMouseLeave={() => setHoveredCol(null)}>
         <table className="comparison-table">
           <thead>
             <tr>
               <th scope="col">Hạng mục triển khai</th>
-              <th scope="col" className={selectedPlanId === "landing" ? "is-col-selected" : undefined}>
-                <span className="cmp-col-name">Landing page</span>
-                <small>Từ 5,9 triệu</small>
-              </th>
-              <th scope="col" className="is-col-featured">
-                <span className="cmp-rec-badge">Khuyên dùng</span>
-                <span className="cmp-col-name">Website doanh nghiệp</span>
-                <small>Từ 9,9 triệu</small>
-              </th>
-              <th scope="col" className={selectedPlanId === "commerce" ? "is-col-selected" : undefined}>
-                <span className="cmp-col-name">Website bán hàng</span>
-                <small>Từ 18,9 triệu</small>
-              </th>
+              {COLUMNS.map((col) => {
+                const isSpotlight = activeCol === col.id;
+                return (
+                  <th
+                    key={col.id}
+                    scope="col"
+                    className={isSpotlight ? "is-col-featured" : undefined}
+                    onMouseEnter={() => setHoveredCol(col.id)}
+                  >
+                    {col.recommended && <span className="cmp-rec-badge">Khuyên dùng</span>}
+                    <span className="cmp-col-name">{col.name}</span>
+                    <small>{col.price}</small>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -194,9 +208,18 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   <strong className="cmp-row-title">{row.label}</strong>
                   <span className="cmp-row-detail">{row.detail}</span>
                 </th>
-                <td>{renderVal(row.landing)}</td>
-                <td className="is-col-featured">{renderVal(row.business, true)}</td>
-                <td>{renderVal(row.commerce)}</td>
+                {COLUMNS.map((col) => {
+                  const isSpotlight = activeCol === col.id;
+                  return (
+                    <td
+                      key={col.id}
+                      className={isSpotlight ? "is-col-featured" : undefined}
+                      onMouseEnter={() => setHoveredCol(col.id)}
+                    >
+                      {renderVal(row[col.id], isSpotlight)}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -207,33 +230,24 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   <ShieldCheck size={15} /> Không phát sinh ẩn · Bàn giao 100% mã nguồn
                 </span>
               </th>
-              <td>
-                <a
-                  href="#tro-ly-du-an"
-                  className="cmp-pick-link"
-                  onClick={() => onSelectPlanId("landing")}
-                >
-                  Ước tính <ArrowRight size={13} />
-                </a>
-              </td>
-              <td className="is-col-featured">
-                <a
-                  href="#tro-ly-du-an"
-                  className="cmp-pick-link cmp-pick-link--primary"
-                  onClick={() => onSelectPlanId("business")}
-                >
-                  Chọn gói này <ArrowRight size={13} />
-                </a>
-              </td>
-              <td>
-                <a
-                  href="#tro-ly-du-an"
-                  className="cmp-pick-link"
-                  onClick={() => onSelectPlanId("commerce")}
-                >
-                  Ước tính <ArrowRight size={13} />
-                </a>
-              </td>
+              {COLUMNS.map((col) => {
+                const isSpotlight = activeCol === col.id;
+                return (
+                  <td
+                    key={col.id}
+                    className={isSpotlight ? "is-col-featured" : undefined}
+                    onMouseEnter={() => setHoveredCol(col.id)}
+                  >
+                    <a
+                      href="#tro-ly-du-an"
+                      className={`cmp-pick-link${isSpotlight ? " cmp-pick-link--primary" : ""}`}
+                      onClick={() => onSelectPlanId(col.id)}
+                    >
+                      {isSpotlight ? "Chọn gói này" : "Ước tính"} <ArrowRight size={13} />
+                    </a>
+                  </td>
+                );
+              })}
             </tr>
           </tfoot>
         </table>

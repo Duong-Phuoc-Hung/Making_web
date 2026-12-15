@@ -10,12 +10,18 @@ import {
   Copy,
   FilePenLine,
   Gauge,
+  Globe,
   Languages,
   MessageCircle,
+  MessagesSquare,
   Minus,
+  Newspaper,
   Plus,
   RotateCcw,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  Zap
 } from "lucide-react";
 import {
   PRICING_TIERS,
@@ -31,8 +37,22 @@ interface ProjectBriefWizardProps {
   readonly onApplyBrief: (summary: string) => void;
 }
 
+type MotionTierId = "basic" | "interactive" | "cinematic";
+type SpeedTierId = "standard" | "rush";
+
 const EXTRA_PAGE_PRICE = 0.8;
-const SLIDER_TICKS = [0, 2, 4, 6, 8, 10] as const;
+const MAX_EXTRA_PAGES = 15;
+
+const MOTION_TIERS: readonly { id: MotionTierId; label: string; sub: string; price: number; days: number }[] = [
+  { id: "basic", label: "Cơ bản", sub: "Theo gói", price: 0, days: 0 },
+  { id: "interactive", label: "Mượt 60fps", sub: "+1,5 tr", price: 1.5, days: 2 },
+  { id: "cinematic", label: "3D / Cao cấp", sub: "+3,5 tr", price: 3.5, days: 4 }
+];
+
+const SPEED_TIERS: readonly { id: SpeedTierId; label: string; sub: string; multiplier: number; factor: number }[] = [
+  { id: "standard", label: "Tiêu chuẩn", sub: "Tối ưu chi phí", multiplier: 1, factor: 1 },
+  { id: "rush", label: "Ưu tiên gấp", sub: "-30% ngày · +20%", multiplier: 1.2, factor: 0.7 }
+];
 
 function formatMillions(val: number): string {
   return val.toFixed(1).replace(".", ",");
@@ -41,13 +61,21 @@ function formatMillions(val: number): string {
 function renderAddonIcon(id: string) {
   switch (id) {
     case "bilingual":
-      return <Languages size={16} />;
-    case "seo":
-      return <Gauge size={16} />;
-    case "copy":
-      return <FilePenLine size={16} />;
+      return <Languages size={15} />;
+    case "seo-speed":
+      return <Gauge size={15} />;
+    case "copywriting":
+      return <FilePenLine size={15} />;
+    case "booking-pay":
+      return <CalendarCheck2 size={15} />;
+    case "cms-blog":
+      return <Newspaper size={15} />;
+    case "chat-crm":
+      return <MessagesSquare size={15} />;
+    case "domain-mail":
+      return <Globe size={15} />;
     default:
-      return <CalendarCheck2 size={16} />;
+      return <Wrench size={15} />;
   }
 }
 
@@ -57,27 +85,50 @@ export function ProjectBriefWizard({
   onApplyBrief
 }: ProjectBriefWizardProps) {
   const [industry, setIndustry] = useState<string>(WIZARD_INDUSTRIES[0]);
+  const [customIndustry, setCustomIndustry] = useState<string>("");
   const [styleId, setStyleId] = useState<string>(WIZARD_STYLES[0].id);
   const [extraPages, setExtraPages] = useState<number>(0);
+  const [motionId, setMotionId] = useState<MotionTierId>("basic");
+  const [speedId, setSpeedId] = useState<SpeedTierId>("standard");
   const [addonIds, setAddonIds] = useState<string[]>([]);
+  const [customNote, setCustomNote] = useState<string>("");
   const [copyStatus, setCopyStatus] = useState("");
 
   const activeTier = PRICING_TIERS.find((t) => t.id === selectedPlanId) ?? PRICING_TIERS[1];
   const activeStyle = WIZARD_STYLES.find((s) => s.id === styleId) ?? WIZARD_STYLES[0];
+  const activeMotion = MOTION_TIERS.find((m) => m.id === motionId) ?? MOTION_TIERS[0];
+  const activeSpeed = SPEED_TIERS.find((s) => s.id === speedId) ?? SPEED_TIERS[0];
   const activeAddons = WIZARD_ADDONS.filter((a) => addonIds.includes(a.id));
+
+  const resolvedIndustry =
+    industry.includes("khác") && customIndustry.trim()
+      ? customIndustry.trim()
+      : industry;
 
   const extraPagesCost = Number((extraPages * EXTRA_PAGE_PRICE).toFixed(1));
   const addonsCost = activeAddons.reduce((sum, a) => sum + a.price, 0);
-  const totalMillions = Number((activeTier.price + extraPagesCost + addonsCost).toFixed(1));
+  const subtotal = Number((activeTier.price + extraPagesCost + activeMotion.price + addonsCost).toFixed(1));
+  const rushFee = activeSpeed.id === "rush" ? Number((subtotal * 0.2).toFixed(1)) : 0;
+  const totalMillions = Number((subtotal + rushFee).toFixed(1));
   const depositMillions = Number((totalMillions * 0.5).toFixed(1));
   const balanceMillions = Number((totalMillions - depositMillions).toFixed(1));
 
-  const extraDays = activeAddons.reduce((sum, a) => sum + a.days, 0) + Math.ceil(extraPages / 2);
-  const minDays = activeTier.daysMin + extraDays;
-  const maxDays = activeTier.daysMax + extraDays;
+  const extraDays =
+    activeAddons.reduce((sum, a) => sum + a.days, 0) +
+    activeMotion.days +
+    Math.ceil(extraPages / 2);
+  const minDays = Math.max(3, Math.round((activeTier.daysMin + extraDays) * activeSpeed.factor));
+  const maxDays = Math.max(minDays + 2, Math.round((activeTier.daysMax + extraDays) * activeSpeed.factor));
 
-  const hasCustomizations = extraPages > 0 || addonIds.length > 0;
-  const sliderPct = `${(extraPages / 10) * 100}%`;
+  const hasCustomizations =
+    extraPages > 0 ||
+    motionId !== "basic" ||
+    speedId !== "standard" ||
+    addonIds.length > 0 ||
+    customNote.trim().length > 0 ||
+    customIndustry.trim().length > 0;
+
+  const sliderPct = `${(extraPages / MAX_EXTRA_PAGES) * 100}%`;
 
   const toggleAddon = (id: string) => {
     setAddonIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -86,16 +137,23 @@ export function ProjectBriefWizard({
 
   const resetConfig = () => {
     setExtraPages(0);
+    setMotionId("basic");
+    setSpeedId("standard");
     setAddonIds([]);
+    setCustomIndustry("");
+    setCustomNote("");
     setCopyStatus("");
   };
 
   const buildBriefText = () => {
     const extras: string[] = [];
     if (extraPages > 0) extras.push(`+${extraPages} trang phụ`);
+    if (activeMotion.price > 0) extras.push(`Hiệu ứng ${activeMotion.label}`);
+    if (activeSpeed.id === "rush") extras.push("Triển khai gấp (-30% thời gian)");
     for (const a of activeAddons) extras.push(a.name);
-    const extrasText = extras.length > 0 ? extras.join(", ") : "Gói tiêu chuẩn";
-    return `Mở Web Studio — Yêu cầu báo giá: Ngành ${industry} | Phong cách: ${activeStyle.name} | Gói: ${activeTier.name} (${extrasText}) | Ước tính: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày làm việc.`;
+    const extrasText = extras.length > 0 ? extras.join(", ") : "Cấu hình tiêu chuẩn";
+    const notePart = customNote.trim() ? ` | Ghi chú riêng: ${customNote.trim()}` : "";
+    return `Mở Web Studio — Dự trù tùy chỉnh: Ngành ${resolvedIndustry} | Phong cách: ${activeStyle.name} | Gói: ${activeTier.name} (${extrasText})${notePart} | Ước tính: ${formatMillions(totalMillions)} triệu đồng · ${minDays}–${maxDays} ngày.`;
   };
 
   const copySummary = async (): Promise<boolean> => {
@@ -115,8 +173,8 @@ export function ProjectBriefWizard({
     const ok = await copySummary();
     setCopyStatus(
       ok
-        ? "Đã sao chép bảng ước tính — bạn có thể dán thẳng vào Zalo."
-        : "Trình duyệt chưa cấp quyền sao chép — vui lòng nhấn Gửi qua liên hệ."
+        ? "Đã sao chép bảng dự trù — dán trực tiếp vào Zalo để trao đổi."
+        : "Trình duyệt chưa cấp quyền sao chép — nhấn Gửi qua liên hệ."
     );
   };
 
@@ -125,7 +183,7 @@ export function ProjectBriefWizard({
     onApplyBrief(buildBriefText());
     setCopyStatus(
       ok
-        ? "Đã sao chép nội dung & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
+        ? "Đã sao chép & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
         : "Đã mở Zalo — bạn có thể lấy nội dung ở phần Liên hệ bên dưới."
     );
     window.open(STUDIO_CONTACT.zaloUrl, "_blank", "noopener,noreferrer");
@@ -137,28 +195,29 @@ export function ProjectBriefWizard({
         <div className="section-head">
           <div>
             <p className="section-kicker">03 / Ước tính chi phí</p>
-            <h2 id="wizard-title">Tính nhanh ngân sách &amp; thời gian triển khai.</h2>
+            <h2 id="wizard-title">Tùy biến trọn bộ nhu cầu &amp; tính ngân sách tức thì.</h2>
           </div>
           <p className="section-intro">
-            Chọn gói nền tảng, số trang mở rộng và tính năng cần có — bảng tổng hợp bên phải tự cập nhật chi phí trọn gói, mức đặt cọc và thời gian hoàn thiện ngay lập tức.
+            Tự do chọn gói nền tảng, quy mô trang, mức hiệu ứng, tiến độ gấp, 8 tính năng mở rộng và ghi chú yêu cầu riêng — phiếu dự trù bên phải tự cập nhật từng hạng mục ngay lập tức.
           </p>
         </div>
 
         <div className="est-layout">
-          {/* Left Compact & Complete Configurator */}
-          <div className="est-panel">
-            {/* Step 1: Package Selection */}
+          {/* Left Ultra-Compact Full-Customization Configurator */}
+          <div className="est-panel est-panel--compact">
+            {/* Row 1: Package + Inline Extra Pages */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">1</span> Gói nền tảng
+                  <span className="est-step-badge">01</span> Gói nền tảng &amp; quy mô trang
                 </h3>
                 {hasCustomizations && (
                   <button type="button" className="btn-text-reset" onClick={resetConfig}>
-                    <RotateCcw size={13} /> Đặt lại mặc định
+                    <RotateCcw size={12} /> Đặt lại
                   </button>
                 )}
               </div>
+
               <div className="est-tier-grid">
                 {PRICING_TIERS.map((tier) => {
                   const active = tier.id === activeTier.id;
@@ -173,24 +232,69 @@ export function ProjectBriefWizard({
                       <div className="est-tier-top">
                         <strong>{tier.name}</strong>
                         <span className="tier-radio" aria-hidden="true">
-                          {active && <Check size={11} strokeWidth={2.8} />}
+                          {active && <Check size={10} strokeWidth={3} />}
                         </span>
                       </div>
-                      <span className="est-tier-sub">{tier.daysMin}–{tier.daysMax} ngày</span>
-                      <span className="est-tier-price">{tier.priceDisplay} triệu</span>
+                      <div className="est-tier-bottom">
+                        <span className="est-tier-price">{tier.priceDisplay} tr</span>
+                        <span className="est-tier-sub">{tier.daysMin}–{tier.daysMax} ngày</span>
+                      </div>
                     </button>
                   );
                 })}
               </div>
+
+              <div className="est-inline-slider">
+                <div className="est-slider-head">
+                  <span>Thêm trang nội dung phụ (+0,8 tr / trang)</span>
+                  <strong className={`est-slider-badge${extraPages > 0 ? " is-active" : ""}`}>
+                    {extraPages === 0
+                      ? "Theo gói chuẩn"
+                      : `+${extraPages} trang (+${formatMillions(extraPagesCost)} tr)`}
+                  </strong>
+                </div>
+                <div className="est-slider-row">
+                  <button
+                    type="button"
+                    className="est-step-btn"
+                    aria-label="Giảm số trang phụ"
+                    disabled={extraPages === 0}
+                    onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
+                  >
+                    <Minus size={13} />
+                  </button>
+                  <input
+                    type="range"
+                    min={0}
+                    max={MAX_EXTRA_PAGES}
+                    step={1}
+                    value={extraPages}
+                    onChange={(event) => setExtraPages(Number(event.target.value))}
+                    className="est-range"
+                    style={{ "--slider-pct": sliderPct } as CSSProperties}
+                    aria-label="Chọn số trang nội dung phụ"
+                  />
+                  <button
+                    type="button"
+                    className="est-step-btn"
+                    aria-label="Tăng số trang phụ"
+                    disabled={extraPages >= MAX_EXTRA_PAGES}
+                    onClick={() => setExtraPages((p) => Math.min(MAX_EXTRA_PAGES, p + 1))}
+                  >
+                    <Plus size={13} />
+                  </button>
+                </div>
+              </div>
             </div>
 
-            {/* Step 2: Custom Styled Selects + Tactile Range Slider with Scale */}
+            {/* Row 2: Industry, Style, Motion Level & Delivery Speed */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">2</span> Ngành nghề, phong cách &amp; quy mô trang
+                  <span className="est-step-badge">02</span> Ngành nghề, phong cách, hiệu ứng &amp; tiến độ
                 </h3>
               </div>
+
               <div className="est-fields-grid">
                 <label className="est-field">
                   <span>Lĩnh vực hoạt động</span>
@@ -206,7 +310,7 @@ export function ProjectBriefWizard({
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={15} className="est-select-caret" aria-hidden="true" />
+                    <ChevronDown size={14} className="est-select-caret" aria-hidden="true" />
                   </div>
                 </label>
 
@@ -224,103 +328,122 @@ export function ProjectBriefWizard({
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={15} className="est-select-caret" aria-hidden="true" />
+                    <ChevronDown size={14} className="est-select-caret" aria-hidden="true" />
                   </div>
                 </label>
 
-                <div className="est-field est-field--stepper">
-                  <div className="est-slider-head">
-                    <span>Thêm trang nội dung phụ (+0,8 tr / trang)</span>
-                    <strong className={`est-slider-badge${extraPages > 0 ? " is-active" : ""}`}>
-                      {extraPages === 0 ? "Theo gói chuẩn" : `+${extraPages} trang (+${formatMillions(extraPagesCost)} tr)`}
-                    </strong>
+                {industry.includes("khác") && (
+                  <label className="est-field est-field--full">
+                    <span>Nhập tên ngành nghề của bạn</span>
+                    <input
+                      type="text"
+                      value={customIndustry}
+                      onChange={(event) => setCustomIndustry(event.target.value)}
+                      placeholder="Ví dụ: Sản xuất cơ khí, Bất động sản nghỉ dưỡng, Nha khoa..."
+                      className="est-text-input"
+                      maxLength={80}
+                    />
+                  </label>
+                )}
+
+                <div className="est-field">
+                  <span className="est-field-label-icon">
+                    <Sparkles size={12} /> Mức độ hiệu ứng &amp; chuyển động
+                  </span>
+                  <div className="est-seg-group" role="group" aria-label="Chọn mức độ hiệu ứng">
+                    {MOTION_TIERS.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`est-seg-btn${motionId === m.id ? " is-active" : ""}`}
+                        aria-pressed={motionId === m.id}
+                        onClick={() => setMotionId(m.id)}
+                      >
+                        <strong>{m.label}</strong>
+                        <span>{m.sub}</span>
+                      </button>
+                    ))}
                   </div>
-                  <div className="est-slider-box">
-                    <div className="est-slider-row">
+                </div>
+
+                <div className="est-field">
+                  <span className="est-field-label-icon">
+                    <Zap size={12} /> Tốc độ bàn giao
+                  </span>
+                  <div className="est-seg-group est-seg-group--2" role="group" aria-label="Chọn tốc độ bàn giao">
+                    {SPEED_TIERS.map((s) => (
                       <button
+                        key={s.id}
                         type="button"
-                        className="est-step-btn"
-                        aria-label="Giảm số trang phụ"
-                        disabled={extraPages === 0}
-                        onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
+                        className={`est-seg-btn${speedId === s.id ? " is-active" : ""}`}
+                        aria-pressed={speedId === s.id}
+                        onClick={() => setSpeedId(s.id)}
                       >
-                        <Minus size={14} />
+                        <strong>{s.label}</strong>
+                        <span>{s.sub}</span>
                       </button>
-                      <input
-                        type="range"
-                        min={0}
-                        max={10}
-                        step={1}
-                        value={extraPages}
-                        onChange={(event) => setExtraPages(Number(event.target.value))}
-                        className="est-range"
-                        style={{ "--slider-pct": sliderPct } as CSSProperties}
-                        aria-label="Chọn số trang nội dung phụ"
-                      />
-                      <button
-                        type="button"
-                        className="est-step-btn"
-                        aria-label="Tăng số trang phụ"
-                        disabled={extraPages >= 10}
-                        onClick={() => setExtraPages((p) => Math.min(10, p + 1))}
-                      >
-                        <Plus size={14} />
-                      </button>
-                    </div>
-                    <div className="est-slider-ticks" aria-hidden="true">
-                      {SLIDER_TICKS.map((tick) => (
-                        <span key={tick} className={extraPages === tick ? "is-current" : undefined}>
-                          {tick === 10 ? "10 trang" : tick}
-                        </span>
-                      ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Step 3: Optional Feature Add-ons with Distinct Icons */}
+            {/* Row 3: 8 Compact Modular Add-ons + Custom Requirement Input */}
             <div className="est-section">
               <div className="est-section-head">
                 <h3>
-                  <span className="est-step-badge">3</span> Tính năng mở rộng (tùy chọn)
+                  <span className="est-step-badge">03</span> Tính năng mở rộng &amp; yêu cầu riêng
                 </h3>
+                <span className="est-selected-count">
+                  {addonIds.length > 0 ? `Đã chọn ${addonIds.length} tính năng` : "Tùy chọn linh hoạt"}
+                </span>
               </div>
-              <div className="addon-grid">
+
+              <div className="addon-grid addon-grid--compact">
                 {WIZARD_ADDONS.map((addon) => {
                   const active = addonIds.includes(addon.id);
                   return (
                     <button
                       key={addon.id}
                       type="button"
-                      className={`addon-row${active ? " is-active" : ""}`}
+                      className={`addon-chip${active ? " is-active" : ""}`}
                       aria-pressed={active}
                       onClick={() => toggleAddon(addon.id)}
                     >
-                      <div className="addon-left">
-                        <span className="addon-icon" aria-hidden="true">
-                          {renderAddonIcon(addon.id)}
-                        </span>
-                        <div className="addon-info">
-                          <strong>{addon.name}</strong>
-                          <span>+{formatMillions(addon.price)} tr · +{addon.days} ngày</span>
-                        </div>
-                      </div>
-                      <span className="ios-switch" aria-hidden="true">
-                        <span className="ios-switch-thumb" />
+                      <span className="addon-chip-icon" aria-hidden="true">
+                        {renderAddonIcon(addon.id)}
+                      </span>
+                      <span className="addon-chip-copy">
+                        <strong>{addon.name}</strong>
+                        <span>+{formatMillions(addon.price)} tr{addon.days > 0 ? ` · +${addon.days} ngày` : ""}</span>
+                      </span>
+                      <span className="addon-chip-check" aria-hidden="true">
+                        {active ? <Check size={12} strokeWidth={2.8} /> : <Plus size={12} />}
                       </span>
                     </button>
                   );
                 })}
               </div>
+
+              <label className="est-custom-note-wrap">
+                <span>Yêu cầu riêng thêm (nếu có — sẽ tự gộp vào bản sao chép gửi Zalo)</span>
+                <input
+                  type="text"
+                  value={customNote}
+                  onChange={(event) => setCustomNote(event.target.value)}
+                  placeholder="Ví dụ: Tích hợp cổng thanh toán VNPay, đồng bộ đơn Shopee, lọc sản phẩm theo màu..."
+                  className="est-text-input"
+                  maxLength={160}
+                />
+              </label>
             </div>
           </div>
 
-          {/* Right Compact Obsidian Quote Card */}
+          {/* Right Sticky Obsidian Spec Sheet */}
           <aside className="est-quote-card" aria-live="polite">
             <div className="est-quote-top">
               <div className="est-quote-bar">
-                <span>ƯỚC TÍNH TRỌN GÓI</span>
+                <span>PHIẾU DỰ TRÙ TRỌN GÓI</span>
                 <span className="est-days-pill">
                   <Clock size={12} /> {minDays}–{maxDays} ngày
                 </span>
@@ -360,17 +483,34 @@ export function ProjectBriefWizard({
                     <strong>+{formatMillions(extraPagesCost)} tr</strong>
                   </li>
                 )}
+                {activeMotion.price > 0 && (
+                  <li className="is-extra">
+                    <span>+ Hiệu ứng {activeMotion.label}</span>
+                    <strong>+{formatMillions(activeMotion.price)} tr</strong>
+                  </li>
+                )}
                 {activeAddons.map((addon) => (
                   <li key={addon.id} className="is-extra">
                     <span>+ {addon.name}</span>
                     <strong>+{formatMillions(addon.price)} tr</strong>
                   </li>
                 ))}
+                {rushFee > 0 && (
+                  <li className="is-extra">
+                    <span>+ Ưu tiên tiến độ gấp (+20%)</span>
+                    <strong>+{formatMillions(rushFee)} tr</strong>
+                  </li>
+                )}
               </ul>
 
               <p className="est-context-pill">
-                {industry} · {activeStyle.name}
+                {resolvedIndustry} · {activeStyle.name}
               </p>
+              {customNote.trim() && (
+                <p className="est-note-preview">
+                  Ghi chú: {customNote.trim()}
+                </p>
+              )}
             </div>
 
             <div className="est-quote-actions">
