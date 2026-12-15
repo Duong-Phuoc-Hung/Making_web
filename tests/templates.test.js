@@ -102,3 +102,15 @@ test("sample page content makes synthetic brands and product claims clear", () =
   assert.match(wellness, /không cung cấp dịch vụ/i);
   assert.match(wellness, /giá.*minh họa/i);
 });
+
+test("all 9 demo pages include canonical, OpenGraph preview, Twitter card, and skip-link accessibility", () => {
+  for (const template of templates) {
+    const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://mo-web-studio-five\\.vercel\\.app/demos/${template.file}">`));
+    assert.match(html, /<meta property="og:title" content="[^"]+">/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/mo-web-studio-five\.vercel\.app\/images\/[^"]+\.jpg">/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(html, /<a class="skip-link" href="#main">/);
+    assert.match(html, /<main id="main">/);
+  }
+});

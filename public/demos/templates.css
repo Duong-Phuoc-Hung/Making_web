@@ -1658,3 +1658,21 @@ main {
   .saas-plan,
   .gallery-card img { transition: none; }
 }
+
+/* Accessible Skip-to-Content Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 10px 16px;
+  background: #0e0e10;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 14px;
+  top: 14px;
+}
