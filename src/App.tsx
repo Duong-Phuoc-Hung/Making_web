@@ -224,7 +224,7 @@ export function App() {
               ))}
             </div>
 
-            <div className="deliverables-vault" aria-label="Bộ hồ sơ bàn giao sản phẩm hoàn chỉnh">
+            <div className="deliverables-vault" role="group" aria-label="Bộ hồ sơ bàn giao sản phẩm hoàn chỉnh">
               <div className="deliverables-head">
                 <span>HỒ SƠ BÀN GIAO SẢN PHẨM THỰC TẾ</span>
                 <strong>04 hạng mục doanh nghiệp toàn quyền sở hữu sau nghiệm thu</strong>

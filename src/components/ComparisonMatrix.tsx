@@ -142,7 +142,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
     (selectedPlanId === "landing" || selectedPlanId === "commerce" ? selectedPlanId : "business");
 
   return (
-    <div className="comparison-wrap" aria-label="Bảng đối chiếu chi tiết các hạng mục giữa 3 gói">
+    <div className="comparison-wrap" role="region" aria-label="Bảng đối chiếu chi tiết các hạng mục giữa 3 gói">
       <div className="comparison-head-bar">
         <div>
           <h3>Đối chiếu chi tiết thiết kế, hiệu ứng &amp; kỹ thuật</h3>

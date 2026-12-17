@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { m, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
@@ -36,6 +36,46 @@ export function Navbar() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 861px)");
+    const closeOnDesktop = (event: MediaQueryListEvent | MediaQueryList) => {
+      if (event.matches) {
+        document.body.classList.remove("menu-open");
+        setMenuOpen(false);
+      }
+    };
+
+    closeOnDesktop(mediaQuery);
+    mediaQuery.addEventListener("change", closeOnDesktop);
+    return () => mediaQuery.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  const handleMobileNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    document.body.classList.remove("menu-open");
+    setMenuOpen(false);
+
+    if (!href.startsWith("#")) {
+      return;
+    }
+
+    event.preventDefault();
+    const targetId = href.slice(1);
+
+    window.requestAnimationFrame(() => {
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+
+      const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      const headerOffset = 76;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+      window.scrollTo({ top: Math.max(0, top), behavior });
+      window.history.replaceState(null, "", href);
+    });
+  };
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
@@ -77,11 +117,19 @@ export function Navbar() {
         <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
           <div className="container mobile-drawer-links">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(event) => handleMobileNavClick(event, item.href)}
+              >
                 <span>{item.num}</span> {item.label}
               </a>
             ))}
-            <a className="btn btn-accent" href="#brief" onClick={() => setMenuOpen(false)}>
+            <a
+              className="btn btn-accent"
+              href="#brief"
+              onClick={(event) => handleMobileNavClick(event, "#brief")}
+            >
               Liên hệ ({STUDIO_CONTACT.phoneDisplay}) <ArrowUpRight size={14} />
             </a>
           </div>

@@ -208,5 +208,35 @@ test("technical SEO, OpenGraph, JSON-LD, sitemap.xml, robots.txt and webmanifest
   const appTsx = readFile(srcRoot, "App.tsx");
   const matrixTsx = readFile(srcRoot, "components/ComparisonMatrix.tsx");
   assert.doesNotMatch(appTsx, /<article[^>]+role="listitem"/, "must not override article role with listitem");
+  assert.match(
+    appTsx,
+    /<ul className="specialized-table"[^>]*>[\s\S]*?<li key=\{service.index\} className="specialized-row">/,
+    "specialized services must retain native list/list-item semantics"
+  );
   assert.match(matrixTsx, /<span role="img" className=\{`cmp-check-pill/, "aria-label on span requires explicit non-generic role");
+});
+
+test("named generic divs use ARIA roles that permit accessible names", () => {
+  const componentFiles = [
+    "App.tsx",
+    "components/ComparisonMatrix.tsx",
+    "components/Hero.tsx",
+    "components/LiveConceptStudio.tsx",
+    "components/Navbar.tsx",
+    "components/ProjectBriefWizard.tsx"
+  ];
+  const roleWithName = /\brole\s*=\s*"(?:dialog|group|region|tablist)"/;
+
+  for (const fileName of componentFiles) {
+    const source = readFile(srcRoot, fileName);
+    for (const [openingTag] of source.matchAll(/<div\b[^>]*>/gs)) {
+      if (/\baria-label\s*=/.test(openingTag)) {
+        assert.match(
+          openingTag,
+          roleWithName,
+          `${fileName} has aria-label on a generic div without a role that supports naming: ${openingTag}`
+        );
+      }
+    }
+  }
 });

@@ -33,7 +33,10 @@
         <a class="sample-button saas-outline" href="#features">Khám phá tính năng</a>
       </div>
       <figure class="saas-showcase-frame">
-        <img src="../images/saas-workspace.jpg" alt="Ảnh chụp thật bàn làm việc lập trình viên và không gian phát triển phần mềm hiện đại" fetchpriority="high" decoding="async">
+                <picture>
+          <source type="image/webp" srcset="../images/saas-workspace.webp">
+          <img src="../images/saas-workspace.jpg" alt="Ảnh chụp thật bàn làm việc lập trình viên và không gian phát triển phần mềm hiện đại" fetchpriority="high" decoding="async" width="960" height="640">
+        </picture>
       </figure>
     </section>
 
@@ -66,7 +69,10 @@
               <p>Ví dụ trình bày luồng tài liệu, phản hồi và phê duyệt; tính năng cần được xác nhận theo sản phẩm thực.</p>
             </div>
             <div class="bento-media-img">
-              <img src="../images/saas-team.jpg" alt="Ảnh chụp thật nhân sự công nghệ làm việc trên máy tính xách tay tại văn phòng" loading="lazy" decoding="async">
+                            <picture>
+                <source type="image/webp" srcset="../images/saas-team.webp">
+                <img src="../images/saas-team.jpg" alt="Ảnh chụp thật nhân sự công nghệ làm việc trên máy tính xách tay tại văn phòng" loading="lazy" decoding="async" width="960" height="640">
+              </picture>
             </div>
           </article>
         </div>
@@ -101,6 +107,46 @@
           </article>
         </div>
         <p class="legal-note">Gói dịch vụ và mức giá trên là dữ liệu minh họa cho thiết kế SaaS, không mở bán thật.</p>
+      </div>
+    </section>
+
+
+    <section class="sample-section">
+      <div class="sample-shell">
+        <div class="sample-section-head">
+          <h2>Kiến trúc triển khai<br>&amp; cam kết vận hành thực tế.</h2>
+          <p>Dành cho đội ngũ 10–200 nhân sự cần chuyển đổi từ bảng tính rời rạc sang quy trình duyệt việc có log kiểm toán đầy đủ.</p>
+        </div>
+        <div class="demo-ledger">
+          <div class="demo-ledger-row">
+            <span class="demo-ledger-code">API / WEBHOOK</span>
+            <h3 class="demo-ledger-title">Đồng bộ hai chiều với ERP &amp; Zalo OA</h3>
+            <p class="demo-ledger-desc">Webhook có chữ ký HMAC-SHA256, tự động retry với exponential backoff khi hệ thống đối tác gián đoạn.</p>
+            <span class="demo-ledger-meta">&lt; 120ms p95</span>
+          </div>
+          <div class="demo-ledger-row">
+            <span class="demo-ledger-code">SECURITY / RBAC</span>
+            <h3 class="demo-ledger-title">Phân quyền theo phòng ban &amp; SSO</h3>
+            <p class="demo-ledger-desc">Hỗ trợ Google Workspace, Microsoft Entra ID và nhật ký truy cập xuất file CSV phục vụ kiểm toán nội bộ.</p>
+            <span class="demo-ledger-meta">99.95% SLA</span>
+          </div>
+          <div class="demo-ledger-row">
+            <span class="demo-ledger-code">ONBOARDING</span>
+            <h3 class="demo-ledger-title">Nhập dữ liệu Excel trong 15 phút</h3>
+            <p class="demo-ledger-desc">Công cụ ánh xạ cột thông minh giúp chuyển danh sách đầu việc cũ sang workspace mới không mất lịch sử.</p>
+            <span class="demo-ledger-meta">Zero downtime</span>
+          </div>
+        </div>
+        <div class="demo-faq-list">
+          <details class="demo-faq-item">
+            <summary>Dữ liệu doanh nghiệp được lưu trữ tại khu vực nào?</summary>
+            <p>Cụm máy chủ chính đặt tại Singapore (ap-southeast-1) với bản sao lưu mã hóa AES-256 hàng ngày (thông số minh họa cho sản phẩm SaaS).</p>
+          </details>
+          <details class="demo-faq-item">
+            <summary>Có thể xuất toàn bộ dữ liệu nếu ngừng sử dụng gói thuê bao?</summary>
+            <p>Quản trị viên có quyền tải toàn bộ tệp JSON/CSV và tài liệu đính kèm bất kỳ lúc nào mà không bị khóa dữ liệu.</p>
+          </details>
+        </div>
       </div>
     </section>
 

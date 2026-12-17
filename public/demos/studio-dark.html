@@ -44,7 +44,10 @@
       </div>
       <p class="concept-disclosure">Concept tự xây dựng · sản phẩm và thông số kỹ thuật chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
       <figure class="pro-stage">
-        <img src="../images/hardware-dark.jpg" alt="Ảnh stock máy tính xách tay trong không gian studio tối giản nền tối" fetchpriority="high" decoding="async">
+                <picture>
+          <source type="image/webp" srcset="../images/hardware-dark.webp">
+          <img src="../images/hardware-dark.jpg" alt="Ảnh stock máy tính xách tay trong không gian studio tối giản nền tối" fetchpriority="high" decoding="async" width="1200" height="800">
+        </picture>
       </figure>
     </section>
 
@@ -87,6 +90,38 @@
           <p>Thiết kế nền tối đòi hỏi kiểm soát kỹ sắc độ xám-xanh, viền 1px bán trong suốt và cỡ chữ dễ đọc lâu dài trên cả OLED lẫn LCD.</p>
         </div>
         <div class="sample-stat"><strong>Obsidian · Viền kính mảnh</strong>Ngôn ngữ thiết kế quốc tế lấy cảm hứng từ Linear, Vercel và Apple Pro — tối ưu cho sản phẩm công nghệ cao.</div>
+      </div>
+    </section>
+
+
+    <section class="sample-section">
+      <div class="sample-shell">
+        <div class="sample-section-head">
+          <h2>Lộ trình tích hợp<br>cho đội ngũ hạ tầng AI.</h2>
+          <p>Từ chứng thực sandbox đến chạy production đa vùng chỉ qua 4 bước cấu hình chuẩn OpenTelemetry.</p>
+        </div>
+        <div class="demo-timeline">
+          <div class="demo-timeline-step">
+            <span class="sample-index">01 · GATEWAY</span>
+            <strong>Cấu hình Routing &amp; Fallback</strong>
+            <p>Khai báo rule chuyển tải tự động giữa các cụm GPU khi độ trễ vượt ngưỡng p99 đặt trước.</p>
+          </div>
+          <div class="demo-timeline-step">
+            <span class="sample-index">02 · GUARDRAILS</span>
+            <strong>Lọc PII &amp; Prompt Firewall</strong>
+            <p>Ẩn số điện thoại, mã số thuế và khóa API trước khi payload rời khỏi mạng nội bộ doanh nghiệp.</p>
+          </div>
+          <div class="demo-timeline-step">
+            <span class="sample-index">03 · TELEMETRY</span>
+            <strong>Đo Token &amp; Cost Attribution</strong>
+            <p>Gắn nhãn chi phí theo từng phòng ban, từng feature flag và xuất cảnh báo ngân sách theo giờ.</p>
+          </div>
+          <div class="demo-timeline-step">
+            <span class="sample-index">04 · EVALS</span>
+            <strong>Kiểm thử hồi quy trước deploy</strong>
+            <p>Chạy bộ 500 ca golden eval tự động trên mỗi lần thay đổi system prompt hoặc nâng phiên bản model.</p>
+          </div>
+        </div>
       </div>
     </section>
 
