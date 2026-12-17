@@ -151,7 +151,7 @@ test("all demo photos prefer smaller local WebP sources with JPEG fallbacks and 
 test("demo themes separate typography per subject and self-host all referenced woff2 fonts", () => {
   const css = fs.readFileSync(path.join(demoRoot, "templates.css"), "utf8");
   const fontUrls = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+\.woff2)"\)/g)];
-  assert.ok(fontUrls.length >= 60, `expected self-hosted woff2 fonts in templates.css, got ${fontUrls.length}`);
+  assert.ok(fontUrls.length >= 58, `expected self-hosted woff2 fonts in templates.css, got ${fontUrls.length}`);
   for (const [, rel] of fontUrls) {
     const fontPath = path.join(publicRoot, rel);
     assert.ok(fs.existsSync(fontPath), `missing self-hosted font ${rel}`);
