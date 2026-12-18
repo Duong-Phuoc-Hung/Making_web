@@ -124,9 +124,8 @@ a,button {
   position:sticky;
   z-index:10;
   top:0;
-  border-bottom:1px solid rgb(33 39 32 / 10%);
-  background:rgb(255 254 250 / 94%);
-  backdrop-filter:blur(12px)
+  border-bottom:1px solid var(--line);
+  background:var(--white)
 }
 .sample-nav {
   min-height:76px;
@@ -189,10 +188,10 @@ a,button {
 .sample-kicker {
   margin:0 0 14px;
   color:var(--accent,#667a4a);
-  font-family:var(--font-mono,var(--font-body));
+  font-family:var(--font-body);
   font-size:11px;
-  font-weight:700;
-  letter-spacing:.14em;
+  font-weight:600;
+  letter-spacing:.08em;
   text-transform:uppercase
 }
 .sample-hero {
@@ -233,8 +232,8 @@ a,button {
   max-height:520px;
   display:block;
   object-fit:cover;
-  border-radius:var(--radius);
-  box-shadow:0 26px 56px rgb(34 39 32 / 14%)
+  border:1px solid var(--line);
+  border-radius:var(--radius)
 }
 .image-caption {
   margin:10px 0 0;
@@ -277,12 +276,11 @@ a,button {
   border:1px solid var(--line);
   border-radius:var(--radius);
   background:var(--white);
-  box-shadow:0 8px 24px rgb(34 39 32 / 4%);
-  transition:transform .2s ease,box-shadow .2s ease
+  transition:transform .2s ease,border-color .2s ease
 }
 .sample-card:hover {
   transform:translateY(-2px);
-  box-shadow:0 16px 36px rgb(34 39 32 / 8%)
+  border-color:var(--ink)
 }
 .sample-card h3 {
   margin:0 0 9px;
@@ -382,8 +380,8 @@ a,button {
   z-index:1;
   margin:0;
   padding:9px 13px;
-  border-radius:8px;
-  background:rgb(255 254 250 / 92%);
+  border-radius:var(--radius);
+  background:rgb(255 254 250 / 94%);
   font-size:14px
 }
 .sample-contact {
@@ -425,8 +423,8 @@ a,button {
   --accent:#70563f;
   --accent-on-dark:#d5c0a8;
   --deep:#393b32;
-  --radius:2px;
-  --btn-radius:2px;
+  --radius:0px;
+  --btn-radius:0px;
   --font-display:"Fraunces","Plus Jakarta Sans",serif;
   --font-body:"Archivo","Be Vietnam Pro",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",monospace;
@@ -446,7 +444,7 @@ a,button {
   --accent:#4f6d3d;
   --accent-on-dark:#c2d6ae;
   --deep:#344332;
-  --radius:6px;
+  --radius:4px;
   --btn-radius:4px;
   --font-display:"Fraunces","Plus Jakarta Sans",serif;
   --font-body:"Be Vietnam Pro","Inter",system-ui,sans-serif;
@@ -462,7 +460,7 @@ a,button {
   --accent:#71583f;
   --accent-on-dark:#e0c8b1;
   --deep:#514c42;
-  --radius:8px;
+  --radius:4px;
   --btn-radius:4px;
   --font-display:"Fraunces","Plus Jakarta Sans",serif;
   --font-body:"Be Vietnam Pro","Inter",system-ui,sans-serif;
@@ -484,7 +482,7 @@ a,button {
   --white:#221d19;
   --accent:#d89b52;
   --deep:#27201b;
-  --radius:4px;
+  --radius:2px;
   --btn-radius:2px;
   --font-display:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
   --font-body:"Be Vietnam Pro","Inter",system-ui,sans-serif;
@@ -492,8 +490,8 @@ a,button {
   background:#171412
 }
 .theme-cafe .sample-header {
-  border-bottom-color:rgb(244 237 226 / 10%);
-  background:rgb(23 20 18 / 92%)
+  border-bottom-color:var(--line);
+  background:var(--paper)
 }
 .theme-cafe .sample-button {
   border-color:#d89b52;
@@ -517,8 +515,8 @@ a,button {
   --white:#ffffff;
   --accent:#2563eb;
   --deep:#0f172a;
-  --radius:6px;
-  --btn-radius:4px;
+  --radius:2px;
+  --btn-radius:2px;
   --font-display:"Archivo","Plus Jakarta Sans",sans-serif;
   --font-body:"Be Vietnam Pro","Inter",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",monospace;
@@ -548,8 +546,8 @@ a,button {
   --white:#ffffff;
   --accent:#9a3412;
   --deep:#3b1610;
-  --radius:4px;
-  --btn-radius:2px;
+  --radius:0px;
+  --btn-radius:0px;
   --font-display:"Newsreader","Plus Jakarta Sans",serif;
   --font-body:"Be Vietnam Pro","Inter",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",monospace;
@@ -762,7 +760,7 @@ a,button {
   overflow:hidden;
   border:1px solid var(--line);
   border-radius:var(--radius);
-  box-shadow:0 28px 65px rgb(15 23 42 / 12%)
+  background:var(--white)
 }
 .saas-showcase-frame img {
   width:100%;
@@ -785,8 +783,7 @@ a,button {
   padding:26px;
   border:1px solid var(--line);
   border-radius:var(--radius);
-  background:var(--white);
-  box-shadow:0 10px 28px rgb(15 23 42 / 4%)
+  background:var(--white)
 }
 .bento-card h3 {
   margin:0 0 8px;
@@ -845,7 +842,7 @@ a,button {
 }
 .saas-plan-featured {
   border-color:#2563eb;
-  box-shadow:0 20px 48px rgb(37 99 235 / 14%)
+  background:var(--white)
 }
 .saas-plan-badge {
   position:absolute;
@@ -1078,15 +1075,14 @@ a,button {
 }
 .shop-product {
   overflow:hidden;
-  border:1px solid #e1e4d8;
+  border:1px solid var(--line);
   border-radius:var(--radius);
-  background:#fffefa;
-  box-shadow:0 8px 24px rgb(34 39 32 / 4%);
-  transition:transform .2s ease,box-shadow .2s ease
+  background:var(--white);
+  transition:transform .2s ease,border-color .2s ease
 }
 .shop-product:hover {
-  transform:translateY(-3px);
-  box-shadow:0 16px 36px rgb(34 39 32 / 9%)
+  transform:translateY(-2px);
+  border-color:var(--accent)
 }
 .product-visual {
   height:220px;
@@ -1311,8 +1307,7 @@ a,button {
 .theme-cafe .concept-disclosure {
   border-color: rgb(255 255 255 / 14%);
   color: #e5d8c8;
-  background: rgb(23 20 18 / 86%);
-  backdrop-filter: blur(8px);
+  background: rgb(23 20 18 / 94%);
 }
 .theme-saas .concept-disclosure {
   margin: 0 auto 24px;
@@ -1353,7 +1348,7 @@ a,button {
 }
 .theme-luxury .sample-header {
   border-bottom: 1px solid var(--line);
-  background: rgb(248 245 240 / 92%);
+  background: var(--paper);
 }
 .theme-luxury .sample-brand {
   letter-spacing: .14em;
@@ -1361,7 +1356,6 @@ a,button {
   font-size: 16px;
 }
 .theme-luxury .sample-button {
-  border-radius: 2px;
   letter-spacing: .06em;
   text-transform: uppercase;
   font-size: 11.5px;
@@ -1452,15 +1446,15 @@ a,button {
   --white: #fbf9f5;
   --accent: #0f5c5c;
   --deep: #0c1d20;
-  --radius: 6px;
-  --btn-radius: 2px;
+  --radius: 4px;
+  --btn-radius: 0px;
   --font-display: "Cormorant Garamond", "Plus Jakarta Sans", serif;
   --font-body: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
   background: var(--paper);
 }
 .theme-resort .sample-header {
   border-bottom: 1px solid var(--line);
-  background: rgb(243 239 232 / 92%);
+  background: var(--paper);
 }
 .theme-resort .sample-button {
   background: var(--deep);
@@ -1575,7 +1569,7 @@ a,button {
   --accent: #60a5fa;
   --deep: #0e1424;
   --radius: 2px;
-  --btn-radius: 2px;
+  --btn-radius: 0px;
   --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
@@ -1584,7 +1578,7 @@ a,button {
 }
 .theme-prodark .sample-header {
   border-bottom: 1px solid var(--line);
-  background: rgb(6 8 15 / 86%);
+  background: var(--paper);
 }
 .theme-prodark .sample-button {
   color: #06080f;
@@ -1641,9 +1635,9 @@ a,button {
   max-width: 980px;
   margin: 40px auto 0;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 14%);
+  border: 1px solid rgb(255 255 255 / 16%);
   border-radius: var(--radius);
-  box-shadow: 0 32px 80px -24px rgb(0 0 0 / 85%);
+  background: var(--white);
 }
 .pro-stage img {
   width: 100%;
@@ -1713,12 +1707,11 @@ main {
 }
 
 .sample-button {
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
 }
 
 .sample-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+  transform: translateY(-1px);
 }
 
 .gallery-card,
@@ -1727,14 +1720,18 @@ main {
 .menu-card,
 .story-card,
 .treatment-card {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .gallery-card:hover,
 .bento-card:hover,
 .saas-plan:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 44px rgb(15 23 42 / 10%);
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+.theme-saas .bento-card:hover,
+.theme-saas .saas-plan:hover {
+  border-color: var(--accent);
 }
 
 .gallery-card img,
@@ -1778,6 +1775,21 @@ main {
   font-family: var(--font-mono, var(--font-body));
 }
 
+.theme-saas .sample-kicker,
+.theme-prodark .sample-kicker {
+  font-family: var(--font-mono, var(--font-body));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.theme-luxury .sample-kicker,
+.theme-wellness .sample-kicker,
+.theme-resort .sample-kicker,
+.theme-restaurant .sample-kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
 /* =========================================================================
    10 — RICH EDITORIAL DEMO MODULES (Ledgers, Timelines, Quotes, Native FAQ)
    ========================================================================= */
@@ -1791,8 +1803,15 @@ main {
   grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr) auto;
   gap: 18px;
   align-items: baseline;
-  padding: 18px 4px;
+  padding: 18px 14px;
   border-top: 1px solid var(--line);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.demo-ledger-row:nth-child(even) {
+  background: rgb(128 128 128 / 3.5%);
+}
+.demo-ledger-row:hover {
+  background: var(--white);
 }
 .demo-ledger-row:first-child {
   border-top: 0;
@@ -1916,6 +1935,47 @@ main {
   color: var(--muted);
   line-height: 1.7;
 }
+.demo-specs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.demo-spec-item {
+  padding: 20px 22px;
+  border-left: 1px solid var(--line);
+}
+.demo-spec-item:first-child {
+  border-left: 0;
+}
+.demo-spec-item dt,
+.demo-spec-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.demo-spec-item dd,
+.demo-spec-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.demo-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+  margin-top: 28px;
+}
 @media (max-width: 820px) {
   .demo-ledger-row {
     grid-template-columns: 1fr;
@@ -1929,6 +1989,30 @@ main {
     border-top: 1px solid var(--line);
   }
   .demo-timeline-step:first-child {
+    border-top: 0;
+  }
+  .demo-specs-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .demo-spec-item:nth-child(odd) {
+    border-left: 0;
+  }
+  .demo-spec-item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .demo-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .demo-specs-bar {
+    grid-template-columns: 1fr;
+  }
+  .demo-spec-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .demo-spec-item:first-child {
     border-top: 0;
   }
 }

@@ -73,8 +73,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="hero-meta-strip">
-              <span className="hero-live-dot" aria-hidden="true" />
-              <span>MỞ WEB STUDIO · DIGITAL CRAFT &amp; WEB ARCHITECTURE</span>
+              <span>Mở Web Studio</span>
             </div>
             <h1 id="hero-title" className="hero-display-title">
               Thiết kế website{" "}
@@ -89,7 +88,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
           >
             <p className="hero-manifesto-text">
-              Chúng tôi không bán giao diện lắp ghép. Mỗi website được kiến tạo riêng theo ngôn ngữ thương hiệu — tốc độ tải tức thì, báo giá trọn gói minh bạch và bàn giao 100% mã nguồn.
+              Chúng tôi không dùng giao diện lắp ghép sẵn. Mỗi website được thiết kế riêng theo đặc thù ngành hàng, tối ưu tốc độ tải thực tế, báo giá trọn gói rõ ràng và bàn giao 100% mã nguồn.
             </p>
             <div className="hero-cta-row">
               <a className="btn btn-dark btn-lg" href="#mau-thiet-ke">
@@ -158,7 +157,7 @@ export function Hero() {
             <div className="theater-scrim" />
             <div className="theater-top-bar">
               <span className="theater-domain-tag">
-                {current.index} / 0{SHOWCASE_SLIDES.length} · {current.domain}
+                {current.index} · {current.domain}
               </span>
               <span className="theater-open-pill">
                 Mở bản đầy đủ <ArrowUpRight size={13} />
