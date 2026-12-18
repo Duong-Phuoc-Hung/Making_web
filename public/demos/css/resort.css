@@ -999,6 +999,13 @@ button {
   }
 }
 
+@media (max-width: 640px) {
+  .villa-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
 @media (max-width: 480px) {
   .song-specs-bar,
   .song-wing-metrics {

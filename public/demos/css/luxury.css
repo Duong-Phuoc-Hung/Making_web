@@ -828,6 +828,58 @@ a, button {
   }
 }
 
+@media (max-width: 640px) {
+  .maison-header-inner {
+    min-height: 60px;
+    padding-block: 8px;
+    gap: 12px;
+  }
+
+  .maison-brand {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .maison-brand small {
+    display: none;
+  }
+
+  .maison-header .maison-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .plate-toolbar {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .plate-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .plate-tab {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tailoring-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tailoring-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 @media (max-width: 560px) {
   .maison-shell {
     width: calc(100% - 32px);

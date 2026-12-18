@@ -466,6 +466,7 @@ a, button, input {
 }
 
 .brew-metric {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -482,9 +483,15 @@ a, button, input {
 .brew-metric dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent-on-dark);
+}
+
+#brew-water-value,
+#brew-bloom-value,
+#brew-time-value {
+  white-space: nowrap;
 }
 
 .legal-note {
@@ -692,6 +699,44 @@ a, button, input {
 
   .demo-ledger-meta {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .cafe-nav-row {
+    min-height: 56px;
+    padding-block: 6px;
+    gap: 10px;
+  }
+
+  .cafe-brand {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .cafe-brand small {
+    display: none;
+  }
+
+  .cafe-header .cafe-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .cafe-menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .cafe-tab {
+    padding: 8px 6px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.25;
   }
 }
 

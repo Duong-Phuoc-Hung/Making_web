@@ -697,21 +697,37 @@ main {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   gap: 24px;
-  align-items: center;
+  align-items: stretch;
+}
+
+.bento-media-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
 .bento-media-img {
-  height: 215px;
+  min-height: 215px;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
 }
 
-.bento-media-img img {
+.bento-media-card picture,
+.bento-media-img picture {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.bento-media-card img,
+.bento-media-img img {
   display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -842,6 +858,15 @@ main {
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
+}
+
+.saas-plan-price .kf-price-amount {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .saas-plan-cycle {
@@ -1091,20 +1116,27 @@ main {
 
   .sample-nav {
     min-height: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
     padding-block: 12px;
   }
 
   .sample-links {
+    order: 3;
     width: 100%;
     flex-wrap: wrap;
     gap: 12px 18px;
   }
 
   .sample-nav > .sample-button {
-    display: none;
+    display: inline-flex;
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 
   .kf-filter-bar {
@@ -1115,6 +1147,25 @@ main {
   .sample-footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .saas-hero h1 {
+    font-size: clamp(28px, 7.2vw, 52px);
+    text-wrap: balance;
+  }
+
+  .kf-billing-switch {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+  }
+
+  .kf-billing-btn {
+    white-space: nowrap;
+    padding: 8px 11px;
+    font-size: 12.5px;
   }
 }
 

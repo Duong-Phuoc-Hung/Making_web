@@ -114,19 +114,15 @@ export function App() {
               className="pricing-ledger"
               onMouseLeave={() => setHoveredPlanId(null)}
             >
-              {PRICING_TIERS.map((tier, idx) => {
+              {PRICING_TIERS.map((tier) => {
                 const isSpotlight = activePricingId === tier.id;
                 const isSelected = selectedPlanId === tier.id;
                 return (
-                  <m.article
+                  <article
                     key={tier.id}
                     className={`pricing-col${isSpotlight ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
                     onMouseEnter={() => setHoveredPlanId(tier.id)}
                     onFocus={() => setHoveredPlanId(tier.id)}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                   >
                     <div className="pricing-top">
                       <span className="pricing-kicker">{tier.kicker}</span>
@@ -157,7 +153,7 @@ export function App() {
                     >
                       Chọn gói &amp; dự trù <ArrowRight size={14} />
                     </a>
-                  </m.article>
+                  </article>
                 );
               })}
             </div>
@@ -213,14 +209,10 @@ export function App() {
             </div>
 
             <div className="process-ledger">
-              {PROCESS_STEPS.map((item, idx) => (
-                <m.article
+              {PROCESS_STEPS.map((item) => (
+                <article
                   key={item.number}
                   className="process-col"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE }}
                 >
                   <div className="process-col-head">
                     <span className="process-big-num">{item.number}</span>
@@ -236,7 +228,7 @@ export function App() {
                       </li>
                     ))}
                   </ul>
-                </m.article>
+                </article>
               ))}
             </div>
 

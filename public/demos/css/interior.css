@@ -846,7 +846,15 @@ button {
   display: none;
 }
 
+.forme-project-card picture {
+  display: block;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
 .forme-project-card img {
+  display: block;
   width: 100%;
   height: 260px;
   object-fit: cover;
@@ -869,10 +877,17 @@ button {
 }
 
 .forme-project-card h3 {
-  margin: 0;
+  margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 700;
+}
+
+.forme-project-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* --- Architectural Project Dossier Table --- */
@@ -1138,6 +1153,10 @@ button {
 }
 
 @media (max-width: 900px) {
+  .forme-folio-rail {
+    display: none;
+  }
+
   .forme-hero,
   .forme-section-head,
   .forme-material-board,
@@ -1202,6 +1221,37 @@ button {
     flex-direction: column;
     align-items: flex-start;
     padding-block: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .forme-nav {
+    min-height: 60px;
+    gap: 12px;
+  }
+
+  .forme-brand-text small {
+    display: none;
+  }
+
+  .forme-header .forme-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .forme-filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .forme-filter-btn {
+    width: 100%;
+    text-align: center;
   }
 }
 

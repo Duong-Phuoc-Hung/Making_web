@@ -52,12 +52,7 @@ export function Hero() {
       <div className="container">
         {/* Top Architectural Masthead */}
         <div className="hero-masthead">
-          <m.div
-            className="hero-headline-col"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
+          <div className="hero-headline-col">
             <div className="hero-meta-strip">
               <span>Mở Web Studio · Thiết kế &amp; Lập trình May Đo</span>
             </div>
@@ -65,14 +60,9 @@ export function Hero() {
               Website thiết kế riêng,{" "}
               <span className="hero-title-em">chuẩn mực</span> cho từng thương hiệu.
             </h1>
-          </m.div>
+          </div>
 
-          <m.div
-            className="hero-manifesto-col"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-          >
+          <div className="hero-manifesto-col">
             <p className="hero-manifesto-text">
               Không dùng mẫu lắp ghép sẵn. Mỗi dự án được dựng từ đầu theo nhịp điệu ngành hàng, ưu tiên tốc độ tải thực tế, chi phí minh bạch và bàn giao trọn vẹn mã nguồn.
             </p>
@@ -89,7 +79,7 @@ export function Hero() {
                 Zalo {STUDIO_CONTACT.phoneDisplay} <ArrowUpRight size={15} />
               </a>
             </div>
-          </m.div>
+          </div>
         </div>
 
         {/* Full-Width Interactive Obsidian Showcase Theater */}
