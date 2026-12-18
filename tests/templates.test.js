@@ -1,74 +1,124 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
 const publicRoot = path.resolve(__dirname, "..", "public");
+const demoRoot = path.join(publicRoot, "demos");
+
 const templates = [
-  { file: "interior.html", title: "FORME Studio", sections: ["projects", "approach", "process"] },
-  { file: "store.html", title: "LÁ & HẠT", sections: ["collection", "story", "values"] },
-  { file: "wellness.html", title: "An Yên Studio", sections: ["about", "services", "space"] },
-  { file: "cafe.html", title: "NÂU ROASTERY", sections: ["menu", "roast", "space"] },
-  { file: "saas.html", title: "KHOÁI FLOW", sections: ["features", "workflow", "plans"] },
-  { file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] },
-  { file: "luxury.html", title: "ATELIER VÕ", sections: ["lookbook", "craft", "atelier"] },
-  { file: "resort.html", title: "SÓNG Retreat", sections: ["villas", "experience", "sanctuary"] },
-  { file: "studio-dark.html", title: "VECTRA Lab", sections: ["architecture", "specs", "deploy"] }
+  { slug: "interior", file: "interior.html", title: "FORME Studio", sections: ["projects", "approach", "process"] },
+  { slug: "store", file: "store.html", title: "LÁ & HẠT", sections: ["collection", "story", "values"] },
+  { slug: "wellness", file: "wellness.html", title: "AN YÊN Studio", sections: ["about", "services", "space"] },
+  { slug: "cafe", file: "cafe.html", title: "NÂU ROASTERY", sections: ["menu", "roast", "space"] },
+  { slug: "saas", file: "saas.html", title: "KHOÁI FLOW", sections: ["features", "workflow", "plans"] },
+  { slug: "restaurant", file: "restaurant.html", title: "BẾP MÙA", sections: ["tasting", "kitchen", "experience"] },
+  { slug: "luxury", file: "luxury.html", title: "ATELIER VÕ", sections: ["lookbook", "craft", "atelier"] },
+  { slug: "resort", file: "resort.html", title: "SÓNG Retreat", sections: ["villas", "experience", "sanctuary"] },
+  { slug: "studio-dark", file: "studio-dark.html", title: "VECTRA Lab", sections: ["architecture", "specs", "deploy"] }
 ];
 
-test("each design sample is a full multi-section static website concept without a top warning banner", () => {
+test("legacy shared templates.css is retired and each of the 9 demos links its own CSS and deferred JS", () => {
+  assert.equal(
+    fs.existsSync(path.join(demoRoot, "templates.css")),
+    false,
+    "public/demos/templates.css must be deleted after decoupling all 9 demos"
+  );
+
+  const titles = [];
   for (const template of templates) {
-    const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
+    const htmlPath = path.join(demoRoot, template.file);
+    const cssPath = path.join(demoRoot, "css", `${template.slug}.css`);
+    const jsPath = path.join(demoRoot, "js", `${template.slug}.js`);
+
+    assert.ok(fs.existsSync(htmlPath), `missing demo HTML ${template.file}`);
+    assert.ok(fs.existsSync(cssPath), `missing bespoke stylesheet css/${template.slug}.css`);
+    assert.ok(fs.existsSync(jsPath), `missing bespoke script js/${template.slug}.js`);
+
+    const html = fs.readFileSync(htmlPath, "utf8");
+    assert.match(html, /<html lang="vi">/, `${template.file} should declare Vietnamese`);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title, `${template.file} should include a unique title`);
+    titles.push(title);
+
+    assert.doesNotMatch(html, /templates\.css/i, `${template.file} must not reference retired templates.css`);
+    assert.match(
+      html,
+      new RegExp(`<link\\b[^>]*href="\\./css/${template.slug}\\.css"`, "i"),
+      `${template.file} must link ./css/${template.slug}.css`
+    );
+
+    const scriptMatches = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scriptMatches.length >= 1, `${template.file} should include its external ./js/${template.slug}.js script`);
+    let hasExpectedExternalScript = false;
+    for (const [fullTag, attrs, body] of scriptMatches) {
+      assert.match(attrs, /\bsrc="[^"]+"/i, `${template.file} must not contain inline <script> without src: ${fullTag}`);
+      assert.equal(body.trim(), "", `${template.file} external <script> tag must have an empty body`);
+      if (new RegExp(`\\bsrc="\\./js/${template.slug}\\.js"`).test(attrs)) {
+        assert.match(attrs, /\bdefer\b/i, `${template.file} script ./js/${template.slug}.js must use defer`);
+        hasExpectedExternalScript = true;
+      }
+    }
+    assert.ok(hasExpectedExternalScript, `${template.file} must load ./js/${template.slug}.js with defer`);
+
     assert.match(html, /<main\b/, `${template.file} should have main content`);
     assert.match(html, /<p class="concept-disclosure">/i, `${template.file} should disclose concept status in the hero`);
     assert.doesNotMatch(html, /class="sample-banner"/, `${template.file} should not render the removed top warning banner`);
     assert.match(html, /concept website/i, `${template.file} should keep transparent concept disclosure in footer`);
-    assert.match(html, new RegExp(template.title, "i"), `${template.file} should expose its concept brand`);
-    for (const id of template.sections) assert.match(html, new RegExp(`\\bid="${id}"`), `${template.file} should include #${id}`);
+    assert.match(html.replace(/&amp;/g, "&"), new RegExp(template.title, "i"), `${template.file} should expose its concept brand`);
+    for (const id of template.sections) {
+      assert.match(html, new RegExp(`\\bid="${id}"`), `${template.file} should include #${id}`);
+    }
     assert.match(html, /href="\.\.\/index\.html#brief"/, `${template.file} should link back to studio contact`);
-    assert.match(html, /templates\.css/);
+    assert.match(html, /href="\.\.\/index\.html#mau-thiet-ke"/, `${template.file} should link back to concept gallery`);
   }
-  const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
-  assert.doesNotMatch(sampleCss, /\.sample-banner\s*\{/);
-  assert.match(sampleCss, /\.concept-disclosure\s*\{/);
-  assert.doesNotMatch(fs.readFileSync(path.join(publicRoot, "demos", "saas.html"), "utf8"), /Phổ biến/);
-  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "cafe.html"), "utf8"), /class="menu-board"/);
-  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "saas.html"), "utf8"), /class="bento-grid"/);
-  assert.match(fs.readFileSync(path.join(publicRoot, "demos", "restaurant.html"), "utf8"), /class="tasting-sheet"/);
+
+  assert.equal(new Set(titles).size, titles.length, "all 9 demo page titles should be unique");
+  assert.doesNotMatch(fs.readFileSync(path.join(demoRoot, "saas.html"), "utf8"), /Phổ biến/);
 });
 
-test("samples contain no transaction, booking, lead form or JavaScript workflow", () => {
+test("demos satisfy strict CSP, zero-form, zero-inline-style/handler, and safe DOM script contracts", () => {
   for (const template of templates) {
-    const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
-    assert.doesNotMatch(html, /<form\b|type="submit"|add to cart|checkout|đặt lịch thật|action="/i);
-    assert.doesNotMatch(html, /<script\b/i, `${template.file} should be static and need no workflow script`);
-    assert.doesNotMatch(html, /\bonclick\s*=/i);
+    const html = fs.readFileSync(path.join(demoRoot, template.file), "utf8");
+    assert.doesNotMatch(
+      html,
+      /<form\b|<textarea\b|type="submit"|add to cart|checkout|đặt lịch thật|action="/i,
+      `${template.file} must contain no transaction/booking/lead forms`
+    );
+    assert.doesNotMatch(html, /\sstyle\s*=/i, `${template.file} must have zero inline style="..." attributes (CSP style-src 'self')`);
+    assert.doesNotMatch(html, /\bonclick\s*=/i, `${template.file} must have zero inline onclick handlers`);
+    assert.doesNotMatch(html, /\bon[a-z]+\s*=/i, `${template.file} must have zero inline DOM event handlers`);
+
+    const jsPath = path.join(demoRoot, "js", `${template.slug}.js`);
+    const js = fs.readFileSync(jsPath, "utf8");
+    assert.doesNotMatch(
+      js,
+      /innerHTML|insertAdjacentHTML|eval\s*\(|setAttribute\s*\(\s*["']style["']/i,
+      `js/${template.slug}.js must not use innerHTML, insertAdjacentHTML, eval(), or setAttribute("style", ...)`
+    );
+
+    const checkResult = spawnSync(process.execPath, ["--check", jsPath], { encoding: "utf8" });
+    assert.equal(
+      checkResult.status,
+      0,
+      checkResult.stderr || `js/${template.slug}.js should pass node --check`
+    );
   }
 });
 
 test("photo containers use stable responsive sizing so local images fill their design areas", () => {
-  const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
   const studioCss = fs.readFileSync(path.resolve(publicRoot, "..", "src", "styles", "studio.css"), "utf8");
-
-  assert.match(sampleCss, /figure,blockquote\s*\{\s*margin:0\s*\}/s);
-  assert.doesNotMatch(sampleCss, /font-family\s*:\s*Georgia/i, "Georgia breaks Vietnamese stacked diacritics on Windows");
-  assert.match(sampleCss, /\.sample-gallery\s*\{[^}]*repeat\(3,minmax\(0,1fr\)\)/s);
-  assert.match(sampleCss, /\.gallery-card\s*\{[^}]*\bheight:\s*280px/s);
-  assert.match(sampleCss, /\.story-visual\s*\{[^}]*\bheight:\s*330px/s);
-  assert.match(sampleCss, /\.sample-hero-media img\s*\{[^}]*\bheight:\s*auto/s);
-  assert.match(sampleCss, /\.gallery-card img\s*\{[^}]*\bobject-fit:\s*cover/s);
   assert.match(studioCss, /\.concept-card-media img\s*\{[^}]*\bposition:\s*absolute/s);
   assert.match(studioCss, /\.concept-card-media img\s*\{[^}]*\binset:\s*0/s);
-});
 
-test("wellness quote stays within its container at tablet widths", () => {
-  const sampleCss = fs.readFileSync(path.join(publicRoot, "demos", "templates.css"), "utf8");
-
-  assert.match(sampleCss, /\.wellness-quote\s*\{[^}]*\bmax-width:\s*100%/s);
-  assert.match(sampleCss, /\.wellness-quote\s*\{[^}]*\bmin-width:\s*0/s);
-  assert.match(sampleCss, /\.wellness-quote p\s*\{[^}]*\boverflow-wrap:\s*anywhere/s);
+  for (const template of templates) {
+    const css = fs.readFileSync(path.join(demoRoot, "css", `${template.slug}.css`), "utf8");
+    assert.doesNotMatch(css, /\bGeorgia\b/i, `css/${template.slug}.css must not use Georgia`);
+    assert.match(css, /\bobject-fit\s*:\s*cover/i, `css/${template.slug}.css should preserve object-fit: cover for media framing`);
+  }
 });
 
 test("sample pages use real local JPEG photos with accessible descriptions", () => {
@@ -95,8 +145,8 @@ test("sample pages use real local JPEG photos with accessible descriptions", () 
 });
 
 test("sample page content makes synthetic brands and product claims clear", () => {
-  const store = fs.readFileSync(path.join(publicRoot, "demos", "store.html"), "utf8");
-  const wellness = fs.readFileSync(path.join(publicRoot, "demos", "wellness.html"), "utf8");
+  const store = fs.readFileSync(path.join(demoRoot, "store.html"), "utf8");
+  const wellness = fs.readFileSync(path.join(demoRoot, "wellness.html"), "utf8");
   assert.match(store, /giá minh họa/i);
   assert.match(store, /không có chức năng mua hàng/i);
   assert.match(wellness, /không cung cấp dịch vụ/i);
@@ -105,7 +155,7 @@ test("sample page content makes synthetic brands and product claims clear", () =
 
 test("all 9 demo pages include canonical, OpenGraph preview, Twitter card, and skip-link accessibility", () => {
   for (const template of templates) {
-    const html = fs.readFileSync(path.join(publicRoot, "demos", template.file), "utf8");
+    const html = fs.readFileSync(path.join(demoRoot, template.file), "utf8");
     assert.match(html, new RegExp(`<link rel="canonical" href="https://mo-web-studio-five\\.vercel\\.app/demos/${template.file}">`));
     assert.match(html, /<meta property="og:title" content="[^"]+">/);
     assert.match(html, /<meta property="og:image" content="https:\/\/mo-web-studio-five\.vercel\.app\/images\/[^"]+\.jpg">/);

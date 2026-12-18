@@ -26,23 +26,24 @@ function getCssRule(css, selector) {
   return match[1];
 }
 
-function getCssColor(css, selector, property) {
-  const declarationPattern = new RegExp(`${property}\\s*:\\s*(#[\\da-f]{6})`, "i");
-  const localMatch = getCssRule(css, selector).match(declarationPattern);
-  if (localMatch) return localMatch[1];
-  if (selector !== ":root") {
-    const inheritedMatch = getCssRule(css, ":root").match(declarationPattern);
-    if (inheritedMatch) return inheritedMatch[1];
-  }
-  return null;
+function getRootDeclaration(css, property) {
+  const rootBody = getCssRule(css, ":root");
+  const escapedProp = property.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = rootBody.match(new RegExp(`(?:^|;|\\s)${escapedProp}\\s*:\\s*([^;]+)`, "i"));
+  return match ? match[1].trim() : null;
 }
 
-function getCssBackground(css, selector) {
-  const match = getCssRule(css, selector).match(/\bbackground\s*:\s*(#[\da-f]{6})/i);
-  if (match) return match[1];
-  const paper = getCssColor(css, selector, "--paper");
-  assert.ok(paper, `Missing paper background color for ${selector}`);
-  return paper;
+function getRootHexColor(css, property, fileLabel) {
+  const value = getRootDeclaration(css, property);
+  assert.ok(value, `${fileLabel} :root must define ${property}`);
+  const hexMatch = value.match(/^#[\da-f]{6}$/i);
+  assert.ok(hexMatch, `${fileLabel} :root ${property} must be a 6-digit hex color, got "${value}"`);
+  return hexMatch[0];
+}
+
+function primaryFontFamily(fontStack, fileLabel, property) {
+  assert.ok(fontStack, `${fileLabel} :root must define ${property}`);
+  return fontStack.split(",")[0].trim().replace(/^["']|["']$/g, "");
 }
 
 function relativeLuminance(hex) {
@@ -61,51 +62,40 @@ function contrastRatio(first, second) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-test("demo text color tokens meet WCAG AA on paper, card, and dark strip surfaces", () => {
-  const css = fs.readFileSync(path.join(demoRoot, "templates.css"), "utf8");
-  const rootMuted = getCssColor(css, ":root", "--muted");
-  const themes = [
-    { selector: ".theme-interior", usesRootMuted: true },
-    { selector: ".theme-shop", usesRootMuted: true },
-    { selector: ".theme-wellness", usesRootMuted: true },
-    { selector: ".theme-luxury", usesRootMuted: false }
-  ];
+test("all 9 bespoke demo CSS files meet WCAG AA contrast across paper, surface, and deep tokens", () => {
+  for (const page of demoPages) {
+    const slug = page.replace(/\.html$/, "");
+    const cssFile = `css/${slug}.css`;
+    const css = fs.readFileSync(path.join(demoRoot, cssFile), "utf8");
 
-  for (const theme of themes) {
-    const paper = getCssBackground(css, theme.selector);
-    const card = getCssColor(css, theme.selector, "--white");
-    const deep = getCssColor(css, theme.selector, "--deep");
-    const accent = getCssColor(css, theme.selector, "--accent");
-    const accentOnDark = getCssColor(css, theme.selector, "--accent-on-dark");
-    const muted = theme.usesRootMuted ? rootMuted : getCssColor(css, theme.selector, "--muted");
+    const paper = getRootHexColor(css, "--paper", cssFile);
+    const surface = getRootHexColor(css, "--surface", cssFile);
+    const ink = getRootHexColor(css, "--ink", cssFile);
+    const muted = getRootHexColor(css, "--muted", cssFile);
+    const accent = getRootHexColor(css, "--accent", cssFile);
+    const deep = getRootHexColor(css, "--deep", cssFile);
+    const accentOnDark = getRootHexColor(css, "--accent-on-dark", cssFile);
 
-    assert.ok(card, `${theme.selector} must define or inherit the card background token`);
-    assert.ok(deep, `${theme.selector} must define the dark strip background token`);
-    assert.ok(accent, `${theme.selector} must define its accent token`);
-    assert.ok(accentOnDark, `${theme.selector} must define its accessible dark-surface accent token`);
-    assert.ok(muted, `${theme.selector} must define or inherit its muted text token`);
-
-    for (const background of [paper, card]) {
+    for (const background of [paper, surface]) {
       assert.ok(
-        contrastRatio(accent, background) >= 4.5,
-        `${theme.selector} accent ${accent} has insufficient contrast on ${background}`
+        contrastRatio(ink, background) >= 4.5,
+        `${cssFile} --ink (${ink}) has insufficient contrast on ${background}`
       );
       assert.ok(
         contrastRatio(muted, background) >= 4.5,
-        `${theme.selector} muted text ${muted} has insufficient contrast on ${background}`
+        `${cssFile} --muted (${muted}) has insufficient contrast on ${background}`
+      );
+      assert.ok(
+        contrastRatio(accent, background) >= 4.5,
+        `${cssFile} --accent (${accent}) has insufficient contrast on ${background}`
       );
     }
+
     assert.ok(
       contrastRatio(accentOnDark, deep) >= 4.5,
-      `${theme.selector} dark-surface accent ${accentOnDark} has insufficient contrast on ${deep}`
+      `${cssFile} --accent-on-dark (${accentOnDark}) has insufficient contrast on --deep (${deep})`
     );
   }
-
-  assert.match(
-    css,
-    /\.sample-strip\s+\.sample-kicker\s*\{[^}]*color\s*:\s*var\(--accent-on-dark,\s*#f8f7f0\)/s,
-    "sample strip kickers must use a separate light accent token on dark backgrounds"
-  );
 });
 
 test("all demo photos prefer smaller local WebP sources with JPEG fallbacks and reserved dimensions", () => {
@@ -117,16 +107,20 @@ test("all demo photos prefer smaller local WebP sources with JPEG fallbacks and 
     assert.ok(imageTags.length > 0, `${page} should include photographic content`);
     assert.equal(pictureBlocks.length, imageTags.length, `${page} must wrap every image in exactly one picture element`);
 
-    for (const imageTag of imageTags) {
+    for (const pictureContent of pictureBlocks) {
+      const imgsInPicture = [...pictureContent.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
+      assert.equal(imgsInPicture.length, 1, `${page} each picture element must contain exactly one img`);
+      const imageTag = imgsInPicture[0];
+
       const jpegSource = imageTag.match(/\bsrc="([^"]+)"/)?.[1];
       assert.match(jpegSource ?? "", /\.jpe?g$/i, `${page} must preserve a JPEG fallback`);
       assert.match(imageTag, /\balt="[^"]+"/, `${page} photos need meaningful alternative text`);
       assert.match(imageTag, /\bwidth="\d+"/, `${page} photos need intrinsic width to reserve layout space`);
       assert.match(imageTag, /\bheight="\d+"/, `${page} photos need intrinsic height to reserve layout space`);
 
-      const matchingPictures = pictureBlocks.filter((picture) => picture.includes(imageTag));
-      assert.equal(matchingPictures.length, 1, `${page} image must be inside exactly one picture element`);
-      const sourceTag = matchingPictures[0].match(/<source\b[^>]*>/i)?.[0] ?? "";
+      const sourcesInPicture = [...pictureContent.matchAll(/<source\b[^>]*>/gi)].map((match) => match[0]);
+      assert.equal(sourcesInPicture.length, 1, `${page} each picture element must contain one WebP source`);
+      const sourceTag = sourcesInPicture[0];
       assert.match(sourceTag, /\btype="image\/webp"/, `${page} should prefer WebP when supported`);
       const webpSource = sourceTag.match(/\bsrcset="([^"]+)"/)?.[1];
       assert.match(webpSource ?? "", /\.webp$/i, `${page} WebP candidate should use a local .webp asset`);
@@ -148,35 +142,50 @@ test("all demo photos prefer smaller local WebP sources with JPEG fallbacks and 
   }
 });
 
-test("demo themes separate typography per subject and self-host all referenced woff2 fonts", () => {
-  const css = fs.readFileSync(path.join(demoRoot, "templates.css"), "utf8");
-  const fontUrls = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+\.woff2)"\)/g)];
-  assert.ok(fontUrls.length >= 58, `expected self-hosted woff2 fonts in templates.css, got ${fontUrls.length}`);
-  for (const [, rel] of fontUrls) {
-    const fontPath = path.join(publicRoot, rel);
-    assert.ok(fs.existsSync(fontPath), `missing self-hosted font ${rel}`);
-    assert.equal(fs.readFileSync(fontPath).subarray(0, 4).toString("ascii"), "wOF2", `${rel} must be valid WOFF2`);
-  }
-
-  assert.match(getCssRule(css, ".theme-luxury"), /"Playfair Display"/);
-  assert.match(getCssRule(css, ".theme-restaurant"), /"Newsreader"/);
-  assert.match(getCssRule(css, ".theme-resort"), /"Cormorant Garamond"/);
-  assert.match(getCssRule(css, ".theme-interior"), /"Fraunces"/);
-  assert.match(getCssRule(css, ".theme-wellness"), /"Fraunces"/);
-  assert.match(getCssRule(css, ".theme-cafe"), /"Bricolage Grotesque"/);
-  assert.match(getCssRule(css, ".theme-shop"), /"Fraunces"/);
-  assert.match(getCssRule(css, ".theme-saas"), /"Archivo"/);
-  assert.match(getCssRule(css, ".theme-prodark"), /"Bricolage Grotesque"/);
+test("all 9 demo CSS files self-host valid woff2 fonts, enforce unique display/body pairings, avoid Georgia, and support reduced motion", () => {
+  const fontPairings = [];
 
   for (const page of demoPages) {
-    const html = fs.readFileSync(path.join(demoRoot, page), "utf8");
-    const hasRichModule = html.includes("demo-ledger") || html.includes("demo-timeline");
-    assert.ok(hasRichModule, `${page} must include rich editorial ledger or timeline depth`);
+    const slug = page.replace(/\.html$/, "");
+    const cssFile = `css/${slug}.css`;
+    const css = fs.readFileSync(path.join(demoRoot, cssFile), "utf8");
+
+    const displayFont = primaryFontFamily(getRootDeclaration(css, "--font-display"), cssFile, "--font-display");
+    const bodyFont = primaryFontFamily(getRootDeclaration(css, "--font-body"), cssFile, "--font-body");
+    const monoFont = primaryFontFamily(getRootDeclaration(css, "--font-mono"), cssFile, "--font-mono");
+    assert.ok(monoFont, `${cssFile} :root must define --font-mono`);
+    fontPairings.push(`${displayFont} / ${bodyFont}`);
+
+    const fontUrls = [...css.matchAll(/url\(["']?\.\.\/\.\.\/(fonts\/[^"')]+\.woff2)["']?\)/g)];
+    assert.ok(fontUrls.length >= 6, `${cssFile} should self-host its @font-face woff2 assets, got ${fontUrls.length}`);
+    for (const [, rel] of fontUrls) {
+      const fontPath = path.join(publicRoot, rel);
+      assert.ok(fs.existsSync(fontPath), `${cssFile} references missing self-hosted font ${rel}`);
+      assert.equal(fs.readFileSync(fontPath).subarray(0, 4).toString("ascii"), "wOF2", `${rel} must be valid WOFF2`);
+    }
+
+    assert.doesNotMatch(css, /\bGeorgia\b/i, `${cssFile} must not reference Georgia (breaks Vietnamese diacritics on Windows)`);
+    assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/i, `${cssFile} must respect prefers-reduced-motion: reduce`);
+    assert.doesNotMatch(css, /border-radius:\s*999px/i, `${cssFile} should avoid uniform plastic 999px pill radii`);
   }
 
-  assert.match(getCssRule(css, ".theme-luxury"), /--radius:\s*0px/);
-  assert.match(getCssRule(css, ".theme-prodark"), /--radius:\s*2px/);
-  assert.doesNotMatch(css, /border-radius:\s*999px/i, "demos should avoid uniform plastic 999px pill radii");
+  assert.equal(
+    new Set(fontPairings).size,
+    demoPages.length,
+    `each of the 9 demos must have a unique (font-display, font-body) pairing; got: ${fontPairings.join(", ")}`
+  );
+
+  const luxuryCss = fs.readFileSync(path.join(demoRoot, "css", "luxury.css"), "utf8");
+  const studioDarkCss = fs.readFileSync(path.join(demoRoot, "css", "studio-dark.css"), "utf8");
+  assert.match(getCssRule(luxuryCss, ":root"), /--radius:\s*0px/);
+  assert.match(getCssRule(studioDarkCss, ":root"), /--radius:\s*2px/);
+});
+
+test("wellness quote stays within its container at tablet widths", () => {
+  const wellnessCss = fs.readFileSync(path.join(demoRoot, "css", "wellness.css"), "utf8");
+  assert.match(wellnessCss, /\.wellness-quote\s*\{[^}]*\bmax-width:\s*100%/s);
+  assert.match(wellnessCss, /\.wellness-quote\s*\{[^}]*\bmin-width:\s*0/s);
+  assert.match(wellnessCss, /\.wellness-quote p\s*\{[^}]*\boverflow-wrap:\s*anywhere/s);
 });
 
 test("mobile drawer synchronously unlocks body scroll before scrolling to #brief", () => {

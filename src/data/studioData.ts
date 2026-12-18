@@ -1,15 +1,49 @@
 export type ConceptCategory = "all" | "space" | "commerce" | "tech";
 
+export const WIZARD_INDUSTRIES = [
+  "Nội thất & Kiến trúc",
+  "Thời trang & Luxury",
+  "Nhà hàng & Cà phê",
+  "Nghỉ dưỡng & Resort",
+  "Công nghệ & SaaS / AI",
+  "Thương mại & Bán lẻ",
+  "Dịch vụ & Doanh nghiệp",
+  "Y tế, Spa & Giáo dục",
+  "Ngành nghề khác (tự nhập)"
+] as const;
+
+export const WIZARD_STYLES = [
+  { id: "dark-pro", name: "Dark Obsidian Editorial", desc: "Nền tối tương phản sâu, viền mảnh và chữ hiển thị sắc nét" },
+  { id: "light-swiss", name: "Sáng tối giản Swiss Grid", desc: "Nền sáng thoáng, cấu trúc lưới rõ ràng, dễ đọc" },
+  { id: "warm-luxury", name: "Warm Luxury Lookbook", desc: "Tông kem ấm, điểm nhấn đồng cổ điển, tinh tế như tạp chí" },
+  { id: "bold-contrast", name: "Tương phản Editorial", desc: "Kết hợp xen kẽ nền sáng và băng tối nổi bật theo phân khu" },
+  { id: "brand-guide", name: "Theo bộ nhận diện sẵn có", desc: "Bám sát logo, bảng màu và tài liệu thương hiệu của bạn" }
+] as const;
+
+export interface ConceptPreset {
+  readonly tierId: string;
+  readonly industry: string;
+  readonly styleId: string;
+  readonly conceptName: string;
+  readonly nonce: number;
+}
+
 export interface ConceptItem {
   readonly id: string;
   readonly name: string;
   readonly tag: string;
   readonly category: Exclude<ConceptCategory, "all">;
+  readonly domain: string;
+  readonly budgetLabel: string;
+  readonly recommendedTierId: "landing" | "business" | "commerce";
+  readonly styleId: (typeof WIZARD_STYLES)[number]["id"];
+  readonly wizardIndustry: (typeof WIZARD_INDUSTRIES)[number];
   readonly href: string;
   readonly image: string;
   readonly imageTop?: boolean;
   readonly alt: string;
   readonly summary: string;
+  readonly layoutNote: string;
   readonly palette: readonly [string, string, string];
   readonly pills: readonly [string, string];
 }
@@ -73,109 +107,163 @@ export const CONCEPTS: readonly ConceptItem[] = [
     name: "FORME Studio",
     tag: "Nội thất & Kiến trúc",
     category: "space",
+    domain: "forme-studio.vn",
+    budgetLabel: "Từ 9,9 tr",
+    recommendedTierId: "business",
+    styleId: "warm-luxury",
+    wizardIndustry: "Nội thất & Kiến trúc",
     href: "/demos/interior.html",
     image: "/images/interior-modern.jpg",
     alt: "Phòng khách duplex tối giản với cầu thang gỗ và ánh sáng tự nhiên",
-    summary: "Tông kem ấm tối giản, lưới khoảng thở rộng cho portfolio kiến trúc và quy trình thiết kế.",
-    palette: ["#f4efe6", "#25251f", "#b56c4f"],
-    pills: ["Editorial", "Portfolio"]
+    summary: "Tông đá vôi ấm kết hợp sắc đất nung, hệ lưới kiến trúc bất đối xứng cho hồ sơ công trình.",
+    layoutNote: "Lọc loại hình công trình & tra cứu bảng mẫu vật liệu trực tiếp",
+    palette: ["#f1eee6", "#1f201b", "#8a442d"],
+    pills: ["Lưới bất đối xứng", "Lọc & Vật liệu"]
   },
   {
     id: "studio-dark",
     name: "VECTRA Lab",
-    tag: "AI & Apple Pro Dark",
+    tag: "Hạ tầng AI & Dark Tech",
     category: "tech",
+    domain: "vectra-lab.ai",
+    budgetLabel: "Từ 9,9 tr",
+    recommendedTierId: "business",
+    styleId: "dark-pro",
+    wizardIndustry: "Công nghệ & SaaS / AI",
     href: "/demos/studio-dark.html",
     image: "/images/hardware-dark.jpg",
     alt: "Không gian làm việc nền tối tối giản cho sản phẩm AI",
-    summary: "Nền tối obsidian chuẩn Linear & Apple Pro, viền kính mảnh và lưới Bento cho sản phẩm AI.",
-    palette: ["#06080f", "#60a5fa", "#e2e8f0"],
-    pills: ["Apple Pro", "Dark AI"]
+    summary: "Nền tối sâu chuẩn phòng lab kỹ thuật, khối Bento chính xác 2px và bảng điều khiển luồng xử lý.",
+    layoutNote: "Chuyển đổi chế độ Gateway & thanh trượt ước lượng độ trễ p99",
+    palette: ["#06080f", "#60a5fa", "#f8fafc"],
+    pills: ["Monolith Dark", "Telemetry Live"]
   },
   {
     id: "resort",
     name: "SÓNG Retreat",
     tag: "Nghỉ dưỡng & Resort",
     category: "space",
+    domain: "song-retreat.vn",
+    budgetLabel: "Từ 9,9 tr",
+    recommendedTierId: "business",
+    styleId: "warm-luxury",
+    wizardIndustry: "Nghỉ dưỡng & Resort",
     href: "/demos/resort.html",
     image: "/images/resort-villa.jpg",
     alt: "Khu nghỉ dưỡng ven biển lúc hoàng hôn với hồ bơi phản chiếu ánh đèn ấm",
-    summary: "Phong cách Aman Resorts với ảnh tràn khung, sắc xanh biển sâu và bố cục biệt thự tĩnh tại.",
+    summary: "Ảnh toàn khung kết hợp sắc xanh vịnh sâu, tôn vinh kiến trúc biệt thự ven biển tĩnh tại.",
+    layoutNote: "Chọn phân khu biệt thự & chuyển đổi nhịp trải nghiệm theo giờ",
     palette: ["#f3efe8", "#0c1d20", "#0f5c5c"],
-    pills: ["Resort", "Toàn khung"]
+    pills: ["Toàn khung", "Nhịp vịnh biển"]
   },
   {
     id: "luxury",
     name: "ATELIER VÕ",
     tag: "Thời trang & Luxury",
     category: "commerce",
+    domain: "atelier-vo.vn",
+    budgetLabel: "Từ 18,9 tr",
+    recommendedTierId: "commerce",
+    styleId: "warm-luxury",
+    wizardIndustry: "Thời trang & Luxury",
     href: "/demos/luxury.html",
     image: "/images/luxury-editorial.jpg",
     imageTop: true,
     alt: "Chân dung thời trang tối giản trên nền kem ấm",
-    summary: "Lookbook Paris nền alabaster và vàng champagne, tôn vinh phom dáng và chất liệu thủ công.",
-    palette: ["#f8f5f0", "#141210", "#9c7944"],
-    pills: ["Lookbook", "Luxury"]
+    summary: "Lookbook nền lụa alabaster và đồng cổ điển, cạnh sắc 0px tôn vinh phom dáng may đo thủ công.",
+    layoutNote: "Chuyển bản in Lookbook 01–04 & đối chiếu chế độ may đo Bespoke",
+    palette: ["#f8f5f0", "#141210", "#72552a"],
+    pills: ["Lookbook 4:5", "May đo Bespoke"]
   },
   {
     id: "saas",
     name: "KHOÁI Flow",
     tag: "Công nghệ & SaaS",
     category: "tech",
+    domain: "khoai-flow.vn",
+    budgetLabel: "Từ 9,9 tr",
+    recommendedTierId: "business",
+    styleId: "light-swiss",
+    wizardIndustry: "Công nghệ & SaaS / AI",
     href: "/demos/saas.html",
     image: "/images/saas-workspace.jpg",
     alt: "Bàn làm việc 2 màn hình cho phát triển phần mềm và UI",
-    summary: "Xanh cobalt hiện đại, lưới Bento bất đối xứng làm rõ tính năng B2B và cấu trúc gói.",
-    palette: ["#f3f6fb", "#2457d6", "#0f172a"],
-    pills: ["SaaS B2B", "Bento Grid"]
+    summary: "Xanh cobalt trên nền băng sáng, cấu trúc Bento làm rõ luồng phê duyệt B2B và bảng giá 3 tầng.",
+    layoutNote: "Lọc bảng Kanban theo phòng ban & chuyển đổi chu kỳ thanh toán năm",
+    palette: ["#f3f6fb", "#1d4ed8", "#0f172a"],
+    pills: ["SaaS B2B", "Kanban & Chu kỳ"]
   },
   {
     id: "cafe",
     name: "NÂU Roastery",
     tag: "Cà phê & F&B",
     category: "commerce",
+    domain: "nau-roastery.vn",
+    budgetLabel: "Từ 5,9 tr",
+    recommendedTierId: "landing",
+    styleId: "dark-pro",
+    wizardIndustry: "Nhà hàng & Cà phê",
     href: "/demos/cafe.html",
     image: "/images/cafe-espresso.jpg",
     alt: "Ly espresso nóng tại không gian quán cà phê ấm cúng",
-    summary: "Nền tối espresso tương phản đồng ấm, bố cục bảng thực đơn và không gian xưởng rang.",
-    palette: ["#171412", "#c78652", "#efe4d6"],
-    pills: ["Dark F&B", "Thực đơn"]
+    summary: "Nền tối espresso tương phản đồng rang ấm, tích hợp bảng thực đơn bar và biểu đồ mức độ rang.",
+    layoutNote: "Chuyển tab thực đơn & tính lượng nước pha Pour-Over theo gam hạt",
+    palette: ["#171412", "#d89b52", "#f4ede2"],
+    pills: ["Xưởng rang Dark", "Tính tỷ lệ pha"]
   },
   {
     id: "store",
     name: "LÁ & HẠT",
     tag: "Thương mại & Bán lẻ",
     category: "commerce",
+    domain: "la-va-hat.vn",
+    budgetLabel: "Từ 18,9 tr",
+    recommendedTierId: "commerce",
+    styleId: "light-swiss",
+    wizardIndustry: "Thương mại & Bán lẻ",
     href: "/demos/store.html",
     image: "/images/food-preserves.jpg",
     alt: "Thực phẩm hữu cơ và nguyên liệu tươi trên nền sáng tối giản",
-    summary: "Xanh lá editorial mộc mạc, làm nổi bật bộ sưu tập sản phẩm và câu chuyện nguồn gốc.",
-    palette: ["#f2f0e6", "#354a32", "#87a36f"],
-    pills: ["Bán lẻ", "Sản phẩm"]
+    summary: "Xanh tán lá trên nền yến mạch mộc mạc, trình bày kệ thực phẩm theo mùa và nhật ký thu hoạch.",
+    layoutNote: "Lọc danh mục nông sản & ghép hộp quà theo mùa minh họa",
+    palette: ["#f4f5ec", "#2f5229", "#525c4f"],
+    pills: ["Kệ nông sản", "Giỏ quà minh họa"]
   },
   {
     id: "wellness",
     name: "AN YÊN Studio",
     tag: "Dịch vụ & Wellness",
     category: "space",
+    domain: "an-yen.vn",
+    budgetLabel: "Từ 5,9 tr",
+    recommendedTierId: "landing",
+    styleId: "warm-luxury",
+    wizardIndustry: "Y tế, Spa & Giáo dục",
     href: "/demos/wellness.html",
     image: "/images/spa-room.jpg",
     alt: "Phòng trị liệu thư giãn ngập ánh sáng tự nhiên",
-    summary: "Nhịp chữ thư thái, bảng liệu trình tinh gọn và cảm giác không gian trị liệu yên tĩnh.",
-    palette: ["#f6f4ef", "#526152", "#b4a48d"],
-    pills: ["Wellness", "Liệu trình"]
+    summary: "Nhịp chữ thư thái trên nền vải lanh, dẫn dắt không gian trị liệu tĩnh lặng và bảng thông số âm học.",
+    layoutNote: "Gợi ý liệu trình theo vùng căng thẳng & bộ đếm nhịp thở 4-7-8",
+    palette: ["#f3efe7", "#3b5239", "#c7dfc3"],
+    pills: ["Trị liệu tĩnh tại", "Nhịp thở 4-7-8"]
   },
   {
     id: "restaurant",
     name: "BẾP MÙA",
     tag: "Nhà hàng & Ẩm thực",
     category: "commerce",
+    domain: "bep-mua.vn",
+    budgetLabel: "Từ 5,9 tr",
+    recommendedTierId: "landing",
+    styleId: "bold-contrast",
+    wizardIndustry: "Nhà hàng & Cà phê",
     href: "/demos/restaurant.html",
     image: "/images/restaurant-wine.jpg",
     alt: "Món khai vị theo mùa được phục vụ trong không gian nhà hàng ánh nến ấm",
-    summary: "Đỏ đất & bố cục tạp chí, đặt thực đơn theo mùa và câu chuyện bếp làm điểm nhấn.",
-    palette: ["#faf3ec", "#993b2a", "#2c1d18"],
-    pills: ["Tạp chí", "Ẩm thực"]
+    summary: "Đỏ rượu vang đất nung và bố cục trang báo khổ rộng, tôn vinh thực đơn theo mùa và bếp mở.",
+    layoutNote: "Chuyển thực đơn theo mùa & tùy chọn ghép đồ uống kèm món",
+    palette: ["#faf3ec", "#9a3412", "#231916"],
+    pills: ["Tạp chí ẩm thực", "Tasting Menu"]
   }
 ];
 
@@ -251,7 +339,7 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     daysMin: 10,
     daysMax: 14,
     featured: true,
-    desc: "Website đa trang chuẩn quốc tế giúp khách hàng tin tưởng tay nghề ngay lần đầu truy cập.",
+    desc: "Website đa trang chuẩn mực giúp khách hàng tin tưởng tay nghề ngay lần đầu truy cập.",
     features: [
       "Kiến trúc nội dung theo mục tiêu kinh doanh",
       "Thiết kế riêng & chuyển động mượt 60fps",
@@ -279,25 +367,6 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     ]
   }
 ];
-
-export const WIZARD_INDUSTRIES = [
-  "Nội thất & Kiến trúc",
-  "Thời trang & Luxury",
-  "Nhà hàng & Cà phê",
-  "Nghỉ dưỡng & Resort",
-  "Công nghệ & SaaS / AI",
-  "Dịch vụ & Doanh nghiệp",
-  "Y tế, Spa & Giáo dục",
-  "Ngành nghề khác (tự nhập)"
-] as const;
-
-export const WIZARD_STYLES = [
-  { id: "dark-pro", name: "Dark Editorial Apple Pro", desc: "Nền đen carbon sang trọng, chữ lớn, ảnh rực nét" },
-  { id: "light-swiss", name: "Sáng tối giản Stripe / Swiss", desc: "Nền sáng thoáng, cấu trúc rõ ràng, dễ đọc" },
-  { id: "warm-luxury", name: "Warm Luxury Lookbook", desc: "Tông kem ấm, vàng champagne, tinh tế như tạp chí" },
-  { id: "bold-contrast", name: "Tương phản Editorial", desc: "Kết hợp xen kẽ nền sáng & đảo tối nổi bật" },
-  { id: "brand-guide", name: "Theo bộ nhận diện sẵn có", desc: "Bám sát logo, bảng màu và tài liệu thương hiệu của bạn" }
-] as const;
 
 export const WIZARD_ADDONS: readonly AddonItem[] = [
   { id: "bilingual", name: "Song ngữ Việt / Anh", desc: "Chuyển ngôn ngữ mượt cho khách quốc tế", price: 2.0, days: 3 },

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5ec">
   <meta name="description" content="LÁ &amp; HẠT — Cửa hàng thực phẩm tự nhiên tuyển chọn theo mùa: trà hoa sấy lạnh, granola nướng chậm và mật ong rừng đóng hũ thủy tinh.">
-  <title>LÁ & HẠT — Thực phẩm tự nhiên theo mùa</title>
+  <title>LÁ &amp; HẠT — Thực phẩm tự nhiên theo mùa</title>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mo-web-studio-five.vercel.app/demos/store.html">
   <meta property="og:type" content="website">
@@ -17,32 +17,38 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/food-preserves.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/store.css">
+  <script src="./js/store.js" defer></script>
 </head>
-<body class="theme-shop">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">LÁ &amp; HẠT <small>Natural pantry</small></a>
-      <nav class="sample-links" aria-label="Điều hướng website LÁ &amp; HẠT">
+
+  <header class="pantry-header">
+    <div class="pantry-shell pantry-nav-row">
+      <a class="pantry-brand" href="../index.html#mau-thiet-ke">LÁ &amp; HẠT <small>Natural pantry</small></a>
+      <nav class="pantry-links" aria-label="Điều hướng website LÁ &amp; HẠT">
         <a href="#collection">Sản phẩm</a>
         <a href="#story">Câu chuyện</a>
         <a href="#values">Giá trị</a>
         <a href="../index.html#brief">Liên hệ</a>
       </nav>
-      <a class="sample-button" href="#collection">Khám phá bộ sưu tập <span aria-hidden="true">↓</span></a>
+      <a class="pantry-btn" href="#collection">Khám phá bộ sưu tập <span aria-hidden="true">↓</span></a>
     </div>
   </header>
+
   <main id="main">
-    <section class="sample-shell sample-hero">
-      <div class="sample-hero-copy">
-        <p class="sample-kicker">Tủ thực phẩm tự nhiên · Thu hoạch theo mùa</p>
+    <section class="pantry-shell pantry-hero">
+      <div class="pantry-hero-copy">
+        <p class="pantry-kicker">Tủ thực phẩm tự nhiên · Thu hoạch theo mùa</p>
         <h1>Sống xanh,<br>chọn điều lành.</h1>
         <p>Trà thảo mộc sấy lạnh, hạt dinh dưỡng nướng chậm và gia vị lên men thủ công từ các nông hộ nhỏ — đóng mẻ vừa đủ dùng để giữ trọn hương vị nguyên bản.</p>
-        <a class="sample-button" href="#collection">Xem bộ sưu tập <span aria-hidden="true">↓</span></a>
+        <div class="pantry-hero-actions">
+          <a class="pantry-btn" href="#collection">Xem kệ thực phẩm <span aria-hidden="true">↓</span></a>
+          <a class="pantry-btn pantry-btn--outline" href="#story">Nguồn nguyên liệu</a>
+        </div>
         <p class="concept-disclosure">Concept tự xây dựng · thương hiệu, sản phẩm và giá là minh họa; ảnh sử dụng là ảnh stock.</p>
       </div>
-      <figure class="sample-hero-media">
+      <figure class="pantry-hero-media">
         <picture>
           <source type="image/webp" srcset="../images/food-preserves.webp">
           <img src="../images/food-preserves.jpg" alt="Ảnh chụp thật các hũ thực phẩm được xếp trên kệ cửa hàng" fetchpriority="high" decoding="async" width="960" height="640">
@@ -51,82 +57,170 @@
       </figure>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
+    <section class="standards-section">
+      <div class="pantry-shell">
         <dl class="demo-specs-bar" aria-label="Tiêu chuẩn đóng gói và thu hoạch">
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">BAO BÌ TÁI CHẾ</dt>
-            <dd class="demo-spec-value">100% hũ thủy tinh</dd>
+            <dt>BAO BÌ TÁI CHẾ</dt>
+            <dd>100% hũ thủy tinh</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">NGUỒN NGUYÊN LIỆU</dt>
-            <dd class="demo-spec-value">Thu hoạch theo vụ</dd>
+            <dt>NGUỒN NGUYÊN LIỆU</dt>
+            <dd>Thu hoạch theo vụ</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">CAM KẾT MÔI TRƯỜNG</dt>
-            <dd class="demo-spec-value">Không nhựa dùng một lần</dd>
+            <dt>CAM KẾT MÔI TRƯỜNG</dt>
+            <dd>Không nhựa dùng một lần</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">VÒNG QUAY KỆ HÀNG</dt>
-            <dd class="demo-spec-value">Mẻ mới mỗi 30 ngày</dd>
+            <dt>VÒNG QUAY KỆ HÀNG</dt>
+            <dd>Mẻ mới mỗi 30 ngày</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="sample-section" id="collection">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Điều lành<br>mỗi ngày.</h2>
+    <section class="pantry-section" id="collection">
+      <div class="pantry-shell">
+        <div class="pantry-section-head">
+          <div>
+            <p class="pantry-kicker">01 / KỆ PANTRY THEO MÙA</p>
+            <h2>Điều lành mỗi ngày.</h2>
+          </div>
           <p>Mỗi tuần cửa hàng chỉ đóng mẻ nhỏ 30–50 hũ cho từng nhóm trà, hạt và thực phẩm lên men để đảm bảo độ giòn và tinh dầu tự nhiên.</p>
         </div>
-        <div class="shop-feature-grid">
-          <article class="shop-product">
-            <div class="product-visual">
-              <picture>
-                <source type="image/webp" srcset="../images/herbal-tea-jars.webp">
-                <img class="product-photo" src="../images/herbal-tea-jars.jpg" alt="Ảnh chụp thật nhiều loại trà thảo mộc được bày trong hũ thủy tinh" loading="lazy" decoding="async" width="960" height="1608">
-              </picture>
-            </div>
-            <div class="shop-product-copy">
-              <h3>Trà hoa dịu nhẹ</h3>
-              <p>Trà thảo mộc · Hũ 20 túi lọc lụa ngô</p>
-              <span class="shop-price-note">Giá minh họa · 129.000đ</span>
-            </div>
-          </article>
-          <article class="shop-product">
-            <div class="product-visual">
-              <picture>
-                <source type="image/webp" srcset="../images/granola-nuts.webp">
-                <img class="product-photo" src="../images/granola-nuts.jpg" alt="Ảnh chụp thật granola và các loại hạt cho bữa sáng" loading="lazy" decoding="async" width="960" height="1440">
-              </picture>
-            </div>
-            <div class="shop-product-copy">
-              <h3>Granola hạt dinh dưỡng</h3>
-              <p>Bữa sáng · Hũ thủy tinh 350g</p>
-              <span class="shop-price-note">Giá minh họa · 159.000đ</span>
-            </div>
-          </article>
-          <article class="shop-product">
-            <div class="product-visual">
-              <picture>
-                <source type="image/webp" srcset="../images/food-preserves.webp">
-                <img class="product-photo" src="../images/food-preserves.jpg" alt="Ảnh chụp thật các sản phẩm thực phẩm đóng hũ trên kệ" loading="lazy" decoding="async" width="960" height="640">
-              </picture>
-            </div>
-            <div class="shop-product-copy">
-              <h3>Thực phẩm muối đóng hũ</h3>
-              <p>Đồ khô &amp; lên men · Hũ thủy tinh 400g</p>
-              <span class="shop-price-note">Giá minh họa · 115.000đ</span>
-            </div>
-          </article>
+
+        <div class="pantry-filter-bar">
+          <div class="filter-group" role="group" aria-label="Lọc danh mục thực phẩm theo nhóm">
+            <button type="button" class="filter-btn" aria-pressed="true" data-pantry-filter="all">Tất cả</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-pantry-filter="tea">Trà hoa</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-pantry-filter="nuts">Hạt &amp; Granola</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-pantry-filter="honey">Mật &amp; Gia vị</button>
+          </div>
+          <p class="filter-count" id="pantry-filter-count" aria-live="polite">Đang hiển thị 6 / 6 hũ mẫu</p>
         </div>
-        <p class="legal-note">Giá, mô tả và tên sản phẩm là dữ liệu minh họa cho danh mục trưng bày; trang không có chức năng mua hàng.</p>
+
+        <div class="pantry-layout">
+          <div>
+            <div class="shop-feature-grid">
+              <article class="shop-product" data-category="tea">
+                <div class="product-visual">
+                  <picture>
+                    <source type="image/webp" srcset="../images/herbal-tea-jars.webp">
+                    <img class="product-photo" src="../images/herbal-tea-jars.jpg" alt="Ảnh chụp thật nhiều loại trà thảo mộc được bày trong hũ thủy tinh" loading="lazy" decoding="async" width="960" height="1608">
+                  </picture>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">TRÀ HOA · LÔ HƯNG YÊN</span>
+                  <h3>Trà hoa dịu nhẹ</h3>
+                  <p>Cúc chi sấy lạnh · Hũ 20 túi lọc lụa ngô</p>
+                  <span class="shop-price-note">Giá minh họa · 129.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-tea-1" data-jar-name="Trà hoa dịu nhẹ" data-jar-price="129000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+
+              <article class="shop-product" data-category="nuts">
+                <div class="product-visual">
+                  <picture>
+                    <source type="image/webp" srcset="../images/granola-nuts.webp">
+                    <img class="product-photo" src="../images/granola-nuts.jpg" alt="Ảnh chụp thật granola và các loại hạt cho bữa sáng" loading="lazy" decoding="async" width="960" height="1440">
+                  </picture>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">HẠT &amp; GRANOLA · BÌNH PHƯỚC</span>
+                  <h3>Granola hạt dinh dưỡng</h3>
+                  <p>Nướng chậm 135°C · Hũ thủy tinh 350g</p>
+                  <span class="shop-price-note">Giá minh họa · 159.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-nuts-1" data-jar-name="Granola hạt dinh dưỡng" data-jar-price="159000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+
+              <article class="shop-product" data-category="honey">
+                <div class="product-visual">
+                  <picture>
+                    <source type="image/webp" srcset="../images/food-preserves.webp">
+                    <img class="product-photo" src="../images/food-preserves.jpg" alt="Ảnh chụp thật các sản phẩm thực phẩm đóng hũ trên kệ" loading="lazy" decoding="async" width="960" height="640">
+                  </picture>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">MẬT &amp; GIA VỊ · LÊN MEN</span>
+                  <h3>Thực phẩm muối đóng hũ</h3>
+                  <p>Đồ khô &amp; lên men · Hũ thủy tinh 400g</p>
+                  <span class="shop-price-note">Giá minh họa · 115.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-honey-1" data-jar-name="Thực phẩm muối đóng hũ" data-jar-price="115000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+
+              <article class="shop-product" data-category="tea">
+                <div class="product-label-plate">
+                  <span>MÃ LÔ · TR-04</span>
+                  <strong>Cúc Chi &amp; Táo Đỏ</strong>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">TRÀ HOA · VỤ ĐÔNG XUÂN</span>
+                  <h3>Trà Hoa Cúc Chi &amp; Táo Đỏ</h3>
+                  <p>Sấy lạnh giữ tinh dầu · Hũ 120g</p>
+                  <span class="shop-price-note">Giá minh họa · 220.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-tea-2" data-jar-name="Trà Hoa Cúc Chi &amp; Táo Đỏ" data-jar-price="220000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+
+              <article class="shop-product" data-category="nuts">
+                <div class="product-label-plate">
+                  <span>MÃ LÔ · HT-07</span>
+                  <strong>Hạt Điều Rang Củi</strong>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">HẠT &amp; GRANOLA · NGUYÊN VỊ</span>
+                  <h3>Hạt Điều Vỏ Lụa Bình Phước</h3>
+                  <p>Rang muối hồng nhẹ · Hũ thủy tinh 320g</p>
+                  <span class="shop-price-note">Giá minh họa · 195.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-nuts-2" data-jar-name="Hạt Điều Vỏ Lụa Bình Phước" data-jar-price="195000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+
+              <article class="shop-product" data-category="honey">
+                <div class="product-label-plate">
+                  <span>MÃ LÔ · GV-09</span>
+                  <strong>Mật Hoa Cà Phê</strong>
+                </div>
+                <div class="shop-product-copy">
+                  <span class="shop-product-tag">MẬT &amp; GIA VỊ · ĐẮK LẮK</span>
+                  <h3>Mật Ong Rừng Hoa Cà Phê</h3>
+                  <p>Lọc thô giữ phấn hoa · Hũ nắp thiếc 380ml</p>
+                  <span class="shop-price-note">Giá minh họa · 260.000đ</span>
+                  <button type="button" class="jar-select-btn" aria-pressed="false" data-jar-id="jar-honey-2" data-jar-name="Mật Ong Rừng Hoa Cà Phê" data-jar-price="260000">Chọn vào hộp mẫu</button>
+                </div>
+              </article>
+            </div>
+            <p class="legal-note">Giá, mô tả và tên sản phẩm là dữ liệu minh họa cho danh mục trưng bày; trang không có chức năng mua hàng.</p>
+          </div>
+
+          <aside class="giftbox-composer" aria-label="Bảng dự trù hộp quà theo mùa minh họa">
+            <div class="giftbox-head">
+              <h3>Hộp quà theo mùa</h3>
+              <span class="giftbox-count" id="giftbox-count">0 / 4 hũ</span>
+            </div>
+            <p class="giftbox-note" id="giftbox-status" aria-live="polite">Chọn tối đa 4 hũ mẫu để xem cấu hình hộp quà giấy kraft tái chế.</p>
+            <ul class="giftbox-items" id="giftbox-items">
+              <li class="giftbox-empty">Chưa chọn hũ nào. Chọn tối đa 4 hũ ở kệ bên trái để xem dự trù hộp quà minh họa.</li>
+            </ul>
+            <div class="giftbox-summary">
+              <span>Tổng giá minh họa</span>
+              <strong id="giftbox-total">0đ (giá minh họa)</strong>
+            </div>
+            <div class="giftbox-actions">
+              <button type="button" class="giftbox-reset-btn" id="giftbox-reset">Xóa lựa chọn</button>
+              <a class="pantry-btn" href="../index.html#brief">Tư vấn web bán lẻ ↗</a>
+            </div>
+            <p class="giftbox-disclaimer">Công cụ xem trước hộp quà mang tính minh họa — trang không có chức năng mua hàng hay thanh toán trực tuyến.</p>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="sample-section" id="story">
-      <div class="sample-shell story-layout">
+    <section class="story-band" id="story">
+      <div class="pantry-shell story-layout">
         <div class="story-visual">
           <picture>
             <source type="image/webp" srcset="../images/food-preserves.webp">
@@ -134,18 +228,21 @@
           </picture>
         </div>
         <div class="story-copy">
-          <p class="sample-kicker">CÂU CHUYỆN NGUỒN NGUYÊN LIỆU</p>
+          <p class="pantry-kicker">02 / CÂU CHUYỆN NGUỒN NGUYÊN LIỆU</p>
           <h2>Gần gũi với thiên nhiên, vừa vặn với nhịp sống.</h2>
           <p>LÁ &amp; HẠT bắt đầu từ gian bếp nhỏ chuyên gom nông sản theo mùa: hoa cúc chi Hưng Yên, điều Bình Phước, mật hoa cà phê Tây Nguyên. Chúng tôi giữ quy trình sấy lạnh và nướng chậm ở nhiệt độ thấp để không làm mất vị ngọt và dưỡng chất vốn có.</p>
-          <a class="sample-button" href="../index.html#brief">Đặt tư vấn set quà &amp; pantry ↗</a>
+          <a class="pantry-btn" href="../index.html#brief">Đặt tư vấn set quà &amp; pantry ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="sample-section" id="values">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Ít hơn,<br>có chọn lọc hơn.</h2>
+    <section class="values-forest-band" id="values">
+      <div class="pantry-shell">
+        <div class="pantry-section-head">
+          <div>
+            <p class="pantry-kicker">03 / TIÊU CHUẨN BỀN VỮNG</p>
+            <h2>Ít hơn, có chọn lọc hơn.</h2>
+          </div>
           <p>Mỗi kệ hàng chỉ giữ tối đa 18 mã sản phẩm theo mùa để đảm bảo vòng quay nguyên liệu tươi mới trong vòng 30 ngày.</p>
         </div>
         <div class="sample-grid">
@@ -168,10 +265,13 @@
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Nhật ký truy xuất lô<br>&amp; quy trình nạp lại hũ.</h2>
+    <section class="pantry-section">
+      <div class="pantry-shell">
+        <div class="pantry-section-head">
+          <div>
+            <p class="pantry-kicker">04 / NHẬT KÝ TRUY XUẤT LÔ</p>
+            <h2>Nhật ký truy xuất lô &amp; quy trình nạp lại hũ.</h2>
+          </div>
           <p>Mọi sản phẩm tại LÁ &amp; HẠT đều được kiểm định lô thu hoạch và đóng trong hũ thủy tinh có thể đổi trả tái sử dụng.</p>
         </div>
         <div class="demo-ledger">
@@ -194,6 +294,7 @@
             <span class="demo-ledger-meta">260.000đ · giá minh họa</span>
           </div>
         </div>
+
         <div class="demo-faq-list">
           <details class="demo-faq-item">
             <summary>Chính sách thu hồi và nạp lại (refill) hũ thủy tinh hoạt động ra sao?</summary>
@@ -212,17 +313,18 @@
     </section>
 
     <section class="sample-contact">
-      <div class="sample-shell sample-contact-inner">
+      <div class="pantry-shell sample-contact-inner">
         <div>
           <h2>Ghé gian hàng hoặc nhận tư vấn set quà theo mùa.</h2>
           <p>Liên hệ để xem lịch đóng mẻ tuần này hoặc trao đổi bộ nhận diện cửa hàng tương tự.</p>
         </div>
-        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+        <a class="pantry-btn" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
       </div>
     </section>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="pantry-footer">
+    <div class="pantry-shell sample-footer-inner">
       <span>LÁ &amp; HẠT — concept website · nội dung sản phẩm minh họa</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

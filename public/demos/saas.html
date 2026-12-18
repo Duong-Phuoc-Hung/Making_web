@@ -17,10 +17,12 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/saas-workspace.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/saas.css">
+  <script src="./js/saas.js" defer></script>
 </head>
-<body class="theme-saas">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
   <header class="sample-header">
     <div class="sample-shell sample-nav">
       <a class="sample-brand" href="../index.html#mau-thiet-ke">KHOÁI FLOW <small>Workspace SaaS</small></a>
@@ -33,55 +35,130 @@
       <a class="sample-button" href="../index.html#brief">Đặt lịch demo <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
   <main id="main">
     <section class="sample-shell saas-hero">
       <span class="saas-pill">Nền tảng điều phối quy trình B2B</span>
       <h1>Gom mọi đầu việc đội nhóm<br>về một màn hình rõ ràng.</h1>
       <p class="saas-hero-lead">Thay thế hàng chục bảng tính rời rạc và tin nhắn trôi việc bằng một luồng phê duyệt thống nhất — có phân quyền theo phòng ban, nhắc hạn SLA tự động và nhật ký kiểm toán theo thời gian thực.</p>
       <p class="concept-disclosure">Concept tự xây dựng · sản phẩm, tính năng và gói giá là minh họa; ảnh chụp sử dụng là ảnh stock.</p>
+
       <div class="saas-hero-actions">
         <a class="sample-button" href="#plans">Xem bảng gói minh họa <span aria-hidden="true">↓</span></a>
         <a class="sample-button saas-outline" href="#features">Khám phá tính năng</a>
       </div>
 
-      <div class="saas-ui-frame" role="region" aria-label="Giao diện minh họa bảng điều phối công việc KHOÁI FLOW">
+      <div class="saas-ui-frame" role="region" aria-label="Bảng điều phối phê duyệt công việc tương tác KHOÁI FLOW">
         <div class="saas-ui-topbar">
-          <span><strong>KHOÁI FLOW</strong> · Luồng phê duyệt Q4</span>
-          <span>SLA 99.4% · 12 phiếu đang chạy</span>
+          <span class="saas-ui-title">KHOÁI FLOW · Luồng phê duyệt Q4</span>
+          <span class="saas-ui-status" id="kf-kanban-status" aria-live="polite">SLA 99,4% · 9 phiếu (Tất cả phòng ban)</span>
         </div>
+
+        <div class="kf-filter-bar">
+          <span class="kf-filter-label" id="kf-dept-label">Lọc theo phòng ban</span>
+          <div class="kf-filter-group" role="group" aria-labelledby="kf-dept-label">
+            <button type="button" class="kf-filter-btn" data-dept="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="kf-filter-btn" data-dept="procurement" aria-pressed="false">Mua hàng</button>
+            <button type="button" class="kf-filter-btn" data-dept="accounting" aria-pressed="false">Kế toán</button>
+            <button type="button" class="kf-filter-btn" data-dept="legal" aria-pressed="false">Pháp chế</button>
+          </div>
+        </div>
+
         <div class="saas-ui-cols">
           <div class="saas-ui-col">
-            <p class="saas-ui-col-head">Chờ duyệt</p>
-            <article class="saas-ui-task">
-              <strong>#KF-204 · Duyệt hợp đồng NCC</strong>
-              <span>Phòng Mua hàng · Hạn SLA 14:00</span>
+            <p class="saas-ui-col-head">
+              <span>Chờ duyệt</span>
+              <span class="saas-ui-col-count">3</span>
+            </p>
+            <article class="saas-ui-task" data-dept="procurement">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-204</span>
+                <span class="saas-ui-dept">Mua hàng</span>
+              </div>
+              <strong>Duyệt hợp đồng NCC thiết bị kho</strong>
+              <span class="saas-ui-task-meta">Hạn SLA 14:00 · Chờ GĐ Vận hành</span>
             </article>
-            <article class="saas-ui-task">
-              <strong>#KF-208 · Đề xuất ngân sách Ads</strong>
-              <span>Marketing · Chờ GĐ Tài chính</span>
+            <article class="saas-ui-task" data-dept="accounting">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-208</span>
+                <span class="saas-ui-dept">Kế toán</span>
+              </div>
+              <strong>Đề xuất tạm ứng thanh toán Q4</strong>
+              <span class="saas-ui-task-meta">Hạn SLA 16:30 · Chờ Kế toán trưởng</span>
             </article>
+            <article class="saas-ui-task" data-dept="legal">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-211</span>
+                <span class="saas-ui-dept">Pháp chế</span>
+              </div>
+              <strong>Rà soát điều khoản NDA đối tác API</strong>
+              <span class="saas-ui-task-meta">Hạn SLA 17:00 · Ưu tiên chuẩn</span>
+            </article>
+            <p class="saas-ui-empty" hidden>Không có phiếu chờ duyệt cho phòng ban này.</p>
           </div>
+
           <div class="saas-ui-col">
-            <p class="saas-ui-col-head">Đang xử lý</p>
-            <article class="saas-ui-task">
-              <strong>#KF-199 · Đồng bộ hóa đơn ERP</strong>
-              <span>Kế toán · Webhook đã xác thực</span>
+            <p class="saas-ui-col-head">
+              <span>Đang xử lý</span>
+              <span class="saas-ui-col-count">3</span>
+            </p>
+            <article class="saas-ui-task" data-dept="accounting">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-199</span>
+                <span class="saas-ui-dept">Kế toán</span>
+              </div>
+              <strong>Đồng bộ hóa đơn điện tử ERP</strong>
+              <span class="saas-ui-task-meta">Webhook đã xác thực · 42ms</span>
             </article>
-            <article class="saas-ui-task">
-              <strong>#KF-201 · Ký số phụ lục đối tác</strong>
-              <span>Pháp chế · Còn 4 giờ theo SLA</span>
+            <article class="saas-ui-task" data-dept="legal">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-201</span>
+                <span class="saas-ui-dept">Pháp chế</span>
+              </div>
+              <strong>Ký số phụ lục SLA năm 2027</strong>
+              <span class="saas-ui-task-meta">Còn 4 giờ theo SLA · Đã gửi Zalo OA</span>
             </article>
+            <article class="saas-ui-task" data-dept="procurement">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-202</span>
+                <span class="saas-ui-dept">Mua hàng</span>
+              </div>
+              <strong>So sánh 3 báo giá hạ tầng server</strong>
+              <span class="saas-ui-task-meta">Đủ 3 hồ sơ · Chờ chốt đơn vị</span>
+            </article>
+            <p class="saas-ui-empty" hidden>Không có phiếu đang xử lý cho phòng ban này.</p>
           </div>
+
           <div class="saas-ui-col">
-            <p class="saas-ui-col-head">Hoàn tất</p>
-            <article class="saas-ui-task">
-              <strong>#KF-195 · Nghiệm thu đợt 2</strong>
-              <span>Vận hành · Đã lưu audit log</span>
+            <p class="saas-ui-col-head">
+              <span>Hoàn tất</span>
+              <span class="saas-ui-col-count">3</span>
+            </p>
+            <article class="saas-ui-task" data-dept="procurement">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-195</span>
+                <span class="saas-ui-dept">Mua hàng</span>
+              </div>
+              <strong>Nghiệm thu lô thiết bị văn phòng</strong>
+              <span class="saas-ui-task-meta">Đã lưu audit log · Đúng hạn</span>
             </article>
-            <article class="saas-ui-task">
-              <strong>#KF-196 · Cấp quyền SSO nhân sự</strong>
-              <span>IT Security · Hoàn thành đúng hạn</span>
+            <article class="saas-ui-task" data-dept="legal">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-196</span>
+                <span class="saas-ui-dept">Pháp chế</span>
+              </div>
+              <strong>Phê duyệt chính sách bảo mật dữ liệu</strong>
+              <span class="saas-ui-task-meta">Đã lưu trữ bản ký số · v2.4</span>
             </article>
+            <article class="saas-ui-task" data-dept="accounting">
+              <div class="saas-ui-task-top">
+                <span class="saas-ui-ticket">#KF-197</span>
+                <span class="saas-ui-dept">Kế toán</span>
+              </div>
+              <strong>Đối soát công nợ nhà cung cấp T11</strong>
+              <span class="saas-ui-task-meta">Khớp sổ 100% · Xuất CSV hoàn tất</span>
+            </article>
+            <p class="saas-ui-empty" hidden>Không có phiếu hoàn tất cho phòng ban này.</p>
           </div>
         </div>
       </div>
@@ -100,27 +177,50 @@
           <p class="sample-kicker">NĂNG LỰC CỐT LÕI</p>
           <h2>Kiểm soát toàn bộ chu kỳ công việc từ tiếp nhận đến nghiệm thu.</h2>
         </div>
+
         <div class="bento-grid">
           <article class="bento-card bento-wide">
             <span class="sample-index">01 / BẢNG ĐIỀU KHIỂN THỐNG NHẤT</span>
             <h3>Theo dõi tiến độ liên phòng ban</h3>
             <p>Hiển thị trạng thái từng hạng mục, người chịu trách nhiệm, mốc SLA cam kết và điểm nghẽn phê duyệt trên cùng một bảng Kanban &amp; Timeline đồng bộ.</p>
+            <div class="bento-metrics">
+              <div class="bento-metric">
+                <strong>&minus;42%</strong>
+                <span>Thời gian chờ duyệt trung bình</span>
+              </div>
+              <div class="bento-metric">
+                <strong>99,4%</strong>
+                <span>Phiếu hoàn tất đúng mốc SLA</span>
+              </div>
+              <div class="bento-metric">
+                <strong>100%</strong>
+                <span>Dấu vết chỉnh sửa gắn timestamp</span>
+              </div>
+            </div>
           </article>
+
           <article class="bento-card bento-accent">
             <span class="sample-index">02 / CẢNH BÁO SLA</span>
             <h3>Nhắc hạn trước khi trễ tiến độ</h3>
             <p>Tự động gửi thông báo qua Zalo OA, Slack hoặc email trước mốc bàn giao 24 giờ và leo thang cấp quản lý khi quá hạn.</p>
+            <ul class="bento-sla-list">
+              <li>T&minus;24h · Nhắc người phụ trách</li>
+              <li>T&minus;04h · Cảnh báo trưởng nhóm</li>
+              <li>T+00h · Leo thang cấp duyệt tiếp theo</li>
+            </ul>
           </article>
+
           <article class="bento-card">
             <span class="sample-index">03 / BÁO CÁO HIỆU SUẤT</span>
             <h3>Tổng hợp dữ liệu theo kỳ</h3>
-            <p>Xuất báo cáo tỷ lệ hoàn thành đúng hạn, thời gian xử lý trung bình và khối lượng công việc từng nhóm theo tuần hoặc tháng.</p>
+            <p>Xuất báo cáo tỷ lệ hoàn thành đúng hạn, thời gian xử lý trung bình và khối lượng công việc từng nhóm theo tuần hoặc tháng với 1 lần nhấn CSV/JSON.</p>
           </article>
+
           <article class="bento-card bento-wide bento-media-card" id="workflow">
             <div class="bento-media-copy">
               <span class="sample-index">04 / PHÊ DUYỆT ĐA CẤP</span>
               <h3>Phối hợp &amp; lưu vết tài liệu tập trung</h3>
-              <p>Gắn bình luận trực tiếp trên từng phiếu công việc, đính kèm hợp đồng hoặc tệp thiết kế và lưu lại toàn bộ lịch sử chỉnh sửa phục vụ đối soát.</p>
+              <p>Gắn bình luận trực tiếp trên từng phiếu công việc, đính kèm hợp đồng hoặc tệp thiết kế và lưu lại toàn bộ lịch sử chỉnh sửa phục vụ đối soát nội bộ.</p>
             </div>
             <div class="bento-media-img">
               <picture>
@@ -139,32 +239,54 @@
           <p class="sample-kicker">BẢNG GIÁ MINH HỌA</p>
           <h2>Chi phí minh bạch theo quy mô đội ngũ.</h2>
         </div>
+
+        <div class="kf-billing-wrap">
+          <div class="kf-billing-switch" role="group" aria-label="Chu kỳ thanh toán minh họa">
+            <button type="button" class="kf-billing-btn" data-billing="monthly" aria-pressed="true">Thanh toán tháng</button>
+            <button type="button" class="kf-billing-btn" data-billing="annual" aria-pressed="false">
+              Thanh toán năm <span class="kf-billing-save">-20%</span>
+            </button>
+          </div>
+          <p class="kf-billing-note" id="kf-billing-note" aria-live="polite">Đang xem giá minh họa thanh toán theo tháng.</p>
+        </div>
+
         <div class="saas-pricing-grid">
           <article class="saas-plan">
             <h3>Khởi đầu</h3>
-            <p class="saas-plan-price">0đ <span>/ tháng</span></p>
-            <p>Cho nhóm nhỏ tối đa 5 thành viên chuẩn hóa luồng công việc đầu tiên.</p>
+            <p class="saas-plan-price" data-monthly="0đ" data-annual="0đ">
+              <span class="kf-price-amount">0đ</span> <span>/ tháng</span>
+            </p>
+            <p class="saas-plan-cycle" data-monthly-note="Miễn phí cho nhóm tối đa 5 thành viên" data-annual-note="Miễn phí trọn đời cho nhóm nhỏ">Miễn phí cho nhóm tối đa 5 thành viên</p>
+            <p class="saas-plan-desc">Cho nhóm nhỏ tối đa 5 thành viên chuẩn hóa luồng công việc đầu tiên.</p>
             <ul>
               <li>Tối đa 5 thành viên · 3 bảng quy trình</li>
               <li>Nhắc hạn qua email &amp; lịch sử 30 ngày</li>
               <li>Hỗ trợ qua tài liệu hướng dẫn &amp; cộng đồng</li>
             </ul>
           </article>
+
           <article class="saas-plan saas-plan-featured">
             <span class="saas-plan-badge">Khuyên dùng</span>
             <h3>Đội nhóm</h3>
-            <p class="saas-plan-price">199.000đ <span>/ tháng</span></p>
-            <p>Cho doanh nghiệp tăng trưởng cần báo cáo SLA và tự động hóa đa kênh.</p>
+            <p class="saas-plan-price" data-monthly="199.000đ" data-annual="159.000đ">
+              <span class="kf-price-amount">199.000đ</span> <span>/ tháng</span>
+            </p>
+            <p class="saas-plan-cycle" data-monthly-note="Thanh toán linh hoạt từng tháng" data-annual-note="Thanh toán năm 1.908.000đ · tiết kiệm 20%">Thanh toán linh hoạt từng tháng</p>
+            <p class="saas-plan-desc">Cho doanh nghiệp tăng trưởng cần báo cáo SLA và tự động hóa đa kênh.</p>
             <ul>
               <li>Không giới hạn quy trình &amp; trường tùy biến</li>
               <li>Cảnh báo Zalo OA, Slack &amp; báo cáo định kỳ</li>
               <li>Phân quyền RBAC theo phòng ban</li>
             </ul>
           </article>
+
           <article class="saas-plan">
             <h3>Doanh nghiệp</h3>
-            <p class="saas-plan-price">499.000đ <span>/ tháng</span></p>
-            <p>Tùy biến quy trình riêng, tích hợp ERP nội bộ và cam kết SLA riêng.</p>
+            <p class="saas-plan-price" data-monthly="499.000đ" data-annual="399.000đ">
+              <span class="kf-price-amount">499.000đ</span> <span>/ tháng</span>
+            </p>
+            <p class="saas-plan-cycle" data-monthly-note="Triển khai theo hợp đồng doanh nghiệp" data-annual-note="Thanh toán năm 4.788.000đ · tiết kiệm 20%">Triển khai theo hợp đồng doanh nghiệp</p>
+            <p class="saas-plan-desc">Tùy biến quy trình riêng, tích hợp ERP nội bộ và cam kết SLA riêng.</p>
             <ul>
               <li>Đăng nhập SSO (Google Workspace, Entra ID)</li>
               <li>Webhook HMAC-SHA256 &amp; đồng bộ API hai chiều</li>
@@ -182,6 +304,7 @@
           <h2>Kiến trúc triển khai<br>&amp; cam kết vận hành thực tế.</h2>
           <p>Dành cho đội ngũ 10–200 nhân sự cần chuyển đổi từ bảng tính rời rạc sang quy trình duyệt việc có log kiểm toán đầy đủ.</p>
         </div>
+
         <div class="demo-ledger">
           <div class="demo-ledger-row">
             <span class="demo-ledger-code">API / WEBHOOK</span>
@@ -193,7 +316,7 @@
             <span class="demo-ledger-code">SECURITY / RBAC</span>
             <h3 class="demo-ledger-title">Phân quyền theo phòng ban &amp; SSO</h3>
             <p class="demo-ledger-desc">Hỗ trợ Google Workspace, Microsoft Entra ID và nhật ký truy cập xuất file CSV phục vụ kiểm toán nội bộ.</p>
-            <span class="demo-ledger-meta">99.95% SLA</span>
+            <span class="demo-ledger-meta">99,95% SLA</span>
           </div>
           <div class="demo-ledger-row">
             <span class="demo-ledger-code">ONBOARDING</span>
@@ -202,6 +325,7 @@
             <span class="demo-ledger-meta">Zero downtime</span>
           </div>
         </div>
+
         <div class="demo-faq-list">
           <details class="demo-faq-item">
             <summary>Dữ liệu doanh nghiệp được lưu trữ tại khu vực nào?</summary>
@@ -221,10 +345,11 @@
           <h2>Sẵn sàng chuẩn hóa quy trình vận hành cho đội ngũ của bạn?</h2>
           <p>Đặt lịch demo luồng phê duyệt thực tế hoặc trao đổi cấu trúc triển khai phù hợp.</p>
         </div>
-        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
+
   <footer class="sample-footer">
     <div class="sample-shell sample-footer-inner">
       <span>KHOÁI FLOW — concept website SaaS · ảnh chụp stock thật · nội dung minh họa</span>

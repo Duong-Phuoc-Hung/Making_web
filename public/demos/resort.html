@@ -17,75 +17,135 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/resort-villa.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/resort.css">
+  <script src="./js/resort.js" defer></script>
 </head>
-<body class="theme-resort">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header sample-header--overlay">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">SÓNG RETREAT <small>Coastal Sanctuary · Ninh Vân</small></a>
-      <nav class="sample-links" aria-label="Điều hướng SÓNG Retreat">
+
+  <header class="song-header">
+    <div class="song-shell song-nav">
+      <a class="song-brand" href="../index.html#mau-thiet-ke">
+        <strong>SÓNG RETREAT</strong>
+        <small>Coastal Sanctuary · Ninh Vân</small>
+      </a>
+      <nav class="song-links" aria-label="Điều hướng SÓNG Retreat">
         <a href="#villas">Biệt thự</a>
         <a href="#experience">Kiến trúc</a>
-        <a href="#sanctuary">Lịch trình</a>
-        <a href="../index.html#brief">Liên hệ</a>
+        <a href="#rhythm">Nhịp sống</a>
+        <a href="#sanctuary">Liên hệ</a>
       </nav>
-      <a class="sample-button" href="../index.html#brief">Làm web nghỉ dưỡng <span aria-hidden="true">↗</span></a>
+      <a class="song-btn song-btn--ghost" href="../index.html#brief">Làm web nghỉ dưỡng <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
   <main id="main">
-    <section class="sample-shell">
-      <div class="resort-hero">
+    <section class="song-hero-stage">
+      <div class="song-hero-media">
         <picture>
           <source type="image/webp" srcset="../images/resort-villa.webp">
-          <img class="resort-hero-bg" src="../images/resort-villa.jpg" alt="Ảnh stock khu nghỉ dưỡng ven biển lúc hoàng hôn với hồ bơi phản chiếu ánh đèn ấm" fetchpriority="high" decoding="async" width="1200" height="800">
+          <img src="../images/resort-villa.jpg" alt="Ảnh stock khu nghỉ dưỡng ven biển lúc hoàng hôn với hồ bơi phản chiếu ánh đèn ấm" fetchpriority="high" decoding="async" width="1200" height="800">
         </picture>
-        <div class="resort-hero-inner">
-          <p class="sample-kicker">BOUTIQUE SANCTUARY · 18 BIỆT THỰ VEN VỊNH</p>
+        <div class="song-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="song-shell song-hero-content">
+        <div>
+          <p class="song-kicker">BOUTIQUE SANCTUARY · 18 BIỆT THỰ VEN VỊNH</p>
           <h1>Nơi nhịp sống chậm lại<br>cùng tiếng sóng biển.</h1>
-          <p>Nép mình trên triền đá vôi hướng vịnh lặng gió, 18 căn biệt thự lợp ngói thủ công và gỗ tếch mở đón gió biển tự nhiên suốt bốn mùa.</p>
-          <a class="sample-button" href="#villas">Khám phá hạng biệt thự <span aria-hidden="true">↓</span></a>
+          <p class="song-hero-lead">Nép mình trên triền đá vôi hướng vịnh lặng gió, 18 căn biệt thự lợp ngói thủ công và gỗ tếch mở đón gió biển tự nhiên suốt bốn mùa.</p>
+          <a class="song-btn song-btn--seafoam" href="#villas">Khám phá hạng biệt thự <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="song-hero-side">
           <p class="concept-disclosure">Concept tự xây dựng · tên khu nghỉ dưỡng, hạng phòng và thông số chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
         </div>
       </div>
-      <dl class="demo-specs-bar" aria-label="Thông số quy mô khu nghỉ dưỡng">
-        <div class="demo-spec-item">
+    </section>
+
+    <div class="song-ribbon-wrap">
+      <dl class="song-shell song-specs-bar" aria-label="Thông số quy mô khu nghỉ dưỡng">
+        <div class="song-spec-item">
           <dt>Quỹ đất ven biển</dt>
           <dd>4,2 ha tự nhiên</dd>
         </div>
-        <div class="demo-spec-item">
+        <div class="song-spec-item">
           <dt>Quy mô lưu trú</dt>
           <dd>18 biệt thự độc lập</dd>
         </div>
-        <div class="demo-spec-item">
+        <div class="song-spec-item">
           <dt>Mật độ xây dựng</dt>
           <dd>&lt; 15% diện tích</dd>
         </div>
-        <div class="demo-spec-item">
+        <div class="song-spec-item">
           <dt>Địa hình tiếp cận</dt>
           <dd>Vịnh riêng lặng gió</dd>
         </div>
       </dl>
-    </section>
+    </div>
 
-    <section class="sample-section" id="villas">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Ba phân khu biệt thự<br>riêng tư tuyệt đối.</h2>
+    <section class="song-section" id="villas">
+      <div class="song-shell">
+        <div class="song-section-head">
+          <div>
+            <p class="song-kicker">01 / PHÂN KHU BIỆT THỰ</p>
+            <h2>Ba phân khu biệt thự<br>riêng tư tuyệt đối.</h2>
+          </div>
           <p>Mỗi căn được bố trí lệch tầng theo triền dốc tự nhiên, giữ khoảng cách tối thiểu 15 mét giữa các hiên nghỉ để đảm bảo yên tĩnh.</p>
         </div>
+
+        <div class="song-wing-panel">
+          <div class="song-wing-tablist" role="tablist" aria-label="Chọn phân khu biệt thự để xem thông số">
+            <button type="button" class="song-wing-tab" role="tab" id="wing-tab-garden" aria-selected="true" aria-controls="wing-dossier" tabindex="0" data-wing="garden">
+              <span>Garden Pavilion</span>
+              <span class="song-wing-tab-tag">01 · GARDEN</span>
+            </button>
+            <button type="button" class="song-wing-tab" role="tab" id="wing-tab-lagoon" aria-selected="false" aria-controls="wing-dossier" tabindex="-1" data-wing="lagoon">
+              <span>Lagoon Pool Villa</span>
+              <span class="song-wing-tab-tag">02 · LAGOON</span>
+            </button>
+            <button type="button" class="song-wing-tab" role="tab" id="wing-tab-ocean" aria-selected="false" aria-controls="wing-dossier" tabindex="-1" data-wing="ocean">
+              <span>Ocean Cliff Residence</span>
+              <span class="song-wing-tab-tag">03 · CLIFF</span>
+            </button>
+          </div>
+          <div class="song-wing-dossier" id="wing-dossier" role="tabpanel" aria-labelledby="wing-tab-garden" aria-live="polite">
+            <div class="song-wing-summary">
+              <h3 id="wing-title">Garden Pavilion · 85 m²</h3>
+              <p id="wing-desc">Nép dưới tán cây bản địa tầng thấp, ưu tiên bóng râm tự nhiên, hiên gỗ tếch riêng tư và bồn tắm đá ngoài trời.</p>
+            </div>
+            <dl class="song-wing-metrics">
+              <div>
+                <dt>Hướng nắng &amp; gió</dt>
+                <dd id="wing-orientation">Đông Bắc · Đón nắng sớm dịu</dd>
+              </div>
+              <div>
+                <dt>Hồ bơi / Bồn ngâm</dt>
+                <dd id="wing-pool">Bồn ngâm đá khoáng 8 m²</dd>
+              </div>
+              <div>
+                <dt>Độ giãn cách</dt>
+                <dd id="wing-privacy">Cách biệt tối thiểu 18 m</dd>
+              </div>
+              <div>
+                <dt>Diện tích sử dụng</dt>
+                <dd id="wing-area">85 m² trong nhà + 24 m² hiên gỗ</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
         <div class="resort-villas">
-          <article class="villa-card">
+          <article class="villa-card is-selected" data-wing-card="garden">
             <div class="villa-meta"><span>01 · GARDEN</span><span>85 m² · Hướng vườn nhiệt đới</span></div>
             <h3>Garden Pavilion</h3>
             <p>Ẩn mình dưới tán cây bản địa với sân hiên gỗ tếch 24 m², bồn tắm đá nguyên khối ngoài trời và giếng trời đón nắng sớm dịu nhẹ.</p>
           </article>
-          <article class="villa-card">
+          <article class="villa-card" data-wing-card="lagoon">
             <div class="villa-meta"><span>02 · LAGOON</span><span>120 m² · Hướng mặt hồ tĩnh</span></div>
             <h3>Lagoon Pool Villa</h3>
             <p>Sở hữu hồ bơi nước mặn tràn viền 28 m² nhìn thẳng ra mặt hồ yên ả, hiên nghỉ có mái che và lối đi riêng xuống bãi cát trắng.</p>
           </article>
-          <article class="villa-card">
+          <article class="villa-card" data-wing-card="ocean">
             <div class="villa-meta"><span>03 · OCEANFRONT</span><span>210 m² · Hướng Đông Nam 180°</span></div>
             <h3>Ocean Cliff Residence</h3>
             <p>Tọa lạc trên mỏm đá nhìn ra vịnh với hồ bơi vô cực 42 m², phòng khách mở 3 mặt đón gió biển và bàn ăn tối ngoài trời cho 6 khách.</p>
@@ -94,45 +154,86 @@
       </div>
     </section>
 
-    <section class="sample-section" id="experience">
-      <div class="sample-shell sample-strip">
+    <section class="song-deep" id="experience">
+      <div class="song-shell song-deep-grid">
         <div>
-          <p class="sample-kicker">SÓNG RETREAT / KIẾN TRÚC BẢN ĐỊA</p>
+          <p class="song-kicker">02 / SÓNG RETREAT · KIẾN TRÚC BẢN ĐỊA</p>
           <h2>Thuận theo địa hình,<br>nương theo con nước.</h2>
-          <p>Toàn bộ công trình sử dụng đá vôi khai thác tại vùng, tường trát đất nện giúp hạ nhiệt tự nhiên 4°C vào buổi trưa và gỗ tếch chống ăn mòn hơi muối.</p>
+          <p class="song-deep-copy">Toàn bộ công trình sử dụng đá vôi khai thác tại vùng, tường trát đất nện giúp hạ nhiệt tự nhiên 4°C vào buổi trưa và gỗ tếch chống ăn mòn hơi muối.</p>
+          <div class="song-deep-stat">
+            <strong>18 biệt thự · 4,2 ha vịnh riêng</strong>
+            Mật độ xây dựng dưới 15%, giữ nguyên vẹn rừng cây bản địa và rạn san hô tự nhiên trước bãi tắm.
+          </div>
         </div>
-        <div class="sample-stat"><strong>18 biệt thự · 4,2 ha vịnh riêng</strong>Mật độ xây dựng dưới 15%, giữ nguyên vẹn rừng cây bản địa và rạn san hô tự nhiên trước bãi tắm.</div>
+        <figure class="song-arch-frame">
+          <picture>
+            <source type="image/webp" srcset="../images/resort-villa-sm.webp">
+            <img src="../images/resort-villa-sm.jpg" alt="Góc nhìn hồ bơi hướng vịnh biển và mái ngói gỗ của khu nghỉ dưỡng lúc chạng vạng" loading="lazy" decoding="async" width="640" height="427">
+          </picture>
+          <figcaption class="song-arch-caption">Hiên đá vôi và hồ bơi vô cực hòa vào đường chân trời vịnh Ninh Vân.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Nhịp sống một ngày<br>tại SÓNG Retreat.</h2>
+    <section class="song-section song-section--ivory" id="rhythm">
+      <div class="song-shell">
+        <div class="song-section-head">
+          <div>
+            <p class="song-kicker">03 / NHỊP THỦY TRIỀU &amp; THƯ GIÃN</p>
+            <h2>Nhịp sống một ngày<br>tại SÓNG Retreat.</h2>
+          </div>
           <p>Không lịch trình gò bó — mọi trải nghiệm được thiết kế xoay quanh thủy triều, ánh nắng và sự tĩnh lặng của vịnh biển.</p>
         </div>
+
+        <div class="song-rhythm-bar" role="group" aria-label="Chọn khung giờ trải nghiệm trong ngày">
+          <button type="button" class="song-time-btn" data-rhythm-time="06:30" aria-pressed="true">06:30 · Bình minh</button>
+          <button type="button" class="song-time-btn" data-rhythm-time="10:00" aria-pressed="false">10:00 · Vịnh biển</button>
+          <button type="button" class="song-time-btn" data-rhythm-time="16:30" aria-pressed="false">16:30 · Trị liệu</button>
+          <button type="button" class="song-time-btn" data-rhythm-time="19:00" aria-pressed="false">19:00 · Hoàng hôn</button>
+        </div>
+
+        <div class="song-rhythm-readout" aria-live="polite">
+          <div>
+            <h3 id="rhythm-title">06:30 · Thiền thở bình minh trên cầu gỗ</h3>
+            <p id="rhythm-desc">Khởi đầu nhẹ nhàng với bài hít thở theo tiếng sóng sớm, tiếp nối bằng trà gừng ấm và trái cây hái tại vườn.</p>
+          </div>
+          <dl class="song-rhythm-cell">
+            <dt>Thủy triều vịnh</dt>
+            <dd id="rhythm-tide">Triều lên nhẹ · +0.9 m</dd>
+          </dl>
+          <dl class="song-rhythm-cell">
+            <dt>Ánh sáng tự nhiên</dt>
+            <dd id="rhythm-light">Ánh nắng sớm ấm 2800K</dd>
+          </dl>
+          <dl class="song-rhythm-cell">
+            <dt>Trạng thái biển</dt>
+            <dd id="rhythm-calm">Sóng lặng · 4 hải lý/h</dd>
+          </dl>
+        </div>
+
         <div class="demo-timeline">
-          <div class="demo-timeline-step">
-            <span class="sample-index">06:30 · BÌNH MINH</span>
+          <div class="demo-timeline-step is-active" data-rhythm-step="06:30">
+            <span class="song-step-time">06:30 · BÌNH MINH</span>
             <strong>Thiền thở trên cầu gỗ</strong>
             <p>Lớp hít thở và kéo giãn nhẹ hướng mặt trời mọc, tiếp nối bằng trà gừng ấm và trái cây vườn.</p>
           </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">10:00 · VỊNH BIỂN</span>
+          <div class="demo-timeline-step" data-rhythm-step="10:00">
+            <span class="song-step-time">10:00 · VỊNH BIỂN</span>
             <strong>Chèo SUP &amp; lặn rạn san hô</strong>
             <p>Hướng dẫn viên bản địa đưa khách qua khu vực nước lặng nhất vịnh trước khi gió trưa nổi lên.</p>
           </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">16:30 · TRỊ LIỆU</span>
+          <div class="demo-timeline-step" data-rhythm-step="16:30">
+            <span class="song-step-time">16:30 · TRỊ LIỆU</span>
             <strong>Tắm thảo mộc &amp; đá nóng</strong>
             <p>Sử dụng lá sả, vỏ bưởi và tinh dầu tràm bản địa trong phòng trị liệu mở đón gió biển.</p>
           </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">19:00 · HOÀNG HÔN</span>
+          <div class="demo-timeline-step" data-rhythm-step="19:00">
+            <span class="song-step-time">19:00 · HOÀNG HÔN</span>
             <strong>Bữa tối hải sản bên ghềnh đá</strong>
             <p>Hải sản đánh bắt trong ngày nướng than hoa cùng thực đơn địa phương phục vụ dưới ánh đèn lồng.</p>
           </div>
         </div>
+
         <div class="demo-faq-list">
           <details class="demo-faq-item">
             <summary>Khu nghỉ dưỡng có hỗ trợ xe đưa đón từ sân bay Cam Ranh?</summary>
@@ -150,18 +251,19 @@
       </div>
     </section>
 
-    <section class="sample-contact" id="sanctuary">
-      <div class="sample-shell sample-contact-inner">
+    <section class="song-contact" id="sanctuary">
+      <div class="song-shell song-contact-inner">
         <div>
           <h2>Cần website cho resort, villa hoặc homestay cao cấp?</h2>
           <p>Mở Web Studio thiết kế giao diện riêng theo đúng tinh thần kiến trúc và thiên nhiên tại điểm đến của bạn.</p>
         </div>
-        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+        <a class="song-btn" href="../index.html#brief">Liên hệ Mở Web Studio <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="song-footer">
+    <div class="song-shell song-footer-inner">
       <span>SÓNG RETREAT — concept website · không phải khu nghỉ dưỡng thật</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

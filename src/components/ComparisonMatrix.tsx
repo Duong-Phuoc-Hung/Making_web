@@ -146,7 +146,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
       <div className="comparison-head-bar">
         <div>
           <h3>Đối chiếu chi tiết thiết kế, hiệu ứng &amp; kỹ thuật</h3>
-          <p>Di chuột vào bất kỳ cột gói nào để làm nổi bật toàn bộ quyền lợi bàn giao tương ứng.</p>
+          <p>Chọn hoặc di chuột vào cột gói để đối chiếu quyền lợi bàn giao.</p>
         </div>
 
         <div className="matrix-tabs" role="tablist" aria-label="Lọc nhóm tiêu chí so sánh">
@@ -172,6 +172,8 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
         </div>
       </div>
 
+      <p className="comparison-scroll-hint">Vuốt ngang bảng trên màn hình nhỏ để xem đủ 3 gói.</p>
+
       <div className="comparison-scroll" onMouseLeave={() => setHoveredCol(null)}>
         <table className="comparison-table">
           <thead>
@@ -186,9 +188,16 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                     className={isSpotlight ? "is-col-featured" : undefined}
                     onMouseEnter={() => setHoveredCol(col.id)}
                   >
-                    {col.recommended && <span className="cmp-rec-badge">Khuyên dùng</span>}
-                    <span className="cmp-col-name">{col.name}</span>
-                    <small>{col.price}</small>
+                    <button
+                      type="button"
+                      className="cmp-col-trigger"
+                      onClick={() => onSelectPlanId(col.id)}
+                      aria-pressed={isSpotlight}
+                    >
+                      {col.recommended && <span className="cmp-rec-badge">Khuyên dùng</span>}
+                      <span className="cmp-col-name">{col.name}</span>
+                      <small>{col.price}</small>
+                    </button>
                   </th>
                 );
               })}

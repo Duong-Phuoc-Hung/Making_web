@@ -6,60 +6,46 @@ import { CONCEPTS, STUDIO_CONTACT } from "../data/studioData";
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const SHOWCASE_SLIDES = [
-  {
-    index: "01",
-    id: CONCEPTS[2].id,
-    name: CONCEPTS[2].name,
-    tag: CONCEPTS[2].tag,
-    domain: "song-retreat.vn",
-    image: CONCEPTS[2].image,
-    href: CONCEPTS[2].href,
-    summary: CONCEPTS[2].summary
-  },
-  {
-    index: "02",
-    id: CONCEPTS[0].id,
-    name: CONCEPTS[0].name,
-    tag: CONCEPTS[0].tag,
-    domain: "forme-studio.vn",
-    image: CONCEPTS[0].image,
-    href: CONCEPTS[0].href,
-    summary: CONCEPTS[0].summary
-  },
-  {
-    index: "03",
-    id: CONCEPTS[1].id,
-    name: CONCEPTS[1].name,
-    tag: CONCEPTS[1].tag,
-    domain: "vectra-lab.ai",
-    image: CONCEPTS[1].image,
-    href: CONCEPTS[1].href,
-    summary: CONCEPTS[1].summary
-  },
-  {
-    index: "04",
-    id: CONCEPTS[3].id,
-    name: CONCEPTS[3].name,
-    tag: CONCEPTS[3].tag,
-    domain: "atelier-vo.vn",
-    image: CONCEPTS[3].image,
-    href: CONCEPTS[3].href,
-    summary: CONCEPTS[3].summary
-  }
-] as const;
+  { index: "01", concept: CONCEPTS[2] },
+  { index: "02", concept: CONCEPTS[0] },
+  { index: "03", concept: CONCEPTS[1] },
+  { index: "04", concept: CONCEPTS[3] }
+].map(({ index, concept }) => ({
+  index,
+  id: concept.id,
+  name: concept.name,
+  tag: concept.tag,
+  domain: concept.domain,
+  image: concept.image,
+  href: concept.href,
+  summary: concept.summary
+}));
 
 export function Hero() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
   const current = SHOWCASE_SLIDES[slideIdx] ?? SHOWCASE_SLIDES[0];
 
   useEffect(() => {
-    if (paused) return;
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || prefersReducedMotion) return;
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, prefersReducedMotion]);
 
   return (
     <section className="hero-editorial" id="top" aria-labelledby="hero-title">
@@ -73,11 +59,11 @@ export function Hero() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="hero-meta-strip">
-              <span>Mở Web Studio</span>
+              <span>Mở Web Studio · Thiết kế &amp; Lập trình May Đo</span>
             </div>
             <h1 id="hero-title" className="hero-display-title">
-              Website may đo riêng,{" "}
-              <span className="hero-title-em">vững vàng</span> cho từng thương hiệu.
+              Website thiết kế riêng,{" "}
+              <span className="hero-title-em">chuẩn mực</span> cho từng thương hiệu.
             </h1>
           </m.div>
 
@@ -219,8 +205,8 @@ export function Hero() {
             <dd>100% trọn vẹn</dd>
           </div>
           <div>
-            <dt>Phát sinh chi phí ẩn</dt>
-            <dd>0 đồng</dd>
+            <dt>Chi phí phát sinh</dt>
+            <dd>0 đồng phát sinh</dd>
           </div>
         </dl>
       </div>

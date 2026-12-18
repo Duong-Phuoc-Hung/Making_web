@@ -92,18 +92,149 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
   }
 });
 
-test("self-hosted Vietnamese woff2 fonts exist and are referenced in studio.css", () => {
+test("self-hosted Vietnamese woff2 fonts exist, load native weights cleanly, and avoid typography regressions in studio.css", () => {
   const studioCss = readFile(srcRoot, "styles/studio.css");
-  assert.match(studioCss, /@font-face\s*\{\s*font-family:\s*"Plus Jakarta Sans"/);
-  assert.match(studioCss, /@font-face\s*\{\s*font-family:\s*"Inter"/);
+  assert.match(studioCss, /@font-face\s*\{[^}]*font-family:\s*"Plus Jakarta Sans"/s);
+  assert.match(studioCss, /@font-face\s*\{[^}]*font-family:\s*"Inter"/s);
+  assert.match(studioCss, /@font-face\s*\{[^}]*font-family:\s*"Be Vietnam Pro"[^}]*font-weight:\s*700/s);
+  assert.match(studioCss, /@font-face\s*\{[^}]*font-family:\s*"Newsreader"[^}]*font-weight:\s*500/s);
+  assert.match(studioCss, /@font-face\s*\{[^}]*font-family:\s*"Newsreader"[^}]*font-weight:\s*700/s);
+  assert.match(studioCss, /be-vietnam-pro-700-vietnamese\.woff2/);
+  assert.match(studioCss, /be-vietnam-pro-700-latin\.woff2/);
+  assert.match(studioCss, /newsreader-500-vietnamese\.woff2/);
+  assert.match(studioCss, /newsreader-700-vietnamese\.woff2/);
   assert.match(studioCss, /prefers-reduced-motion:\s*reduce/);
 
+  const fontFaceBlocks = [...studioCss.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.ok(fontFaceBlocks.length > 0, "studio.css should declare @font-face rules");
+  const seenFontFaces = new Set();
+  for (const block of fontFaceBlocks) {
+    const family = block.match(/font-family:\s*"([^"]+)"/)?.[1] ?? "";
+    const style = block.match(/font-style:\s*([^;]+)/)?.[1]?.trim() ?? "";
+    const weight = block.match(/font-weight:\s*([^;]+)/)?.[1]?.trim() ?? "";
+    const src = block.match(/src:\s*([^;]+)/)?.[1]?.trim() ?? "";
+    const key = `${family}|${style}|${weight}|${src}`;
+    assert.ok(!seenFontFaces.has(key), `duplicate @font-face declaration found for ${key}`);
+    seenFontFaces.add(key);
+
+    if (family === "Be Vietnam Pro") {
+      assert.notEqual(weight, "800", "Be Vietnam Pro must not declare weight 800");
+    }
+    if (family === "IBM Plex Mono") {
+      assert.doesNotMatch(weight, /^(700|800)$/, "IBM Plex Mono must not declare weights 700 or 800");
+    }
+  }
+
   const fontUrls = [...studioCss.matchAll(/url\("\/(fonts\/[^"]+\.woff2)"\)/g)];
-  assert.ok(fontUrls.length >= 14, "should reference all 14 self-hosted woff2 font files");
+  assert.ok(fontUrls.length >= 14, "should reference all self-hosted woff2 font files");
   for (const [, fontRel] of fontUrls) {
     const fontPath = path.join(publicRoot, fontRel);
     assert.ok(fs.existsSync(fontPath), `missing self-hosted font ${fontRel}`);
     assert.equal(fs.readFileSync(fontPath).subarray(0, 4).toString("ascii"), "wOF2", `${fontRel} must be valid WOFF2`);
+  }
+
+  for (const legacyHex of ["#d94e28", "#f4f1ea", "#0e0e10", "#9e9ea8", "#a4a4b0", "#86efac"]) {
+    assert.ok(!studioCss.toLowerCase().includes(legacyHex), `studio.css must not contain legacy/cool-gray/neon hex ${legacyHex}`);
+  }
+  assert.doesNotMatch(studioCss, /\bGeorgia\b/i, "studio.css must not reference Georgia (breaks Vietnamese diacritics)");
+
+  const cssWithoutFontFaces = studioCss.replace(/@font-face\s*\{[^}]*\}/g, "");
+  assert.doesNotMatch(cssWithoutFontFaces, /font-weight:\s*800\b/, "studio.css rules must not use synthetic font-weight: 800 on Be Vietnam Pro");
+
+  for (const [, body] of cssWithoutFontFaces.matchAll(/(?:^|\})([^{}]*\{[^}]*\})/g)) {
+    if (
+      /font-family:\s*var\(--font-mono\)/.test(body) ||
+      /\.(?:nav-num|specialized-idx|process-big-num|rail-idx|faq-num)\b/.test(body)
+    ) {
+      assert.doesNotMatch(body, /font-weight:\s*(?:700|800)\b/, `IBM Plex Mono rule must not use weight 700/800: ${body}`);
+    }
+  }
+});
+
+test("unified studio theme tokens are enforced across BrandLogo, favicon, index.html, manifest, and privacy page", () => {
+  const brandLogoTsx = readFile(srcRoot, "components/BrandLogo.tsx");
+  const faviconSvg = readFile(publicRoot, "favicon.svg");
+  const rootHtml = readFile(projectRoot, "index.html");
+  const manifestRaw = readFile(publicRoot, "site.webmanifest");
+  const manifest = JSON.parse(manifestRaw);
+  const privacyHtml = readFile(publicRoot, "privacy.html");
+  const publicStyles = readFile(publicRoot, "styles.css");
+
+  for (const [label, content] of [
+    ["BrandLogo.tsx", brandLogoTsx],
+    ["public/favicon.svg", faviconSvg],
+    ["index.html", rootHtml],
+    ["public/site.webmanifest", manifestRaw],
+    ["public/privacy.html", privacyHtml],
+    ["public/styles.css", publicStyles]
+  ]) {
+    for (const driftHex of ["#d94e28", "#f4f1ea", "#0e0e10", "#000000", "#dfc18b"]) {
+      assert.ok(!content.toLowerCase().includes(driftHex), `${label} must not contain legacy color ${driftHex}`);
+    }
+  }
+
+  assert.match(brandLogoTsx, /#fafaf8/i);
+  assert.match(brandLogoTsx, /#111211/i);
+  assert.match(brandLogoTsx, /#74e0a0/i);
+  assert.match(brandLogoTsx, /#14532d/i);
+
+  assert.match(faviconSvg, /#111211/i);
+  assert.match(faviconSvg, /#fafaf8/i);
+  assert.match(faviconSvg, /#74e0a0/i);
+
+  assert.match(rootHtml, /<meta name="theme-color" content="#fafaf8">/i);
+  assert.equal(manifest.background_color.toLowerCase(), "#fafaf8");
+  assert.equal(manifest.theme_color.toLowerCase(), "#fafaf8");
+
+  assert.match(privacyHtml, /<meta name="theme-color" content="#fafaf8">/i);
+  assert.match(privacyHtml, /#111211/i);
+  assert.match(privacyHtml, /#fafaf8/i);
+  assert.match(privacyHtml, /#74e0a0/i);
+
+  assert.match(publicStyles, /--alabaster:\s*#fafaf8/i);
+  assert.match(publicStyles, /--obsidian:\s*#111211/i);
+  assert.match(publicStyles, /--accent:\s*#14532d/i);
+});
+
+test("LiveConceptStudio to ProjectBriefWizard R3 synchronization contract is complete and consistent", () => {
+  const dataTs = readFile(srcRoot, "data/studioData.ts");
+  const appTsx = readFile(srcRoot, "App.tsx");
+  const studioTsx = readFile(srcRoot, "components/LiveConceptStudio.tsx");
+  const wizardTsx = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
+
+  assert.match(dataTs, /export interface ConceptPreset\b/);
+  assert.match(studioTsx, /\bonApplyConcept\??:/);
+  assert.match(studioTsx, /\bConceptPreset\b/);
+  assert.match(appTsx, /onApplyConcept=\{handleApplyConcept\}/);
+  assert.match(appTsx, /appliedConceptPreset=\{appliedConceptPreset\}/);
+  assert.match(wizardTsx, /\bappliedConceptPreset\??:\s*ConceptPreset\s*\|\s*null/);
+  assert.match(wizardTsx, /setIndustry\(appliedConceptPreset\.industry\)/);
+  assert.match(wizardTsx, /setStyleId\(appliedConceptPreset\.styleId\)/);
+
+  const industriesBlock = dataTs.match(/export const WIZARD_INDUSTRIES = \[([\s\S]*?)\] as const;/)?.[1];
+  assert.ok(industriesBlock, "studioData.ts should export WIZARD_INDUSTRIES");
+  const wizardIndustries = new Set([...industriesBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+
+  const conceptsBlock = dataTs.match(/export const CONCEPTS:\s*readonly ConceptItem\[\]\s*=\s*\[([\s\S]*?)\];/)?.[1];
+  assert.ok(conceptsBlock, "studioData.ts should export CONCEPTS");
+
+  const styleIds = new Set([...dataTs.matchAll(/id:\s*"(dark-pro|light-swiss|warm-luxury|bold-contrast|brand-guide)"/g)].map((m) => m[1]));
+  const conceptIndustries = [...conceptsBlock.matchAll(/wizardIndustry:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const conceptStyles = [...conceptsBlock.matchAll(/styleId:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const conceptTiers = [...conceptsBlock.matchAll(/recommendedTierId:\s*"([^"]+)"/g)].map((m) => m[1]);
+
+  assert.equal(conceptIndustries.length, 9, "all 9 CONCEPTS must define wizardIndustry");
+  assert.equal(conceptStyles.length, 9, "all 9 CONCEPTS must define styleId");
+  assert.equal(conceptTiers.length, 9, "all 9 CONCEPTS must define recommendedTierId");
+
+  for (const ind of conceptIndustries) {
+    assert.ok(wizardIndustries.has(ind), `WIZARD_INDUSTRIES must include CONCEPTS wizardIndustry "${ind}"`);
+  }
+  for (const st of conceptStyles) {
+    assert.ok(styleIds.has(st), `WIZARD_STYLES must include CONCEPTS styleId "${st}"`);
+  }
+  for (const tier of conceptTiers) {
+    assert.ok(["landing", "business", "commerce"].includes(tier), `unexpected recommendedTierId "${tier}"`);
   }
 });
 

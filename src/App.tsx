@@ -26,7 +26,8 @@ import {
   PRICING_TIERS,
   PROCESS_STEPS,
   SERVICES,
-  STUDIO_CONTACT
+  STUDIO_CONTACT,
+  type ConceptPreset
 } from "./data/studioData";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -35,12 +36,26 @@ export function App() {
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
   const [hoveredPlanId, setHoveredPlanId] = useState<string | null>(null);
   const [appliedBrief, setAppliedBrief] = useState<string>("");
+  const [appliedConceptPreset, setAppliedConceptPreset] = useState<ConceptPreset | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
   const [phoneCopyStatus, setPhoneCopyStatus] = useState<string>("");
   const [briefCopyStatus, setBriefCopyStatus] = useState<string>("");
 
   const activePricingId = hoveredPlanId ?? selectedPlanId;
   const specializedServices = SERVICES.slice(3);
+
+  const handleApplyConcept = (preset: ConceptPreset) => {
+    setSelectedPlanId(preset.tierId);
+    setAppliedConceptPreset(preset);
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById("tro-ly-du-an");
+      if (!target) return;
+      const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      target.scrollIntoView({ behavior, block: "start" });
+    });
+  };
 
   const handleCopyPhone = async () => {
     try {
@@ -80,14 +95,14 @@ export function App() {
         <Hero />
 
         {/* 01 — Full-Bleed Dark Obsidian Asymmetric Portfolio Gallery */}
-        <LiveConceptStudio />
+        <LiveConceptStudio onApplyConcept={handleApplyConcept} />
 
         {/* 02 — Warm Alabaster Swiss Pricing Ledger & Interactive Comparison Matrix */}
         <section className="section band-alabaster" id="dich-vu" aria-labelledby="pricing-title">
           <div className="container" id="bang-gia">
             <div className="section-head">
               <div>
-                <p className="section-kicker">Dịch vụ &amp; Bảng giá</p>
+                <p className="section-kicker">02 / Dịch vụ &amp; Bảng giá</p>
                 <h2 id="pricing-title">Chi phí minh bạch theo đúng quy mô sản phẩm.</h2>
               </div>
               <p className="section-intro">
@@ -177,6 +192,7 @@ export function App() {
         <ProjectBriefWizard
           selectedPlanId={selectedPlanId}
           onSelectPlanId={setSelectedPlanId}
+          appliedConceptPreset={appliedConceptPreset}
           onApplyBrief={(summary) => {
             setAppliedBrief(summary);
             setBriefCopyStatus("");
@@ -188,7 +204,7 @@ export function App() {
           <div className="container">
             <div className="section-head">
               <div>
-                <p className="section-kicker">Quy trình làm việc</p>
+                <p className="section-kicker">04 / Quy trình triển khai</p>
                 <h2 id="process-title">Bốn chặng làm việc rõ ràng, nghiệm thu từng mốc.</h2>
               </div>
               <p className="section-intro">
@@ -276,7 +292,7 @@ export function App() {
           <div className="container">
             <div className="faq-split">
               <div className="faq-aside">
-                <p className="section-kicker">Câu hỏi thường gặp</p>
+                <p className="section-kicker">05 / Giải đáp trước khi khởi động</p>
                 <h2 id="faq-title">Thông tin cần biết trước khi khởi động.</h2>
                 <p className="faq-aside-lead">
                   Giải đáp thẳng thắn về thời gian hoàn thiện, quyền sở hữu tên miền, mã nguồn và hỗ trợ mở rộng về sau.
@@ -334,7 +350,7 @@ export function App() {
           <div className="container">
             <div className="contact-grid">
               <div className="contact-left">
-                <p className="section-kicker section-kicker--dark">Liên hệ trực tiếp</p>
+                <p className="section-kicker section-kicker--dark">06 / Trao đổi trực tiếp</p>
                 <h2 id="contact-title">
                   Bắt đầu dự án website{" "}
                   <span className="contact-title-accent">ngay hôm nay.</span>

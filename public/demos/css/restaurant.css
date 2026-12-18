@@ -1,0 +1,798 @@
+@charset "UTF-8";
+
+/* --- Self-hosted Fonts: Newsreader (500, 600i, 700), Inter (400, 500, 600), IBM Plex Mono (400, 600) --- */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/newsreader-500-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/newsreader-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 600; font-display: swap; src: url("../../fonts/newsreader-600-italic-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 600; font-display: swap; src: url("../../fonts/newsreader-600-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/newsreader-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/newsreader-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/inter-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/inter-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/inter-500-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/inter-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/inter-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/inter-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: light;
+  --paper: #faf3ec;
+  --surface: #fffdf9;
+  --ink: #231916;
+  --muted: #635049;
+  --accent: #9a3412;
+  --deep: #3b1610;
+  --accent-on-dark: #fdba74;
+  --line: rgba(35, 25, 22, 0.16);
+  --line-strong: rgba(35, 25, 22, 0.32);
+  --radius: 2px;
+  --font-display: "Newsreader", "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+figure, blockquote {
+  margin: 0;
+}
+
+picture {
+  display: block;
+}
+
+h1, h2, h3, .broadsheet-brand {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cellar-band :focus-visible,
+.broadsheet-footer :focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 18px;
+  background: var(--deep);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+.broadsheet-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* --- Broadsheet Masthead Header --- */
+.broadsheet-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 243, 236, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px double var(--line-strong);
+}
+
+.broadsheet-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 82px;
+}
+
+.broadsheet-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.broadsheet-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.broadsheet-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.broadsheet-brand {
+  text-align: center;
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.broadsheet-brand small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.broadsheet-cta {
+  justify-self: end;
+}
+
+.rest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.rest-btn:hover {
+  background: var(--deep);
+  border-color: var(--deep);
+}
+
+.rest-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.rest-btn--ghost:hover {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.rest-kicker {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* --- Broadsheet Dual-Plate Cover --- */
+.rest-cover {
+  padding-block: clamp(32px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.rest-edition-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rest-cover-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.rest-dual-plates {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.rest-plate {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px;
+}
+
+.rest-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.rest-plate--secondary img {
+  aspect-ratio: 4 / 3;
+}
+
+.rest-plate figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rest-cover-panel h1 {
+  font-size: clamp(36px, 4.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.rest-cover-panel h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.rest-cover-panel > p:not(.rest-kicker):not(.concept-disclosure) {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+.rest-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.concept-disclosure {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --- Double-Ruled Classic Tasting Menu Sheet --- */
+.rest-section {
+  padding-block: clamp(44px, 5.5vw, 76px);
+}
+
+.tasting-sheet {
+  background: var(--surface);
+  border: 3px double var(--line-strong);
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.tasting-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tasting-sheet-head h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tasting-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.menu-switch-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.menu-switch-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.menu-switch-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.pairing-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.tasting-courses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tasting-course-item {
+  display: grid;
+  grid-template-columns: 165px 1fr 190px;
+  align-items: baseline;
+  gap: 20px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.tasting-course-body h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tasting-course-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.course-price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink);
+}
+
+.tasting-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.legal-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tasting-total-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+/* --- Open Kitchen & Dining Room --- */
+.rest-editorial {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.rest-editorial-photo {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.rest-editorial-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.rest-editorial-note h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.rest-editorial-note p {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.rest-hours {
+  margin: 0 0 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.rest-hours > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rest-hours dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.rest-hours dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.demo-specs-bar {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.demo-spec-item {
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.demo-spec-item:last-child {
+  border-right: none;
+}
+
+.demo-spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.demo-spec-item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* --- Wine Cellar & Dry-Aging Deep Cocoa Band --- */
+.cellar-band {
+  background: var(--deep);
+  color: var(--surface);
+  padding-block: clamp(48px, 5.5vw, 76px);
+}
+
+.cellar-band .rest-kicker {
+  color: var(--accent-on-dark);
+}
+
+.cellar-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.cellar-grid h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+  margin-bottom: 12px;
+}
+
+.cellar-grid p {
+  margin: 0;
+  color: rgba(255, 253, 249, 0.82);
+}
+
+.cellar-card {
+  border: 1px solid rgba(253, 186, 116, 0.36);
+  padding: 24px;
+}
+
+.cellar-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--accent-on-dark);
+  margin-bottom: 8px;
+}
+
+.cellar-card span {
+  font-size: 15px;
+  color: rgba(255, 253, 249, 0.84);
+}
+
+/* --- Provenance Ledger & FAQ --- */
+.rest-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.rest-section-head h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.16;
+}
+
+.rest-section-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 50ch;
+}
+
+.demo-ledger {
+  border-top: 1px solid var(--line-strong);
+  margin-bottom: 36px;
+}
+
+.demo-ledger-row {
+  display: grid;
+  grid-template-columns: 150px 260px 1fr 130px;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-ledger-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.demo-ledger-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.demo-ledger-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.demo-quote-callout {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+}
+
+.demo-quote-callout blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 2.3vw, 27px);
+  line-height: 1.42;
+  margin-bottom: 10px;
+}
+
+.demo-quote-callout cite {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.demo-faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.demo-faq-item {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 22px;
+}
+
+.demo-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.demo-faq-item p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.broadsheet-footer {
+  background: var(--deep);
+  color: rgba(255, 253, 249, 0.86);
+  padding-block: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.sample-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.broadsheet-footer a {
+  color: var(--accent-on-dark);
+  text-decoration: none;
+}
+
+.broadsheet-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 980px) {
+  .broadsheet-masthead {
+    grid-template-columns: 1fr auto;
+    padding-block: 10px;
+  }
+
+  .broadsheet-nav {
+    display: none;
+  }
+
+  .broadsheet-brand {
+    text-align: left;
+  }
+
+  .rest-cover-grid,
+  .rest-editorial,
+  .cellar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tasting-course-item,
+  .demo-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .course-price,
+  .demo-ledger-meta {
+    text-align: left;
+  }
+
+  .demo-specs-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .demo-spec-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .demo-spec-item:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .broadsheet-shell {
+    width: calc(100% - 32px);
+  }
+
+  .rest-dual-plates,
+  .demo-specs-bar,
+  .rest-hours > div {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-spec-item {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-spec-item:last-child {
+    border-bottom: none;
+  }
+
+  .demo-spec-item:nth-child(n+3) {
+    border-top: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -17,10 +17,12 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/hardware-dark.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/studio-dark.css">
+  <script src="./js/studio-dark.js" defer></script>
 </head>
-<body class="theme-prodark">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
   <header class="sample-header">
     <div class="sample-shell sample-nav">
       <a class="sample-brand" href="../index.html#mau-thiet-ke">VECTRA LAB <small>AI Infrastructure</small></a>
@@ -33,37 +35,47 @@
       <a class="sample-button" href="../index.html#brief">Đặt lịch đánh giá <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
   <main id="main">
     <section class="sample-shell pro-hero">
       <p class="sample-kicker">HẠ TẦNG SUY LUẬN AI DOANH NGHIỆP</p>
       <h1>Nền tảng vận hành AI<br>với độ trễ chuẩn kỹ thuật.</h1>
       <p class="pro-hero-lead">Cổng điều phối suy luận đa mô hình với độ trễ p99 dưới 45ms, lọc dữ liệu nhạy cảm PII tại biên và đo lường chi phí token theo từng dịch vụ nội bộ.</p>
+
       <div class="pro-actions">
         <a class="sample-button" href="#architecture">Khám phá kiến trúc <span aria-hidden="true">↓</span></a>
         <a class="sample-button pro-outline" href="#specs">Xem chỉ số vận hành</a>
       </div>
+
       <p class="concept-disclosure">Concept tự xây dựng · sản phẩm và thông số kỹ thuật chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
 
       <div class="pro-console" role="region" aria-label="Bảng điều khiển telemetry cổng suy luận AI Inference Gateway">
         <div class="pro-console-head">
-          <span>vectra-gateway · telemetry</span>
-          <span>p99 38ms | PII redaction ON | semantic-cache 38% | ap-southeast-1</span>
+          <span class="pro-console-label">vectra-gateway · telemetry</span>
+          <div class="pro-mode-tabs" role="group" aria-label="Chế độ giám sát cổng suy luận">
+            <button type="button" class="pro-mode-btn" data-mode="failover" aria-pressed="true">Multi-GPU Failover</button>
+            <button type="button" class="pro-mode-btn" data-mode="pii" aria-pressed="false">PII Edge Redaction</button>
+            <button type="button" class="pro-mode-btn" data-mode="cache" aria-pressed="false">Semantic Cache</button>
+          </div>
         </div>
-        <div class="pro-console-body">
+        <div class="pro-console-summary" id="vectra-console-summary" aria-live="polite">
+          p99 38ms | Multi-GPU Auto-Failover ON | ap-southeast-1 -&gt; sg2 &lt; 150ms
+        </div>
+        <div class="pro-console-body" id="vectra-trace-rows">
           <div class="pro-console-row">
-            <span>ROUTE / PRIMARY</span>
-            <code>vllm-cluster-sg1 -&gt; 200 OK</code>
-            <span>TTFT 34ms · p99 38ms</span>
+            <span class="pro-trace-stage">ROUTE / PRIMARY</span>
+            <code class="pro-trace-cmd">vllm-cluster-sg1 -&gt; 200 OK (64 req/s)</code>
+            <span class="pro-trace-metric">TTFT 34ms · p99 38ms</span>
           </div>
           <div class="pro-console-row">
-            <span>GUARDRAIL / EDGE</span>
-            <code>pii-mask[cccd,phone,key]</code>
-            <span>PII redaction ON · 0 leaks</span>
+            <span class="pro-trace-stage">FAILOVER / STANDBY</span>
+            <code class="pro-trace-cmd">healthcheck tensorrt-sg2 [hot-standby]</code>
+            <span class="pro-trace-metric">Chuyển tải &lt; 118ms</span>
           </div>
           <div class="pro-console-row">
-            <span>CACHE / SEMANTIC</span>
-            <code>redis-vec@ap-southeast-1</code>
-            <span>semantic-cache 38% hit</span>
+            <span class="pro-trace-stage">TELEMETRY / OTEL</span>
+            <code class="pro-trace-cmd">trace_id=9f3a... · circuit-breaker CLOSED</code>
+            <span class="pro-trace-metric">99,98% uptime</span>
           </div>
         </div>
       </div>
@@ -82,22 +94,26 @@
           <h2>Kiến trúc cổng AI Gateway<br>phân tầng cho production.</h2>
           <p>Tách bạch lớp định tuyến mô hình, lớp kiểm duyệt nội dung và lớp giám sát OpenTelemetry để vận hành ổn định ở lưu lượng cao.</p>
         </div>
+
         <div class="pro-bento">
           <article class="pro-card pro-card-span2">
             <span class="sample-index">01 / INFERENCE GATEWAY</span>
             <h3>Định tuyến đa cụm GPU &amp; tự động chuyển tải</h3>
             <p>Cân bằng tải thông minh giữa các endpoint vLLM, TensorRT-LLM và API bên thứ ba; tự động failover trong &lt; 150ms khi cụm chính chạm ngưỡng quá tải.</p>
           </article>
+
           <article class="pro-card">
             <span class="sample-index">02 / GUARDRAILS &amp; PII</span>
             <h3>Ẩn dữ liệu nhạy cảm tại biên</h3>
             <p>Phát hiện và che số điện thoại, CCCD, khóa API theo thời gian thực trước khi payload rời khỏi mạng nội bộ.</p>
           </article>
+
           <article class="pro-card">
             <span class="sample-index">03 / OBSERVABILITY</span>
             <h3>Chuẩn OpenTelemetry &amp; Audit Log</h3>
             <p>Ghi nhận đầy đủ trace ID, Time-to-First-Token, tỷ lệ cache hit và mã lỗi cho từng request.</p>
           </article>
+
           <article class="pro-card pro-card-span2">
             <span class="sample-index">04 / COST ATTRIBUTION</span>
             <h3>Phân bổ chi phí token theo phòng ban &amp; tính năng</h3>
@@ -109,12 +125,51 @@
 
     <section class="sample-section" id="specs">
       <div class="sample-shell sample-strip">
-        <div>
+        <div class="sample-strip-copy">
           <p class="sample-kicker">HIỆU NĂNG &amp; BẢO MẬT DOANH NGHIỆP</p>
           <h2>Độ trễ p99 &lt; 45ms,<br>kiểm soát dữ liệu khép kín.</h2>
           <p>Hỗ trợ triển khai VPC riêng (BYOC) hoặc cụm hybrid, mã hóa TLS 1.3 đầu cuối, không lưu trữ payload để huấn luyện lại và tách biệt dữ liệu theo từng tenant.</p>
+          <div class="sample-stat">
+            <strong>99,98% Uptime · &lt; 45ms p99 · Zero Payload Retention</strong>
+            Tích hợp drop-in tương thích OpenAI SDK, hỗ trợ Semantic Cache giúp giảm chi phí token cho các truy vấn lặp lại trong hệ thống nội bộ.
+          </div>
         </div>
-        <div class="sample-stat"><strong>99.98% Uptime · &lt; 45ms p99</strong>Tích hợp drop-in tương thích OpenAI SDK, hỗ trợ Semantic Cache giúp giảm tới 38% chi phí token cho các truy vấn lặp lại.</div>
+
+        <div class="vectra-estimator" role="region" aria-label="Bộ ước tính lưu lượng token và độ trễ minh họa">
+          <div class="vectra-estimator-head">
+            <label class="vectra-estimator-label" for="vectra-volume-slider">Lưu lượng token hàng tháng</label>
+            <span class="vectra-estimator-value" id="vectra-volume-value">120M tokens / tháng</span>
+          </div>
+          <input class="vectra-slider" id="vectra-volume-slider" type="range" min="10" max="500" step="10" value="120">
+          <div class="vectra-slider-scale" aria-hidden="true">
+            <span>10M</span>
+            <span>250M</span>
+            <span>500M</span>
+          </div>
+
+          <div class="vectra-estimator-grid">
+            <div class="vectra-metric-box">
+              <span>Tiết kiệm Semantic Cache</span>
+              <strong id="vectra-est-savings">~35% chi phí</strong>
+            </div>
+            <div class="vectra-metric-box">
+              <span>Độ trễ p99 dự kiến</span>
+              <strong id="vectra-est-latency">40 ms p99</strong>
+            </div>
+            <div class="vectra-metric-box">
+              <span>Token phục vụ từ Cache</span>
+              <strong id="vectra-est-cached">42,0M tokens</strong>
+            </div>
+            <div class="vectra-metric-box">
+              <span>Cấu hình cụm đề xuất</span>
+              <strong id="vectra-est-cluster">2x H100 · Active-Standby</strong>
+            </div>
+          </div>
+
+          <p class="vectra-estimator-note" id="vectra-estimator-note" aria-live="polite">
+            Ước tính minh họa cho 120M tokens/tháng: tiết kiệm ~35% (42,0M cached), p99 40ms trên 2x H100 · Active-Standby.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -124,6 +179,7 @@
           <h2>Lộ trình tích hợp<br>cho đội ngũ hạ tầng AI.</h2>
           <p>Từ chứng thực sandbox đến chạy production đa vùng chỉ qua 4 bước cấu hình chuẩn OpenTelemetry.</p>
         </div>
+
         <div class="demo-timeline">
           <div class="demo-timeline-step">
             <span class="sample-index">01 · GATEWAY</span>
@@ -155,10 +211,11 @@
           <h2>Triển khai cổng suy luận AI vào hạ tầng hiện tại trong một ngày.</h2>
           <p>Kết nối qua OpenAI-compatible endpoint hoặc liên hệ để nhận tài liệu kiến trúc triển khai VPC riêng.</p>
         </div>
-        <a class="sample-button" href="../index.html#brief">Đăng ký đánh giá kiến trúc ↗</a>
+        <a class="sample-button" href="../index.html#brief">Đăng ký đánh giá kiến trúc <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
+
   <footer class="sample-footer">
     <div class="sample-shell sample-footer-inner">
       <span>VECTRA LAB — concept website · không phải sản phẩm/dịch vụ thật</span>

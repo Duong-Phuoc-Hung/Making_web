@@ -17,200 +17,297 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/interior-modern.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/interior.css">
+  <script src="./js/interior.js" defer></script>
 </head>
-<body class="theme-interior">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">FORME <small>Interior studio · Hà Nội</small></a>
-      <nav class="sample-links" aria-label="Điều hướng website FORME">
-        <a href="#projects">Công trình</a>
+  <header class="forme-header">
+    <div class="forme-shell forme-nav">
+      <a class="forme-brand" href="../index.html#mau-thiet-ke">
+        <span class="forme-brand-mark" aria-hidden="true">F/</span>
+        <span class="forme-brand-text">
+          <strong>FORME</strong>
+          <small>Interior studio · Hà Nội</small>
+        </span>
+      </a>
+      <nav class="forme-links" aria-label="Điều hướng website FORME">
         <a href="#approach">Triết lý</a>
+        <a href="#projects">Công trình</a>
         <a href="#process">Quy trình</a>
         <a href="../index.html#brief">Liên hệ</a>
       </nav>
-      <a class="sample-button" href="../index.html#brief">Trao đổi dự án <span aria-hidden="true">↗</span></a>
+      <a class="forme-btn" href="../index.html#brief">Trao đổi dự án <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main id="main">
-    <section class="sample-shell sample-hero">
-      <div class="sample-hero-copy">
-        <p class="sample-kicker">KIẾN TRÚC NỘI THẤT · HÀ NỘI</p>
-        <h1>Không gian đẹp<br>để sống chậm.</h1>
-        <p>FORME tổ chức căn nhà quanh nhịp sống của bạn — vật liệu tự nhiên, ánh sáng dịu và những chi tiết có chủ đích.</p>
-        <a class="sample-button" href="#projects">Khám phá công trình <span aria-hidden="true">↓</span></a>
-        <p class="concept-disclosure">Concept tự xây dựng · thương hiệu và các dự án trong ảnh chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
-      </div>
-      <figure class="sample-hero-media">
-        <picture>
-          <source type="image/webp" srcset="../images/interior-modern.webp">
-          <img src="../images/interior-modern.jpg" alt="Ảnh chụp thật phòng khách hiện đại, nội thất tối giản và tường nhấn màu tối" fetchpriority="high" decoding="async" width="1200" height="771">
-        </picture>
-        <figcaption class="image-caption">Không gian sinh hoạt chung với gỗ sồi hun khói, tường sơn hiệu ứng và ánh sáng gián tiếp.</figcaption>
-      </figure>
-    </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <dl class="demo-specs-bar" aria-label="Thông số năng lực FORME Studio">
-          <div class="demo-spec-item">
-            <dt>Hồ sơ đã hoàn thiện</dt>
+  <main id="main">
+    <div class="forme-shell forme-workspace">
+      <aside class="forme-folio-rail" aria-label="Mục lục hồ sơ kiến trúc">
+        <div class="forme-folio-sticky">
+          <div class="forme-coords">
+            <strong>ARCHIVE · 2025</strong>
+            <span>21°01′N · 105°51′E</span><br>
+            <span>Hồ Tây, Hà Nội</span>
+          </div>
+          <ol class="forme-folio-list">
+            <li><a href="#approach"><span class="forme-folio-num">01</span> Triết lý &amp; Vật liệu</a></li>
+            <li><a href="#projects"><span class="forme-folio-num">02</span> Hồ sơ công trình</a></li>
+            <li><a href="#process"><span class="forme-folio-num">03</span> Quy trình 14 tuần</a></li>
+            <li><a href="../index.html#brief"><span class="forme-folio-num">04</span> Gửi mặt bằng</a></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="forme-main-column">
+        <section class="forme-hero">
+          <div>
+            <p class="forme-kicker">00 / KIẾN TRÚC NỘI THẤT · HÀ NỘI</p>
+            <h1>Không gian đẹp<br>để sống chậm.</h1>
+            <p class="forme-hero-lead">FORME tổ chức căn nhà quanh nhịp sống của bạn — vật liệu tự nhiên, ánh sáng dịu và những chi tiết có chủ đích.</p>
+            <div class="forme-hero-actions">
+              <a class="forme-btn" href="#projects">Khám phá công trình <span aria-hidden="true">↓</span></a>
+              <a class="forme-btn forme-btn--outline" href="#material-board">Thư viện vật liệu</a>
+            </div>
+            <p class="concept-disclosure">Concept tự xây dựng · thương hiệu và các dự án trong ảnh chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
+          </div>
+          <figure class="forme-hero-plate">
+            <div class="forme-plate-tag">
+              <span>PLATE 01 · LIVING HALL</span>
+              <span>1200 × 771</span>
+            </div>
+            <picture>
+              <source type="image/webp" srcset="../images/interior-modern.webp">
+              <img src="../images/interior-modern.jpg" alt="Ảnh chụp thật phòng khách hiện đại, nội thất tối giản và tường nhấn màu tối" fetchpriority="high" decoding="async" width="1200" height="771">
+            </picture>
+            <figcaption class="forme-plate-caption">Không gian sinh hoạt chung với gỗ sồi hun khói, tường sơn hiệu ứng và ánh sáng gián tiếp.</figcaption>
+          </figure>
+        </section>
+
+        <dl class="forme-specs" aria-label="Thông số năng lực FORME Studio">
+          <div class="forme-spec-cell">
+            <dt>SPEC 01 · HỒ SƠ ĐÃ HOÀN THIỆN</dt>
             <dd>32+ công trình nhà ở</dd>
           </div>
-          <div class="demo-spec-item">
-            <dt>Tiến độ tiêu chuẩn</dt>
+          <div class="forme-spec-cell">
+            <dt>SPEC 02 · TIẾN ĐỘ TIÊU CHUẨN</dt>
             <dd>14 tuần bàn giao</dd>
           </div>
-          <div class="demo-spec-item">
-            <dt>Cam kết kỹ thuật</dt>
+          <div class="forme-spec-cell">
+            <dt>SPEC 03 · CAM KẾT KỸ THUẬT</dt>
             <dd>Bảo hành 5 năm</dd>
           </div>
-          <div class="demo-spec-item">
-            <dt>Phụ trách dự án</dt>
+          <div class="forme-spec-cell">
+            <dt>SPEC 04 · PHỤ TRÁCH DỰ ÁN</dt>
             <dd>1 KTS chủ trì xuyên suốt</dd>
           </div>
         </dl>
-      </div>
-    </section>
 
-    <section class="sample-section" id="approach">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Thiết kế từ<br>thói quen sống.</h2>
-          <p>Mỗi công trình bắt đầu bằng việc quan sát đường đi của nắng, hướng gió và cách gia đình thực sự sử dụng từng mét vuông.</p>
-        </div>
-        <div class="sample-grid">
-          <article class="sample-card">
-            <span class="sample-index">01 / KHẢO SÁT</span>
-            <h3>Lắng nghe không gian</h3>
-            <p>Đo đạc cao độ trần, dầm kết cấu, hướng nắng và thói quen sinh hoạt của từng thành viên trước khi lên phương án.</p>
-          </article>
-          <article class="sample-card">
-            <span class="sample-index">02 / THIẾT KẾ</span>
-            <h3>Vật liệu có chủ đích</h3>
-            <p>Phối hợp gỗ tự nhiên, đá travertine và vải dệt mộc để căn nhà giữ được vẻ ấm áp và bền bỉ qua nhiều năm.</p>
-          </article>
-          <article class="sample-card">
-            <span class="sample-index">03 / HOÀN THIỆN</span>
-            <h3>Theo sát công trường</h3>
-            <p>Kiểm soát trực tiếp từng chi tiết mộc, hệ đèn chiếu sáng âm tường và lắp đặt đồ rời đúng hồ sơ kỹ thuật.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <section class="forme-section forme-section--surface" id="approach">
+          <div class="forme-section-head">
+            <div>
+              <p class="forme-kicker">01 / TRIẾT LÝ KHÔNG GIAN</p>
+              <h2>Thiết kế từ<br>thói quen sống.</h2>
+            </div>
+            <p>Mỗi công trình bắt đầu bằng việc quan sát đường đi của nắng, hướng gió và cách gia đình thực sự sử dụng từng mét vuông.</p>
+          </div>
 
-    <section class="sample-section" id="projects">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Ba công trình<br>tiêu biểu gần đây.</h2>
-          <p>Các dự án nhà ở và căn hộ được thiết kế trọn gói từ hồ sơ kỹ thuật đến giám sát hoàn thiện.</p>
-        </div>
-        <div class="sample-gallery">
-          <article class="gallery-card">
-            <picture>
-              <source type="image/webp" srcset="../images/interior-daylight.webp">
-              <img src="../images/interior-daylight.jpg" alt="Ảnh chụp phòng khách sáng với ánh sáng tự nhiên" loading="lazy" decoding="async" width="960" height="1280">
-            </picture>
-            <h3>Nhà Phố Ngọc Hà · 185 m²</h3>
-          </article>
-          <article class="gallery-card">
-            <picture>
-              <source type="image/webp" srcset="../images/interior-bright.webp">
-              <img src="../images/interior-bright.jpg" alt="Ảnh chụp căn hộ hiện đại với nội thất sáng màu" loading="lazy" decoding="async" width="960" height="944">
-            </picture>
-            <h3>Căn Hộ Tây Hồ · 118 m²</h3>
-          </article>
-          <article class="gallery-card">
-            <picture>
-              <source type="image/webp" srcset="../images/interior-modern.webp">
-              <img src="../images/interior-modern.jpg" alt="Ảnh chụp không gian sống hiện đại, vật liệu và nội thất tối giản" loading="lazy" decoding="async" width="1200" height="771">
-            </picture>
-            <h3>Biệt Thự Ecopark · 260 m²</h3>
-          </article>
-        </div>
-        <div class="demo-ledger">
-          <div class="demo-ledger-row">
-            <span class="demo-ledger-code">01 / 2025</span>
-            <h3 class="demo-ledger-title">Nhà Phố Ngọc Hà</h3>
-            <p class="demo-ledger-desc">Giếng trời trung tâm đón sáng ba tầng, gỗ sồi trắng lau dầu tự nhiên và cầu thang thép bản mảnh.</p>
-            <span class="demo-ledger-meta">185 m² · 2025</span>
+          <div class="forme-triad">
+            <article class="forme-pillar">
+              <span class="forme-pillar-idx">01 / KHẢO SÁT</span>
+              <h3>Lắng nghe không gian</h3>
+              <p>Đo đạc cao độ trần, dầm kết cấu, hướng nắng và thói quen sinh hoạt của từng thành viên trước khi lên phương án.</p>
+            </article>
+            <article class="forme-pillar">
+              <span class="forme-pillar-idx">02 / THIẾT KẾ</span>
+              <h3>Vật liệu có chủ đích</h3>
+              <p>Phối hợp gỗ tự nhiên, đá travertine và vải dệt mộc để căn nhà giữ được vẻ ấm áp và bền bỉ qua nhiều năm.</p>
+            </article>
+            <article class="forme-pillar">
+              <span class="forme-pillar-idx">03 / HOÀN THIỆN</span>
+              <h3>Theo sát công trường</h3>
+              <p>Kiểm soát trực tiếp từng chi tiết mộc, hệ đèn chiếu sáng âm tường và lắp đặt đồ rời đúng hồ sơ kỹ thuật.</p>
+            </article>
           </div>
-          <div class="demo-ledger-row">
-            <span class="demo-ledger-code">02 / 2024</span>
-            <h3 class="demo-ledger-title">Căn Hộ Tây Hồ</h3>
-            <p class="demo-ledger-desc">Phòng khách liên thông bếp đảo đá travertine, hệ tủ âm tường sơn hiệu ứng vôi khoáng.</p>
-            <span class="demo-ledger-meta">118 m² · 2024</span>
-          </div>
-          <div class="demo-ledger-row">
-            <span class="demo-ledger-code">03 / 2024</span>
-            <h3 class="demo-ledger-title">Biệt Thự Ecopark</h3>
-            <p class="demo-ledger-desc">Gỗ óc chó Bắc Mỹ, sàn đá mài terrazzo đổ tại chỗ và rèm linen dệt thô hai lớp.</p>
-            <span class="demo-ledger-meta">260 m² · 2024</span>
-          </div>
-        </div>
-        <p class="legal-note">Tên công trình và thông số kỹ thuật trên là dữ liệu minh họa cho hồ sơ năng lực studio.</p>
-      </div>
-    </section>
 
-    <section class="sample-section" id="process">
-      <div class="sample-shell sample-strip">
-        <div>
-          <p class="sample-kicker">FORME / CÁCH LÀM</p>
-          <h2>Từ bản vẽ đầu tiên<br>đến nơi gọi là nhà.</h2>
-          <p>Khách hàng nhận dự toán bóc tách từng hạng mục ngay từ tuần thứ hai, kèm báo cáo tiến độ xưởng gỗ và công trường cập nhật hàng tuần.</p>
-        </div>
-        <div class="sample-stat"><strong>14 tuần triển khai trọn gói</strong>Một kiến trúc sư chủ trì theo sát xuyên suốt từ buổi khảo sát đầu tiên đến ngày bàn giao chìa khóa.</div>
-      </div>
-    </section>
+          <div class="forme-material-board" id="material-board">
+            <div class="forme-material-nav">
+              <p class="forme-material-heading">Bảng tra vật liệu FORME</p>
+              <div class="forme-material-tablist" role="tablist" aria-label="Chọn mẫu vật liệu nội thất">
+                <button type="button" class="forme-mat-tab" role="tab" id="tab-oak" aria-selected="true" aria-controls="material-panel" tabindex="0" data-material="oak">
+                  <span>Gỗ sồi hun khói</span>
+                  <span class="forme-mat-code">MAT-01</span>
+                </button>
+                <button type="button" class="forme-mat-tab" role="tab" id="tab-travertine" aria-selected="false" aria-controls="material-panel" tabindex="-1" data-material="travertine">
+                  <span>Đá Travertine</span>
+                  <span class="forme-mat-code">MAT-02</span>
+                </button>
+                <button type="button" class="forme-mat-tab" role="tab" id="tab-lime" aria-selected="false" aria-controls="material-panel" tabindex="-1" data-material="lime">
+                  <span>Vữa khoáng</span>
+                  <span class="forme-mat-code">MAT-03</span>
+                </button>
+              </div>
+            </div>
+            <div class="forme-material-panel" id="material-panel" role="tabpanel" aria-labelledby="tab-oak">
+              <div class="forme-swatch forme-swatch--oak" id="mat-swatch" aria-hidden="true"></div>
+              <div class="forme-mat-detail">
+                <h3 id="mat-title">Gỗ sồi trắng hun khói lau dầu</h3>
+                <p class="forme-mat-origin" id="mat-origin">MAT-01 · SMOKED OAK · Xuất xứ: Bắc Mỹ · Tẩm sấy chuẩn ẩm 10–12%</p>
+                <dl class="forme-mat-specs">
+                  <div>
+                    <dt>Hoàn thiện bề mặt</dt>
+                    <dd id="mat-finish">Lau dầu thực vật mờ 5%, giữ nguyên vân nổi tự nhiên</dd>
+                  </div>
+                  <div>
+                    <dt>Đặc tính âm học</dt>
+                    <dd id="mat-acoustic">Hệ số hấp thụ trung bình 0.18 NRC khi ghép nan tiêu âm</dd>
+                  </div>
+                  <div>
+                    <dt>Bảo dưỡng định kỳ</dt>
+                    <dd id="mat-care">Lau ẩm nhẹ định kỳ, phủ dầu bảo dưỡng lại sau mỗi 24 tháng</dd>
+                  </div>
+                  <div>
+                    <dt>Ứng dụng tiêu chuẩn</dt>
+                    <dd id="mat-zone">Hệ tủ cao phòng khách, vách đầu giường, mặt bậc cầu thang</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Bốn giai đoạn kiến tạo<br>từ bản vẽ đến bàn giao.</h2>
-          <p>Mỗi công trình có một kiến trúc sư phụ trách xuyên suốt từ khảo sát hiện trạng đến giám sát lắp đặt nội thất.</p>
-        </div>
-        <div class="demo-timeline">
-          <div class="demo-timeline-step">
-            <span class="sample-index">TUẦN 01–02</span>
-            <strong>Khảo sát &amp; bố trí công năng</strong>
-            <p>Đo đạc ánh sáng tự nhiên, hướng gió và thói quen sinh hoạt của từng thành viên trước khi lên mặt bằng 2D.</p>
+        <section class="forme-section" id="projects">
+          <div class="forme-section-head">
+            <div>
+              <p class="forme-kicker">02 / HỒ SƠ CÔNG TRÌNH</p>
+              <h2>Ba công trình<br>tiêu biểu gần đây.</h2>
+            </div>
+            <p>Các dự án nhà ở và căn hộ được thiết kế trọn gói từ hồ sơ kỹ thuật đến giám sát hoàn thiện.</p>
           </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">TUẦN 03–05</span>
-            <strong>Bảng vật liệu &amp; phối cảnh 3D</strong>
-            <p>Trình mẫu gỗ óc chó, đá travertine, vải bọc thực tế để chủ nhà chạm trực tiếp dưới ánh sáng phòng.</p>
-          </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">TUẦN 06–08</span>
-            <strong>Hồ sơ kỹ thuật thi công</strong>
-            <p>Triển khai bản vẽ chi tiết điện nước, điều hòa âm trần, chiếu sáng gián tiếp và đồ gỗ đóng đo.</p>
-          </div>
-          <div class="demo-timeline-step">
-            <span class="sample-index">TUẦN 09–14</span>
-            <strong>Giám sát &amp; nghiệm thu</strong>
-            <p>Kiểm tra từng mối nối, màu sơn và phụ kiện bản lề trước khi bàn giao chìa khóa vào ở.</p>
-          </div>
-        </div>
-        <div class="demo-quote-callout">
-          <blockquote>“Một căn nhà đẹp không phải nơi trưng bày đồ đắt tiền, mà là nơi bạn bước vào sau một ngày dài và mọi ánh sáng, mặt bàn đều nằm đúng chỗ mình cần.”</blockquote>
-          <cite>KTS. MINH ĐỨC · FORME STUDIO (MINH HỌA)</cite>
-        </div>
-      </div>
-    </section>
 
-    <section class="sample-contact">
-      <div class="sample-shell sample-contact-inner">
-        <div>
-          <h2>Bắt đầu từ một cuộc trò chuyện.</h2>
-          <p>Đặt lịch trao đổi mặt bằng hiện trạng hoặc liên hệ Mở Web Studio để xây dựng website portfolio cho studio của bạn.</p>
-        </div>
-        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+          <div class="forme-filter-bar">
+            <div class="forme-filter-group" role="group" aria-label="Lọc công trình theo loại hình">
+              <button type="button" class="forme-filter-btn" data-typology="all" aria-pressed="true">Tất cả (3)</button>
+              <button type="button" class="forme-filter-btn" data-typology="nha-pho" aria-pressed="false">Nhà phố</button>
+              <button type="button" class="forme-filter-btn" data-typology="can-ho" aria-pressed="false">Căn hộ</button>
+              <button type="button" class="forme-filter-btn" data-typology="biet-thu" aria-pressed="false">Biệt thự</button>
+            </div>
+            <p class="forme-filter-status" id="forme-filter-status" aria-live="polite">Hiển thị 3 / 3 công trình tiêu biểu</p>
+          </div>
+
+          <div class="forme-project-grid">
+            <article class="forme-project-card" data-project-type="nha-pho">
+              <picture>
+                <source type="image/webp" srcset="../images/interior-daylight.webp">
+                <img src="../images/interior-daylight.jpg" alt="Ảnh chụp phòng khách sáng với ánh sáng tự nhiên" loading="lazy" decoding="async" width="960" height="1280">
+              </picture>
+              <div class="forme-project-meta">
+                <span class="forme-project-type">NHÀ PHỐ · 185 M²</span>
+                <h3>Nhà Phố Ngọc Hà · 185 m²</h3>
+              </div>
+            </article>
+            <article class="forme-project-card" data-project-type="can-ho">
+              <picture>
+                <source type="image/webp" srcset="../images/interior-bright.webp">
+                <img src="../images/interior-bright.jpg" alt="Ảnh chụp căn hộ hiện đại với nội thất sáng màu" loading="lazy" decoding="async" width="960" height="944">
+              </picture>
+              <div class="forme-project-meta">
+                <span class="forme-project-type">CĂN HỘ · 118 M²</span>
+                <h3>Căn Hộ Tây Hồ · 118 m²</h3>
+              </div>
+            </article>
+            <article class="forme-project-card" data-project-type="biet-thu">
+              <picture>
+                <source type="image/webp" srcset="../images/interior-modern.webp">
+                <img src="../images/interior-modern.jpg" alt="Ảnh chụp không gian sống hiện đại, vật liệu và nội thất tối giản" loading="lazy" decoding="async" width="1200" height="771">
+              </picture>
+              <div class="forme-project-meta">
+                <span class="forme-project-type">BIỆT THỰ · 260 M²</span>
+                <h3>Biệt Thự Ecopark · 260 m²</h3>
+              </div>
+            </article>
+          </div>
+
+          <div class="demo-ledger">
+            <div class="demo-ledger-row" data-project-type="nha-pho">
+              <span class="demo-ledger-code">01 / 2025</span>
+              <h3 class="demo-ledger-title">Nhà Phố Ngọc Hà</h3>
+              <p class="demo-ledger-desc">Giếng trời trung tâm đón sáng ba tầng, gỗ sồi trắng lau dầu tự nhiên và cầu thang thép bản mảnh.</p>
+              <span class="demo-ledger-meta">185 m² · 2025</span>
+            </div>
+            <div class="demo-ledger-row" data-project-type="can-ho">
+              <span class="demo-ledger-code">02 / 2024</span>
+              <h3 class="demo-ledger-title">Căn Hộ Tây Hồ</h3>
+              <p class="demo-ledger-desc">Phòng khách liên thông bếp đảo đá travertine, hệ tủ âm tường sơn hiệu ứng vôi khoáng.</p>
+              <span class="demo-ledger-meta">118 m² · 2024</span>
+            </div>
+            <div class="demo-ledger-row" data-project-type="biet-thu">
+              <span class="demo-ledger-code">03 / 2024</span>
+              <h3 class="demo-ledger-title">Biệt Thự Ecopark</h3>
+              <p class="demo-ledger-desc">Gỗ óc chó Bắc Mỹ, sàn đá mài terrazzo đổ tại chỗ và rèm linen dệt thô hai lớp.</p>
+              <span class="demo-ledger-meta">260 m² · 2024</span>
+            </div>
+          </div>
+          <p class="legal-note">Tên công trình và thông số kỹ thuật trên là dữ liệu minh họa cho hồ sơ năng lực studio.</p>
+        </section>
+
+        <section class="forme-deep" id="process">
+          <div class="forme-deep-strip">
+            <div>
+              <p class="forme-kicker">03 / FORME · CÁCH LÀM</p>
+              <h2>Từ bản vẽ đầu tiên<br>đến nơi gọi là nhà.</h2>
+              <p class="forme-deep-copy">Khách hàng nhận dự toán bóc tách từng hạng mục ngay từ tuần thứ hai, kèm báo cáo tiến độ xưởng gỗ và công trường cập nhật hàng tuần.</p>
+            </div>
+            <div class="forme-deep-stat">
+              <strong>14 tuần triển khai trọn gói</strong>
+              Một kiến trúc sư chủ trì theo sát xuyên suốt từ buổi khảo sát đầu tiên đến ngày bàn giao chìa khóa.
+            </div>
+          </div>
+
+          <div class="demo-timeline">
+            <div class="demo-timeline-step">
+              <span class="forme-step-week">TUẦN 01–02</span>
+              <strong>Khảo sát &amp; bố trí công năng</strong>
+              <p>Đo đạc ánh sáng tự nhiên, hướng gió và thói quen sinh hoạt của từng thành viên trước khi lên mặt bằng 2D.</p>
+            </div>
+            <div class="demo-timeline-step">
+              <span class="forme-step-week">TUẦN 03–05</span>
+              <strong>Bảng vật liệu &amp; phối cảnh 3D</strong>
+              <p>Trình mẫu gỗ óc chó, đá travertine, vải bọc thực tế để chủ nhà chạm trực tiếp dưới ánh sáng phòng.</p>
+            </div>
+            <div class="demo-timeline-step">
+              <span class="forme-step-week">TUẦN 06–08</span>
+              <strong>Hồ sơ kỹ thuật thi công</strong>
+              <p>Triển khai bản vẽ chi tiết điện nước, điều hòa âm trần, chiếu sáng gián tiếp và đồ gỗ đóng đo.</p>
+            </div>
+            <div class="demo-timeline-step">
+              <span class="forme-step-week">TUẦN 09–14</span>
+              <strong>Giám sát &amp; nghiệm thu</strong>
+              <p>Kiểm tra từng mối nối, màu sơn và phụ kiện bản lề trước khi bàn giao chìa khóa vào ở.</p>
+            </div>
+          </div>
+
+          <div class="forme-quote-callout">
+            <blockquote>“Một căn nhà đẹp không phải nơi trưng bày đồ đắt tiền, mà là nơi bạn bước vào sau một ngày dài và mọi ánh sáng, mặt bàn đều nằm đúng chỗ mình cần.”</blockquote>
+            <cite>KTS. MINH ĐỨC · FORME STUDIO (MINH HỌA)</cite>
+          </div>
+        </section>
+
+        <section class="forme-contact">
+          <div class="forme-contact-inner">
+            <div>
+              <h2>Bắt đầu từ một cuộc trò chuyện.</h2>
+              <p>Đặt lịch trao đổi mặt bằng hiện trạng hoặc liên hệ Mở Web Studio để xây dựng website portfolio cho studio của bạn.</p>
+            </div>
+            <a class="forme-btn" href="../index.html#brief">Liên hệ Mở Web Studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="forme-footer">
+    <div class="forme-shell forme-footer-inner">
       <span>FORME — concept website · không phải đơn vị/dự án thật</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

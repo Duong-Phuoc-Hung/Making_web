@@ -4,8 +4,8 @@
   "description": "Thiết kế và phát triển website doanh nghiệp chuẩn quốc tế, báo giá minh bạch và bàn giao 100% mã nguồn.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f1ea",
-  "theme_color": "#f4f1ea",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "lang": "vi",
   "icons": [
     {

@@ -17,99 +17,156 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/cafe-espresso.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/cafe.css">
+  <script src="./js/cafe.js" defer></script>
 </head>
-<body class="theme-cafe">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">NÂU ROASTERY <small>Specialty coffee</small></a>
-      <nav class="sample-links" aria-label="Điều hướng website NÂU ROASTERY">
+
+  <header class="cafe-header">
+    <div class="cafe-shell cafe-nav-row">
+      <a class="cafe-brand" href="../index.html#mau-thiet-ke">NÂU ROASTERY <small>Specialty coffee</small></a>
+      <nav class="cafe-links" aria-label="Điều hướng website NÂU ROASTERY">
         <a href="#menu">Thực đơn</a>
         <a href="#roast">Xưởng rang</a>
-        <a href="#space">Cửa hàng</a>
-        <a href="../index.html#brief">Liên hệ</a>
+        <a href="#space">Cupping &amp; Sỉ</a>
       </nav>
-      <a class="sample-button" href="../index.html#brief">Đặt hạt &amp; tư vấn <span aria-hidden="true">↗</span></a>
+      <a class="cafe-btn" href="../index.html#brief">Đặt hạt &amp; tư vấn <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
   <main id="main">
     <section class="cafe-hero">
       <picture>
         <source type="image/webp" srcset="../images/cafe-espresso.webp">
         <img class="cafe-hero-bg" src="../images/cafe-espresso.jpg" alt="Ảnh chụp thật ly espresso nóng tại không gian quán cà phê ấm cúng" fetchpriority="high" decoding="async" width="960" height="640">
       </picture>
-      <div class="sample-shell cafe-hero-inner">
-        <p class="sample-kicker">Xưởng rang &amp; Quầy pha chế · Đà Lạt — Sài Gòn</p>
+      <div class="cafe-shell cafe-hero-inner">
+        <p class="cafe-kicker">Xưởng rang &amp; Quầy pha chế · Đà Lạt — Sài Gòn</p>
         <h1>Hạt rang mỗi sớm,<br>vị đậm vừa lòng.</h1>
         <p class="cafe-hero-lead">Rang theo mẻ nhỏ 12kg mỗi sáng thứ Ba và thứ Sáu từ nông trại Cầu Đất, Đắk Lắk và Khe Sanh. Phục vụ espresso phối trộn, pour-over thủ công và hạt nguyên chất đóng túi van một chiều.</p>
         <div class="cafe-hero-actions">
-          <a class="sample-button" href="#menu">Xem bảng thực đơn <span aria-hidden="true">↓</span></a>
-          <a class="sample-button light" href="#roast">Câu chuyện hạt rang</a>
+          <a class="cafe-btn" href="#menu">Xem bảng thực đơn <span aria-hidden="true">↓</span></a>
+          <a class="cafe-btn cafe-btn--ghost" href="#roast">Hồ sơ rang xay</a>
         </div>
         <p class="concept-disclosure">Concept tự xây dựng · thương hiệu, menu, nguồn gốc và giá chỉ là minh họa; ảnh sử dụng là ảnh stock.</p>
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
+    <section class="cafe-specs-band">
+      <div class="cafe-shell">
         <dl class="demo-specs-bar" aria-label="Thông số mẻ rang tiêu chuẩn">
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">CÔNG SUẤT MẺ</dt>
-            <dd class="demo-spec-value">Mẻ rang 12kg</dd>
+            <dt>CÔNG SUẤT MẺ</dt>
+            <dd>Mẻ rang 12kg</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">ĐỘ ẨM HẠT NHÂN</dt>
-            <dd class="demo-spec-value">Độ ẩm 10.8%</dd>
+            <dt>ĐỘ ẨM HẠT NHÂN</dt>
+            <dd>Độ ẩm 10.8%</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">PHÁT TRIỂN NHIỆT</dt>
-            <dd class="demo-spec-value">DTR 15%</dd>
+            <dt>PHÁT TRIỂN NHIỆT</dt>
+            <dd>DTR 15%</dd>
           </div>
           <div class="demo-spec-item">
-            <dt class="demo-spec-label">VÙNG TRỒNG CHÍNH</dt>
-            <dd class="demo-spec-value">Cầu Đất 1.550m</dd>
+            <dt>VÙNG TRỒNG CHÍNH</dt>
+            <dd>Cầu Đất 1.550m</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="sample-section" id="menu">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Bảng thực đơn<br>tại quầy bar.</h2>
+    <section class="cafe-section" id="menu">
+      <div class="cafe-shell">
+        <div class="cafe-section-head">
+          <div>
+            <p class="cafe-kicker">01 / BẢNG THỰC ĐƠN &amp; TỶ LỆ PHA</p>
+            <h2>Bảng thực đơn tại quầy bar.</h2>
+          </div>
           <p>Dòng espresso phối trộn 70% Arabica Cầu Đất – 30% Fine Robusta Đắk Lắk; quầy pha thủ công thay đổi hạt single-origin theo từng tuần rang.</p>
         </div>
-        <div class="menu-board">
-          <div class="menu-group">
-            <p class="sample-kicker">ESPRESSO &amp; SỮA</p>
-            <ul class="menu-list">
-              <li><div><strong>Espresso Đôi</strong><span>Sô-cô-la đen · hạt phỉ · hậu ngọt dày</span></div><b>45.000đ</b></li>
-              <li><div><strong>Cortado Tỷ Lệ 1:1</strong><span>Double ristretto · sữa tươi thanh trùng ít bọt</span></div><b>52.000đ</b></li>
-              <li><div><strong>Cappuccino Rang Vừa</strong><span>Espresso Cầu Đất · sữa thanh trùng đánh mịn</span></div><b>55.000đ</b></li>
-              <li><div><strong>Flat White Hạt Nâu</strong><span>Cân bằng vị béo dịu và độ đậm cà phê</span></div><b>58.000đ</b></li>
-              <li><div><strong>Latte Đường Nâu</strong><span>Ngọt dịu tự nhiên, thơm mùi caramel</span></div><b>60.000đ</b></li>
-            </ul>
-          </div>
-          <div class="menu-group">
-            <p class="sample-kicker">PHA THỦ CÔNG &amp; Ủ LẠNH</p>
-            <ul class="menu-list">
-              <li><div><strong>Arabica Cầu Đất V60</strong><span>Hương hoa trắng · cam thảo · vị chua thanh</span></div><b>68.000đ</b></li>
-              <li><div><strong>Kalita Wave Khe Sanh</strong><span>Quả mọng chín · caramel · hậu vị sạch</span></div><b>65.000đ</b></li>
-              <li><div><strong>Cold Brew Vỏ Cam Vàng</strong><span>Ủ lạnh 16 giờ cùng tinh dầu vỏ cam tươi</span></div><b>62.000đ</b></li>
-              <li><div><strong>Cold Brew Sữa Yến Mạch</strong><span>Mượt nhẹ, ít ngọt, phù hợp ngày nắng</span></div><b>65.000đ</b></li>
-              <li><div><strong>Trà Cascara Hoa Hồng</strong><span>Vỏ quả cà phê phơi khô ủ cùng mật ong</span></div><b>58.000đ</b></li>
-            </ul>
-          </div>
+
+        <div class="cafe-menu-tabs" role="tablist" aria-label="Nhóm thực đơn tại quầy bar">
+          <button type="button" class="cafe-tab" role="tab" id="tab-espresso" aria-selected="true" aria-controls="panel-espresso" data-menu-panel="espresso">Espresso &amp; Sữa</button>
+          <button type="button" class="cafe-tab" role="tab" id="tab-manual" aria-selected="false" aria-controls="panel-manual" data-menu-panel="manual">Thủ công &amp; Ủ lạnh</button>
+          <button type="button" class="cafe-tab" role="tab" id="tab-beans" aria-selected="false" aria-controls="panel-beans" data-menu-panel="beans">Hạt rang 250g</button>
         </div>
-        <p class="legal-note">Thực đơn và mức giá mang tính minh họa cho concept NÂU ROASTERY.</p>
+
+        <div class="cafe-bar-layout">
+          <div class="menu-board">
+            <div role="tabpanel" id="panel-espresso" aria-labelledby="tab-espresso" data-panel-id="espresso">
+              <p class="cafe-kicker">ESPRESSO &amp; SỮA THANH TRÙNG</p>
+              <ul class="menu-list">
+                <li><div><strong>Espresso Đôi</strong><span>Sô-cô-la đen · hạt phỉ · hậu ngọt dày</span></div><b>45.000đ</b></li>
+                <li><div><strong>Cortado Tỷ Lệ 1:1</strong><span>Double ristretto · sữa tươi thanh trùng ít bọt</span></div><b>52.000đ</b></li>
+                <li><div><strong>Cappuccino Rang Vừa</strong><span>Espresso Cầu Đất · sữa thanh trùng đánh mịn</span></div><b>55.000đ</b></li>
+                <li><div><strong>Flat White Hạt Nâu</strong><span>Cân bằng vị béo dịu và độ đậm cà phê</span></div><b>58.000đ</b></li>
+                <li><div><strong>Latte Đường Nâu</strong><span>Ngọt dịu tự nhiên, thơm mùi caramel</span></div><b>60.000đ</b></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-manual" aria-labelledby="tab-manual" data-panel-id="manual" hidden>
+              <p class="cafe-kicker">PHA THỦ CÔNG &amp; Ủ LẠNH 16 GIỜ</p>
+              <ul class="menu-list">
+                <li><div><strong>Arabica Cầu Đất V60</strong><span>Hương hoa trắng · cam thảo · vị chua thanh</span></div><b>68.000đ</b></li>
+                <li><div><strong>Kalita Wave Khe Sanh</strong><span>Quả mọng chín · caramel · hậu vị sạch</span></div><b>65.000đ</b></li>
+                <li><div><strong>Cold Brew Vỏ Cam Vàng</strong><span>Ủ lạnh 16 giờ cùng tinh dầu vỏ cam tươi</span></div><b>62.000đ</b></li>
+                <li><div><strong>Cold Brew Sữa Yến Mạch</strong><span>Mượt nhẹ, ít ngọt, phù hợp ngày nắng</span></div><b>65.000đ</b></li>
+                <li><div><strong>Trà Cascara Hoa Hồng</strong><span>Vỏ quả cà phê phơi khô ủ cùng mật ong</span></div><b>58.000đ</b></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-beans" aria-labelledby="tab-beans" data-panel-id="beans" hidden>
+              <p class="cafe-kicker">HẠT RANG ĐÓNG TÚI VAN MỘT CHIỀU (250G)</p>
+              <ul class="menu-list">
+                <li><div><strong>Bourbon Vàng Cầu Đất (1.550m)</strong><span>Sơ chế Washed · Rang Medium-Light cho Pour Over</span></div><b>280.000đ</b></li>
+                <li><div><strong>Catimor Khe Sanh (900m)</strong><span>Sơ chế Natural 21 ngày · Hương quả mọng &amp; caramel</span></div><b>245.000đ</b></li>
+                <li><div><strong>Fine Robusta Đắk Lắk (750m)</strong><span>Lên men yếm khí 48 giờ · Rang vừa cho Phin &amp; Espresso</span></div><b>210.000đ</b></li>
+                <li><div><strong>Nâu House Blend (70/30)</strong><span>Phối trộn cân bằng cho máy pha espresso gia đình &amp; quán</span></div><b>230.000đ</b></li>
+              </ul>
+            </div>
+
+            <p class="legal-note">Thực đơn và mức giá mang tính minh họa cho concept NÂU ROASTERY.</p>
+          </div>
+
+          <aside class="brew-calc-card" aria-label="Công cụ tính tỷ lệ pha Pour-Over">
+            <p class="cafe-kicker">CÔNG THỨC V60 TẠI NHÀ</p>
+            <h3>Tính tỷ lệ pha Pour-Over</h3>
+            <p class="brew-calc-desc">Kéo thanh chọn khối lượng cà phê (15g–24g) để tính nhanh lượng nước 92°C theo tỷ lệ chuẩn 1:16.</p>
+
+            <label class="brew-slider-label" for="brew-dose">
+              <span>Lượng bột cà phê</span>
+              <strong id="brew-dose-value">18g</strong>
+            </label>
+            <input class="brew-range" id="brew-dose" type="range" min="15" max="24" step="1" value="18">
+
+            <dl class="brew-metrics" aria-live="polite">
+              <div class="brew-metric">
+                <dt>Tổng lượng nước</dt>
+                <dd id="brew-water-value">288 ml (1:16)</dd>
+              </div>
+              <div class="brew-metric">
+                <dt>Rót ủ (Bloom)</dt>
+                <dd id="brew-bloom-value">45 ml · 35 giây</dd>
+              </div>
+              <div class="brew-metric">
+                <dt>Thời gian rót</dt>
+                <dd id="brew-time-value">2:30</dd>
+              </div>
+              <div class="brew-metric">
+                <dt>Độ mịn đề xuất</dt>
+                <dd id="brew-grind-value">Cỡ vừa (650 µm)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="sample-section" id="roast">
-      <div class="sample-shell story-layout">
+    <section class="roast-story-band" id="roast">
+      <div class="cafe-shell story-layout">
         <div class="story-copy">
-          <p class="sample-kicker">NGUỒN GỐC &amp; TRIẾT LÝ RANG</p>
+          <p class="cafe-kicker">02 / NGUỒN GỐC &amp; TRIẾT LÝ RANG</p>
           <h2>Tôn trọng độ ngọt tự nhiên của từng vùng đất.</h2>
           <p>Chúng tôi thu mua trực tiếp từ nông hộ ở độ cao 750m–1.550m, kiểm soát độ ẩm hạt nhân ở ngưỡng 10,8% trước khi đưa vào trống rang. Mỗi túi hạt đều in rõ ngày rang, tỷ lệ phát triển nhiệt (DTR 15%) và công thức chiết xuất gợi ý cho cả máy pha lẫn phin giấy.</p>
           <div class="roast-specs">
@@ -127,19 +184,23 @@
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Hồ sơ rang xay<br>&amp; nguồn hạt trong tuần.</h2>
+    <section class="cafe-section">
+      <div class="cafe-shell">
+        <div class="cafe-section-head">
+          <div>
+            <p class="cafe-kicker">03 / NHẬT KÝ MẺ RANG TRONG TUẦN</p>
+            <h2>Hồ sơ rang xay &amp; thang độ đậm.</h2>
+          </div>
           <p>Mỗi mẻ rang 12kg được ghi chú nhiệt độ đầu vào, thời gian phát triển và mức độ rang trực quan từ Light đến Dark để giữ hương vị ổn định.</p>
         </div>
+
         <div class="demo-ledger">
           <div class="demo-ledger-row">
             <span class="demo-ledger-code">CẦU ĐẤT · WASHED</span>
             <h3 class="demo-ledger-title">Bourbon Vàng · 1.550m</h3>
             <p class="demo-ledger-desc">Rang mức Medium-Light cho Pour Over: nốt hương cam vàng, mật mía và hậu vị trà ô long sạch.</p>
             <div class="demo-ledger-meta">
-              <span class="roast-meter" aria-label="Mức rang nhẹ vừa 2 trên 5">
+              <span class="roast-meter" role="img" aria-label="Mức rang nhẹ vừa 2 trên 5">
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip"></span>
@@ -154,7 +215,7 @@
             <h3 class="demo-ledger-title">Fine Robusta · 750m</h3>
             <p class="demo-ledger-desc">Lên men yếm khí 48 giờ, rang vừa cho Espresso và cà phê sữa đá: vị sô-cô-la đen, hạt phỉ rang.</p>
             <div class="demo-ledger-meta">
-              <span class="roast-meter" aria-label="Mức rang đậm vừa 4 trên 5">
+              <span class="roast-meter" role="img" aria-label="Mức rang đậm vừa 4 trên 5">
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip is-on"></span>
@@ -169,7 +230,7 @@
             <h3 class="demo-ledger-title">Catimor Khe Sanh · 900m</h3>
             <p class="demo-ledger-desc">Phơi giàn 21 ngày trên cao nguyên gió Lào: hương quả mọng chín, caramel dịu và độ ngọt kéo dài.</p>
             <div class="demo-ledger-meta">
-              <span class="roast-meter" aria-label="Mức rang vừa 3 trên 5">
+              <span class="roast-meter" role="img" aria-label="Mức rang vừa 3 trên 5">
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip is-on"></span>
                 <span class="roast-pip is-on"></span>
@@ -183,28 +244,25 @@
       </div>
     </section>
 
-    <section class="sample-section" id="space">
-      <div class="sample-shell">
-        <div class="demo-editorial-grid">
-          <div class="sample-contact-band">
-            <div>
-              <p class="sample-kicker">QUÁN CÀ PHÊ · HẠT SỈ &amp; ĐÀO TẠO BARISTA</p>
-              <h2>Quầy thử nếm mở cửa mỗi ngày từ 07:00 – 21:30.</h2>
-              <p>Hỗ trợ cung ứng hạt rang sỉ ổn định cho quán đối tác, hiệu chỉnh máy xay – công thức espresso và tổ chức buổi cupping nếm thử hạt mới vào 09:00 sáng thứ Bảy hàng tuần.</p>
-            </div>
-            <a class="sample-button" href="../index.html#brief">Đặt lịch cupping &amp; tư vấn sỉ ↗</a>
-          </div>
-          <div class="roast-specs">
-            <div><strong>LỊCH CUPPING</strong><span>Thứ Bảy hàng tuần · 09:00 – 10:30 (tối đa 8 khách/lượt)</span></div>
-            <div><strong>CUNG ỨNG SỈ</strong><span>Đơn tối thiểu 5kg/tuần · giao hạt nghỉ khí 7 ngày</span></div>
-            <div><strong>HỖ TRỢ QUÁN</strong><span>Dial-in công thức espresso &amp; kiểm tra nguồn nước định kỳ</span></div>
-          </div>
+    <section class="cupping-band" id="space">
+      <div class="cafe-shell demo-editorial-grid">
+        <div class="sample-contact-band">
+          <p class="cafe-kicker">QUÁN CÀ PHÊ · HẠT SỈ &amp; ĐÀO TẠO BARISTA</p>
+          <h2>Quầy thử nếm mở cửa mỗi ngày từ 07:00 – 21:30.</h2>
+          <p>Hỗ trợ cung ứng hạt rang sỉ ổn định cho quán đối tác, hiệu chỉnh máy xay – công thức espresso và tổ chức buổi cupping nếm thử hạt mới vào 09:00 sáng thứ Bảy hàng tuần.</p>
+          <a class="cafe-btn" href="../index.html#brief">Đặt lịch cupping &amp; tư vấn sỉ ↗</a>
+        </div>
+        <div class="roast-specs">
+          <div><strong>LỊCH CUPPING</strong><span>Thứ Bảy hàng tuần · 09:00 – 10:30 (tối đa 8 khách/lượt)</span></div>
+          <div><strong>CUNG ỨNG SỈ</strong><span>Đơn tối thiểu 5kg/tuần · giao hạt nghỉ khí 7 ngày</span></div>
+          <div><strong>HỖ TRỢ QUÁN</strong><span>Dial-in công thức espresso &amp; kiểm tra nguồn nước định kỳ</span></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="cafe-footer">
+    <div class="cafe-shell sample-footer-inner">
       <span>NÂU ROASTERY — concept website · ảnh chụp stock thật · không phải quán thật</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

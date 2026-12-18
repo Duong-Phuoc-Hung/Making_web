@@ -1,0 +1,864 @@
+@charset "UTF-8";
+
+/* --- Self-hosted Fonts: Playfair Display (600, 600i, 700), Inter (400, 500, 600), IBM Plex Mono (400, 600) --- */
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/playfair-display-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/playfair-display-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 600; font-display: swap; src: url("../../fonts/playfair-display-600-italic-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 600; font-display: swap; src: url("../../fonts/playfair-display-600-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/playfair-display-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/playfair-display-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/inter-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/inter-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/inter-500-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/inter-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/inter-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/inter-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: light;
+  --paper: #f8f5f0;
+  --surface: #fffdf9;
+  --ink: #141210;
+  --muted: #645c52;
+  --accent: #72552a;
+  --deep: #141210;
+  --accent-on-dark: #dfc496;
+  --line: rgba(20, 18, 16, 0.14);
+  --line-strong: rgba(20, 18, 16, 0.3);
+  --radius: 0px;
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+figure, blockquote {
+  margin: 0;
+}
+
+picture {
+  display: block;
+}
+
+h1, h2, h3, .maison-brand {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.maison-craft-band :focus-visible,
+.maison-footer :focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 18px;
+  background: var(--deep);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+.maison-shell {
+  width: min(1220px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* --- Centered Parisian Maison Header --- */
+.maison-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(248, 245, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.maison-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 82px;
+}
+
+.maison-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.maison-nav a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.maison-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.maison-brand {
+  text-align: center;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.maison-brand small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.maison-header-cta {
+  justify-self: end;
+}
+
+.maison-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.maison-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.maison-btn--outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.maison-btn--outline:hover {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.maison-kicker {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* --- Tall 4:5 Portrait Editorial Hero --- */
+.lux-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(40px, 5.5vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+
+.lux-hero-copy h1 {
+  font-size: clamp(38px, 4.8vw, 64px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+
+.lux-hero-copy h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lux-hero-lead {
+  max-width: 52ch;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+.lux-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.concept-disclosure {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.lux-portrait {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 14px;
+}
+
+.lux-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lux-portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* --- Specs Hairline Strip --- */
+.lux-specs-section {
+  padding-block: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-specs-bar {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.demo-spec-item {
+  padding: 20px 22px;
+  border-right: 1px solid var(--line);
+}
+
+.demo-spec-item:last-child {
+  border-right: none;
+}
+
+.demo-spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.demo-spec-item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --- Interactive Lookbook Plate Switcher & Couture Spread --- */
+.lux-section {
+  padding-block: clamp(48px, 6vw, 84px);
+}
+
+.lux-section--bordered {
+  border-bottom: 1px solid var(--line);
+}
+
+.lux-section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.lux-section-head h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.lux-section-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.plate-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  margin-bottom: 24px;
+}
+
+.plate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plate-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.plate-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.tailoring-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.tailoring-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.tailoring-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.lux-lookbook-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.lux-plate-stage {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.plate-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.plate-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.plate-mode-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.lux-plate-stage h3 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.plate-summary {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.plate-fitting-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--paper);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.lux-spec-row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.lux-spec-row dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.lux-spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.lux-side-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.lux-note-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 26px;
+}
+
+.lux-note-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 10px 0 10px;
+}
+
+.lux-note-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* --- Savoir-Faire Deep Obsidian Band --- */
+.maison-craft-band {
+  background: var(--deep);
+  color: var(--surface);
+  padding-block: clamp(52px, 6vw, 84px);
+}
+
+.maison-craft-band .maison-kicker {
+  color: var(--accent-on-dark);
+}
+
+.craft-intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 253, 249, 0.16);
+}
+
+.craft-intro h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.craft-intro p {
+  margin: 0;
+  color: rgba(255, 253, 249, 0.78);
+  max-width: 56ch;
+}
+
+.craft-stat {
+  border: 1px solid rgba(223, 196, 150, 0.35);
+  padding: 22px 24px;
+}
+
+.craft-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--accent-on-dark);
+  margin-bottom: 6px;
+}
+
+.craft-stat span {
+  font-size: 14px;
+  color: rgba(255, 253, 249, 0.82);
+}
+
+.craft-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.craft-pillar {
+  border: 1px solid rgba(255, 253, 249, 0.16);
+  padding: 24px;
+}
+
+.craft-pillar .plate-code {
+  color: var(--accent-on-dark);
+}
+
+.craft-pillar h3 {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.craft-pillar p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 253, 249, 0.78);
+}
+
+/* --- Garment Ledger & FAQ --- */
+.demo-ledger {
+  border-top: 1px solid var(--line-strong);
+  margin-bottom: 36px;
+}
+
+.demo-ledger-row {
+  display: grid;
+  grid-template-columns: 110px 260px 1fr 190px;
+  align-items: baseline;
+  gap: 18px;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.16s ease;
+}
+
+.demo-ledger-row.is-highlighted {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+
+.demo-ledger-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.demo-ledger-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.demo-ledger-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink);
+}
+
+.demo-quote-callout {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 28px 32px;
+  margin-bottom: 36px;
+}
+
+.demo-quote-callout blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 2.3vw, 28px);
+  line-height: 1.42;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.demo-quote-callout cite {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.demo-faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.demo-faq-item {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 22px;
+}
+
+.demo-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.demo-faq-item p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* --- Salon Contact & Footer --- */
+.sample-contact {
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding-block: 48px;
+}
+
+.sample-contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sample-contact-inner h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin-bottom: 8px;
+}
+
+.sample-contact-inner p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.maison-footer {
+  background: var(--deep);
+  color: rgba(255, 253, 249, 0.84);
+  padding-block: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.sample-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.maison-footer a {
+  color: var(--accent-on-dark);
+  text-decoration: none;
+}
+
+.maison-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 980px) {
+  .maison-header-inner {
+    grid-template-columns: 1fr auto;
+    padding-block: 12px;
+  }
+
+  .maison-nav {
+    display: none;
+  }
+
+  .maison-brand {
+    text-align: left;
+  }
+
+  .lux-hero,
+  .lux-section-head,
+  .lux-lookbook-grid,
+  .craft-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-specs-bar,
+  .lux-spec-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .demo-spec-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .demo-spec-item:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .craft-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .demo-ledger-meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .maison-shell {
+    width: calc(100% - 32px);
+  }
+
+  .demo-specs-bar,
+  .lux-spec-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-spec-item {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-spec-item:last-child {
+    border-bottom: none;
+  }
+
+  .demo-spec-item:nth-child(n+3) {
+    border-top: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

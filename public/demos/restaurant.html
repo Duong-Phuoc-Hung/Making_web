@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7f2">
+  <meta name="theme-color" content="#faf3ec">
   <meta name="description" content="BẾP MÙA — Nhà hàng ẩm thực theo mùa với thực đơn tasting 3 món, nguồn nguyên liệu Đà Lạt — Phan Thiết và phòng ăn riêng ấm cúng.">
   <title>BẾP MÙA — Nhà hàng ẩm thực theo mùa</title>
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -17,70 +17,121 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/restaurant-wine.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/restaurant.css">
+  <script src="./js/restaurant.js" defer></script>
 </head>
-<body class="theme-restaurant">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header sample-header--centered">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">BẾP MÙA <small>Seasonal kitchen · 28 chỗ ngồi</small></a>
-      <nav class="sample-links" aria-label="Điều hướng website BẾP MÙA">
+
+  <header class="broadsheet-header">
+    <div class="broadsheet-shell broadsheet-masthead">
+      <nav class="broadsheet-nav" aria-label="Điều hướng website BẾP MÙA">
         <a href="#tasting">Thực đơn tối</a>
         <a href="#kitchen">Gian bếp</a>
         <a href="#experience">Giờ mở cửa</a>
-        <a href="../index.html#brief">Liên hệ</a>
       </nav>
-      <a class="sample-button" href="../index.html#brief">Thiết kế web nhà hàng <span aria-hidden="true">↗</span></a>
+      <a class="broadsheet-brand" href="../index.html#mau-thiet-ke">BẾP MÙA <small>Seasonal kitchen · 28 chỗ ngồi</small></a>
+      <div class="broadsheet-cta">
+        <a class="rest-btn" href="../index.html#brief">Thiết kế web nhà hàng <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="sample-shell rest-cover">
-      <figure class="rest-cover-photo">
-        <picture>
-          <source type="image/webp" srcset="../images/restaurant-wine.webp">
-          <img src="../images/restaurant-wine.jpg" alt="Ảnh chụp thật món bít tết kèm mì Ý và ly rượu vang đỏ trên bàn ăn nhà hàng" fetchpriority="high" decoding="async" width="960" height="640">
-        </picture>
-      </figure>
-      <div class="rest-cover-panel">
-        <p class="sample-kicker">THỰC ĐƠN THEO MÙA · BẾP MỞ</p>
-        <h1>Bữa tối chậm rãi,<br>trọn vị theo mùa.</h1>
-        <p>Chúng tôi nấu dựa trên lịch thu hoạch của nông trại Đơn Dương và thuyền cá Phan Thiết về trong ngày — thực đơn tinh gọn ba món chính để giữ trọn độ tươi của từng mùa.</p>
-        <p class="concept-disclosure">Concept tự xây dựng · thương hiệu, thực đơn và giờ phục vụ là minh họa; ảnh chụp sử dụng là ảnh stock.</p>
-        <a class="sample-button" href="#tasting">Xem thực đơn 3 món <span aria-hidden="true">↓</span></a>
+    <section class="broadsheet-shell rest-cover">
+      <div class="rest-edition-bar">
+        <span>SỐ PHÁT HÀNH MÙA THU — ĐÔNG · CHU KỲ 6 TUẦN</span>
+        <span>NGUỒN ĐƠN DƯƠNG &amp; PHAN THIẾT · PHÒNG Ủ KHÔ 21 NGÀY</span>
+      </div>
+
+      <div class="rest-cover-grid">
+        <div class="rest-dual-plates">
+          <figure class="rest-plate">
+            <picture>
+              <source type="image/webp" srcset="../images/restaurant-wine.webp">
+              <img src="../images/restaurant-wine.jpg" alt="Ảnh chụp thật món bít tết kèm mì Ý và ly rượu vang đỏ trên bàn ăn nhà hàng" fetchpriority="high" decoding="async" width="960" height="640">
+            </picture>
+            <figcaption>Đĩa 01 · Thăn bò áp chảo &amp; vang hữu cơ</figcaption>
+          </figure>
+          <figure class="rest-plate rest-plate--secondary">
+            <picture>
+              <source type="image/webp" srcset="../images/restaurant-dish.webp">
+              <img src="../images/restaurant-dish.jpg" alt="Ảnh chụp thật đĩa món chính bò nướng và mì Ý bày trí tinh tế" loading="lazy" decoding="async" width="960" height="640">
+            </picture>
+            <figcaption>Đĩa 02 · Mì tươi bơ nâu</figcaption>
+          </figure>
+        </div>
+
+        <div class="rest-cover-panel">
+          <p class="rest-kicker">THỰC ĐƠN THEO MÙA · BẾP MỞ</p>
+          <h1>Bữa tối chậm rãi,<br><em>trọn vị</em> theo mùa.</h1>
+          <p>Chúng tôi nấu dựa trên lịch thu hoạch của nông trại Đơn Dương và thuyền cá Phan Thiết về trong ngày — thực đơn tinh gọn ba món chính để giữ trọn độ tươi của từng mùa.</p>
+          <div class="rest-cover-actions">
+            <a class="rest-btn" href="#tasting">Xem thực đơn 3 món <span aria-hidden="true">↓</span></a>
+            <a class="rest-btn rest-btn--ghost" href="#kitchen">Khám phá gian bếp</a>
+          </div>
+          <p class="concept-disclosure">Concept tự xây dựng · thương hiệu, thực đơn và giờ phục vụ là minh họa; ảnh chụp sử dụng là ảnh stock.</p>
+        </div>
       </div>
     </section>
 
-    <section class="sample-section" id="tasting">
-      <div class="sample-shell">
-        <div class="menu-broadsheet">
-          <div class="tasting-sheet">
-            <p class="sample-kicker">THỰC ĐƠN TASTING · MÙA THU — ĐÔNG</p>
-            <h2>Ba hương vị trong một buổi tối</h2>
-            <ol class="tasting-courses">
-              <li>
-                <span class="course-tag">MÓN KHAI VỊ</span>
+    <section class="rest-section" id="tasting">
+      <div class="broadsheet-shell">
+        <div class="tasting-sheet" aria-live="polite">
+          <div class="tasting-sheet-head">
+            <div>
+              <p class="rest-kicker" id="tasting-kicker">THỰC ĐƠN TASTING · HẢI SẢN &amp; BÒ Ủ KHÔ</p>
+              <h2 id="tasting-heading">Ba hương vị trong một buổi tối</h2>
+            </div>
+            <div class="tasting-controls">
+              <div class="menu-switch-group" role="group" aria-label="Chọn nhánh thực đơn theo mùa">
+                <button type="button" class="menu-switch-btn" aria-pressed="true" data-menu-type="omnivore">Thực đơn Hải sản &amp; Bò ủ</button>
+                <button type="button" class="menu-switch-btn" aria-pressed="false" data-menu-type="plant">Thực đơn Thực vật</button>
+              </div>
+              <div class="menu-switch-group" role="group" aria-label="Chọn đồ uống đi kèm">
+                <button type="button" class="menu-switch-btn pairing-btn" aria-pressed="true" data-pairing-type="wine">Vang hữu cơ</button>
+                <button type="button" class="menu-switch-btn pairing-btn" aria-pressed="false" data-pairing-type="tea">Trà ủ lạnh không cồn</button>
+              </div>
+            </div>
+          </div>
+
+          <ol class="tasting-courses" id="tasting-courses">
+            <li class="tasting-course-item">
+              <span class="course-tag">01 · KHAI VỊ</span>
+              <div class="tasting-course-body">
                 <h3>Salad rau mầm Đơn Dương &amp; phô mai tươi</h3>
-                <p>Rau cải non thu hoạch lúc 5 giờ sáng, cà chua bi nướng chậm, sốt dầu ô-liu chanh vàng và hạt điều rang · <em>Giá minh họa 165.000đ</em></p>
-              </li>
-              <li>
-                <span class="course-tag">MÓN CHÍNH</span>
+                <p>Rau cải non thu hoạch lúc 5 giờ sáng, cà chua bi nướng chậm, sốt dầu ô-liu chanh vàng và hạt điều rang.</p>
+              </div>
+              <span class="course-price">165.000đ (minh họa)</span>
+            </li>
+            <li class="tasting-course-item">
+              <span class="course-tag">02 · MÓN CHÍNH</span>
+              <div class="tasting-course-body">
                 <h3>Thăn bò ủ khô 21 ngày kèm mì tươi thảo mộc</h3>
-                <p>Thịt bò áp chảo gang chín vừa (medium-rare), sốt tiêu xanh Phú Quốc dịu nhẹ và sợi mì trứng trộn bơ nâu · <em>Giá minh họa 385.000đ</em></p>
-              </li>
-              <li>
-                <span class="course-tag">ĐỒ UỐNG ĐI KÈM (PAIRING)</span>
-                <h3>Vang đỏ hữu cơ chọn lọc hoặc trà atiso ủ lạnh</h3>
-                <p>Pinot Noir cân bằng vị béo của bơ nâu, hoặc trà hoa atiso Đà Lạt lên men nhẹ 48 giờ không cồn · <em>Giá minh họa 145.000đ</em></p>
-              </li>
-            </ol>
+                <p>Thịt bò áp chảo gang chín vừa (medium-rare), sốt tiêu xanh Phú Quốc dịu nhẹ và sợi mì trứng trộn bơ nâu.</p>
+              </div>
+              <span class="course-price">385.000đ (minh họa)</span>
+            </li>
+            <li class="tasting-course-item">
+              <span class="course-tag">03 · PAIRING VANG</span>
+              <div class="tasting-course-body">
+                <h3>Pinot Noir hữu cơ &amp; vang trắng ủ thùng gỗ sồi</h3>
+                <p>Hai ly 90ml cân bằng vị béo của bơ nâu, vị ngọt thịt bò ủ khô và độ thanh của salad cải non.</p>
+              </div>
+              <span class="course-price">240.000đ (minh họa)</span>
+            </li>
+          </ol>
+
+          <div class="tasting-sheet-foot">
             <p class="legal-note">Thực đơn và mức giá trên là dữ liệu minh họa cho phong cách trình bày nhà hàng theo mùa.</p>
+            <span class="tasting-total-badge" id="tasting-total">Trọn set minh họa: 790.000đ / thực khách</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sample-section" id="kitchen">
-      <div class="sample-shell">
+    <section class="rest-section" id="kitchen">
+      <div class="broadsheet-shell">
         <div class="rest-editorial">
           <div class="rest-editorial-photo">
             <picture>
@@ -89,16 +140,17 @@
             </picture>
           </div>
           <div class="rest-editorial-note" id="experience">
-            <p class="sample-kicker">KHÔNG GIAN &amp; GIỜ PHỤC VỤ</p>
+            <p class="rest-kicker">KHÔNG GIAN &amp; GIỜ PHỤC VỤ</p>
             <h2>28 chỗ ngồi &amp; phòng riêng tầng 2.</h2>
             <p>Quầy bếp mở tầng trệt đón tối đa 28 thực khách mỗi lượt để giữ nhịp phục vụ ấm cúng. Phòng ăn riêng tầng 2 có bàn gỗ dài cho nhóm 6–14 khách với thực đơn thiết kế riêng.</p>
             <dl class="rest-hours">
               <div><dt>Bữa trưa</dt><dd>Thứ 3 – Chủ nhật · 11:30 – 14:00 (nhận lượt cuối 13:15)</dd></div>
               <div><dt>Bữa tối</dt><dd>Thứ 3 – Chủ nhật · 17:30 – 22:30 (nhận lượt cuối 21:15)</dd></div>
             </dl>
-            <a class="sample-button" href="../index.html#brief">Thiết kế website nhà hàng ↗</a>
+            <a class="rest-btn" href="../index.html#brief">Thiết kế website nhà hàng ↗</a>
           </div>
         </div>
+
         <dl class="demo-specs-bar" aria-label="Thông số không gian và vận hành bếp">
           <div class="demo-spec-item">
             <dt>Bếp mở tầng trệt</dt>
@@ -120,12 +172,27 @@
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
+    <section class="cellar-band">
+      <div class="broadsheet-shell cellar-grid">
+        <div>
+          <p class="rest-kicker">HẦM RƯỢU &amp; PHÒNG Ủ KHÔ</p>
+          <h2>38 nhãn vang hữu cơ &amp; trà lên men thủ công tại bếp.</h2>
+          <p>Bên cạnh danh mục vang can thiệp tối thiểu từ các nhà làm rượu độc lập, gian bếp tự ủ trà hoa atiso Đà Lạt và kombucha ô long 48 giờ để thực khách không dùng cồn vẫn có trải nghiệm kết hợp món trọn vẹn.</p>
+        </div>
+        <div class="cellar-card">
+          <strong>21 ngày ủ khô · 78% độ ẩm</strong>
+          <span>Thăn bò được kiểm soát luồng gió lạnh ngay phía sau quầy bếp để cô đặc hương vị trước khi đặt lên chảo gang.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rest-section">
+      <div class="broadsheet-shell">
+        <div class="rest-section-head">
           <h2>Nguồn nguyên liệu bản địa<br>&amp; quy trình chế biến.</h2>
           <p>Thực đơn thay đổi 6 tuần một lần theo mùa nông sản Đà Lạt, hải sản Phan Thiết và gia vị lên men thủ công tại bếp.</p>
         </div>
+
         <div class="demo-ledger">
           <div class="demo-ledger-row">
             <span class="demo-ledger-code">01 / ĐÀ LẠT</span>
@@ -148,18 +215,20 @@
           <div class="demo-ledger-row">
             <span class="demo-ledger-code">04 / PAIRING</span>
             <h3 class="demo-ledger-title">Vang hữu cơ &amp; trà ủ lạnh</h3>
-            <p class="demo-ledger-desc">38 nhãn vang chọn lọc theo từng món chính kèm lựa chọn kombucha hoa atiso không cồn cho thực khách.</p>
+            <p class="demo-ledger-desc">38 nhãn vang chọn lọc theo từng món chính kèm lựa chọn trà hoa atiso không cồn cho thực khách.</p>
             <span class="demo-ledger-meta">5 món ghép</span>
           </div>
         </div>
+
         <div class="demo-quote-callout">
           <blockquote>“Một bữa tối ngon không nằm ở kỹ thuật cầu kỳ che lấp nguyên liệu, mà ở việc giữ nguyên hương đất và độ tươi ngay khi đĩa ăn rời chảo.”</blockquote>
           <cite>BẾP TRƯỞNG BẾP MÙA · SEASONAL KITCHEN (MINH HỌA)</cite>
         </div>
+
         <div class="demo-faq-list">
           <details class="demo-faq-item">
             <summary>Nhà hàng có thực đơn riêng cho người ăn chay hoặc dị ứng hải sản?</summary>
-            <p>Có. Vui lòng ghi chú trước 24 giờ khi đặt bàn để bếp chuẩn bị set 3 món thực vật hoặc điều chỉnh nước sốt, hạt và hải sản phù hợp.</p>
+            <p>Có. Vui lòng ghi chú trước 24 giờ để bếp chuẩn bị set 3 món thực vật hoặc điều chỉnh nước sốt, hạt và hải sản phù hợp.</p>
           </details>
           <details class="demo-faq-item">
             <summary>Phòng ăn riêng tiếp đón tối đa bao nhiêu khách?</summary>
@@ -173,8 +242,9 @@
       </div>
     </section>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="broadsheet-footer">
+    <div class="broadsheet-shell sample-footer-inner">
       <span>BẾP MÙA — concept website nhà hàng · ảnh chụp stock thật · nội dung minh họa</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

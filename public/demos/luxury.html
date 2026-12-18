@@ -17,29 +17,36 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/luxury-editorial.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=8">
+  <link rel="stylesheet" href="./css/luxury.css">
+  <script src="./js/luxury.js" defer></script>
 </head>
-<body class="theme-luxury">
+<body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header sample-header--centered">
-    <div class="sample-shell sample-nav">
-      <a class="sample-brand" href="../index.html#mau-thiet-ke">ATELIER VÕ <small>Maison · Quận 3, TP.HCM</small></a>
-      <nav class="sample-links" aria-label="Điều hướng ATELIER VÕ">
-        <a href="#lookbook">Bộ sưu tập</a>
+
+  <header class="maison-header">
+    <div class="maison-shell maison-header-inner">
+      <nav class="maison-nav" aria-label="Điều hướng ATELIER VÕ">
+        <a href="#lookbook">Lookbook</a>
         <a href="#craft">Savoir-Faire</a>
         <a href="#atelier">Phòng thử đồ</a>
-        <a href="../index.html#brief">Liên hệ</a>
       </nav>
-      <a class="sample-button" href="../index.html#brief">Thiết kế web tương tự <span aria-hidden="true">↗</span></a>
+      <a class="maison-brand" href="../index.html#mau-thiet-ke">ATELIER VÕ <small>Maison · Quận 3, TP.HCM</small></a>
+      <div class="maison-header-cta">
+        <a class="maison-btn" href="../index.html#brief">Thiết kế web tương tự <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="sample-shell lux-hero">
-      <div>
-        <p class="sample-kicker">BỘ SƯU TẬP THU — ĐÔNG · EDITION 04</p>
-        <h1>Phom dáng tinh giản,<br>chất liệu lên tiếng.</h1>
+    <section class="maison-shell lux-hero">
+      <div class="lux-hero-copy">
+        <p class="maison-kicker">BỘ SƯU TẬP THU — ĐÔNG · EDITION 04</p>
+        <h1>Phom dáng tinh giản,<br><em>chất liệu</em> lên tiếng.</h1>
         <p class="lux-hero-lead">Ra mắt tại xưởng may Quận 3, bộ sưu tập Thu — Đông khai thác đường cắt kiến trúc không dựng keo cứng, để lụa tơ tằm Bảo Lộc và linen Bỉ tự tạo độ rủ theo từng bước chuyển động.</p>
-        <a class="sample-button" href="#lookbook">Xem bộ sưu tập <span aria-hidden="true">↓</span></a>
+        <div class="lux-hero-actions">
+          <a class="maison-btn" href="#lookbook">Mở Lookbook 01–04 <span aria-hidden="true">↓</span></a>
+          <a class="maison-btn maison-btn--outline" href="#craft">Kỹ nghệ Savoir-Faire</a>
+        </div>
         <p class="concept-disclosure">Concept tự xây dựng · thương hiệu và bộ sưu tập chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
       </div>
       <figure class="lux-portrait">
@@ -47,11 +54,15 @@
           <source type="image/webp" srcset="../images/luxury-editorial.webp">
           <img src="../images/luxury-editorial.jpg" alt="Ảnh stock chân dung thời trang tối giản trên nền kem ấm, minh họa lookbook cao cấp" fetchpriority="high" decoding="async" width="1200" height="1800">
         </picture>
+        <figcaption>
+          <span>PLATE 01 · MAISON ARCHIVE</span>
+          <span>LỤA BẢO LỘC × LINEN BỈ</span>
+        </figcaption>
       </figure>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
+    <section class="lux-specs-section">
+      <div class="maison-shell">
         <dl class="demo-specs-bar" aria-label="Thông số chất liệu và xưởng may">
           <div class="demo-spec-item">
             <dt>Chất liệu chính</dt>
@@ -73,34 +84,69 @@
       </div>
     </section>
 
-    <section class="sample-section" id="lookbook">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Tinh giản đường cắt,<br>tôn vinh thớ vải.</h2>
-          <p>Mỗi thiết kế được phát triển từ rập 3D trên ma-nơ-canh, sản xuất giới hạn 25 chiếc theo lô vải và đánh số thủ công bên trong vạt áo.</p>
+    <section class="lux-section lux-section--bordered" id="lookbook">
+      <div class="maison-shell">
+        <div class="lux-section-head">
+          <div>
+            <p class="maison-kicker">01 / LOOKBOOK TƯƠNG TÁC</p>
+            <h2>Tinh giản đường cắt,<br>tôn vinh thớ vải.</h2>
+          </div>
+          <p>Mỗi thiết kế được phát triển từ rập 3D trên ma-nơ-canh, chọn chế độ mặc sẵn theo size hoặc may đo Bespoke để đối chiếu thời gian hoàn thiện và thông số sợi.</p>
         </div>
-        <div class="lookbook-spread lux-lookbook">
-          <article class="lux-feature-card">
+
+        <div class="plate-toolbar">
+          <div class="plate-tabs" role="tablist" aria-label="Chọn bản thiết kế Lookbook">
+            <button type="button" class="plate-tab" role="tab" aria-selected="true" data-plate-id="look-01">Look 01</button>
+            <button type="button" class="plate-tab" role="tab" aria-selected="false" data-plate-id="look-02">Look 02</button>
+            <button type="button" class="plate-tab" role="tab" aria-selected="false" data-plate-id="look-03">Look 03</button>
+            <button type="button" class="plate-tab" role="tab" aria-selected="false" data-plate-id="look-04">Look 04</button>
+          </div>
+          <div class="tailoring-toggle" role="group" aria-label="Chế độ hoàn thiện trang phục">
+            <button type="button" class="tailoring-btn" aria-pressed="true" data-tailoring-mode="ready">Sẵn theo size</button>
+            <button type="button" class="tailoring-btn" aria-pressed="false" data-tailoring-mode="bespoke">May đo Bespoke</button>
+          </div>
+        </div>
+
+        <div class="lux-lookbook-grid">
+          <article class="lux-plate-stage" aria-live="polite">
             <div>
-              <span class="sample-index">01 / SILHOUETTE</span>
-              <h3>Lụa Bảo Lộc &amp; Linen dệt thô</h3>
-              <p>Chúng tôi chọn sợi lanh Bỉ 280gsm giặt enzyme mềm tự nhiên kết hợp lụa tơ tằm Bảo Lộc 19 momme. Toàn bộ ve áo được khâu lược bằng tay để giữ độ phồng nhẹ ở phần ngực mà không gây cứng vai.</p>
+              <div class="plate-meta-top">
+                <span class="plate-code" id="plate-code">LOOK 01 · SILHOUETTE</span>
+                <span class="plate-mode-badge" id="plate-mode-badge">Sẵn theo size</span>
+              </div>
+              <h3 id="plate-title">Áo khoác Dáng Dài Linen Thô</h3>
+              <p class="plate-summary" id="plate-summary">Dệt từ sợi lanh Bỉ nhuộm màu cát tự nhiên, ve áo khâu lược thủ công không dựng keo cứng, lót lụa tơ tằm Bảo Lộc thoáng khí cho khí hậu nhiệt đới.</p>
+              <p class="plate-fitting-note" id="plate-fitting-note">Chỉnh sửa gấu tay và chiều dài tà áo miễn phí trong 48 giờ sau khi nhận.</p>
             </div>
             <dl class="lux-spec-row">
-              <div><dt>Chất liệu</dt><dd>100% Lụa &amp; Linen</dd></div>
-              <div><dt>Phiên bản</dt><dd>25 chiếc / mẫu</dd></div>
-              <div><dt>Trải nghiệm</dt><dd>Thử đồ riêng 1-1</dd></div>
+              <div>
+                <dt>Mật độ vải</dt>
+                <dd id="plate-spec-gsm">280 gsm · Lanh Bỉ &amp; Lụa Bảo Lộc</dd>
+              </div>
+              <div>
+                <dt>Chế tác</dt>
+                <dd id="plate-spec-hours">26 giờ hoàn thiện</dd>
+              </div>
+              <div>
+                <dt>Phiên bản</dt>
+                <dd id="plate-spec-edition">25 chiếc · Size S / M / L</dd>
+              </div>
+              <div>
+                <dt>Tham khảo</dt>
+                <dd id="plate-spec-price">8.400.000đ (giá minh họa)</dd>
+              </div>
             </dl>
           </article>
+
           <div class="lux-side-stack">
-            <article class="sample-card">
-              <span class="sample-index">02 / XƯỞNG MAY</span>
+            <article class="lux-note-card">
+              <span class="plate-code">02 / XƯỞNG MAY QUẬN 3</span>
               <h3>May đo theo tỷ lệ cơ thể</h3>
-              <p>Mỗi khách hàng được lấy 18 thông số cơ thể và thử bản mộc (toile) trước khi cắt trên cây vải chính thức.</p>
+              <p>Mỗi khách hàng được lấy 18 thông số cơ thể và thử bản mộc (toile) trước khi nghệ nhân đặt kéo cắt trên cây vải chính thức.</p>
             </article>
-            <article class="sample-card">
-              <span class="sample-index">03 / SHOWROOM</span>
-              <h3>Phòng thử đồ riêng tư</h3>
+            <article class="lux-note-card">
+              <span class="plate-code">03 / SHOWROOM RIÊNG TƯ</span>
+              <h3>Phòng thử đồ một lượt khách</h3>
               <p>Phòng thử tại biệt thự Pháp cổ đường Tú Xương đón tối đa một lượt khách mỗi khung giờ để đảm bảo sự yên tĩnh tuyệt đối.</p>
             </article>
           </div>
@@ -108,29 +154,33 @@
       </div>
     </section>
 
-    <section class="sample-section" id="craft">
-      <div class="sample-shell">
-        <div class="sample-strip">
+    <section class="maison-craft-band" id="craft">
+      <div class="maison-shell">
+        <div class="craft-intro">
           <div>
-            <p class="sample-kicker">ATELIER VÕ / SAVOIR-FAIRE</p>
-            <h2>Ba trụ cột thủ công<br>tạo nên một chiếc áo bền vững.</h2>
+            <p class="maison-kicker">ATELIER VÕ / SAVOIR-FAIRE</p>
+            <h2>Ba trụ cột thủ công tạo nên một chiếc áo bền vững.</h2>
             <p>Từ khâu dựng rập 3D, tuyển chọn tơ tằm cao nguyên đến mũi khâu hoàn thiện bằng tay — mỗi công đoạn mất trung bình 26 giờ làm việc tại xưởng.</p>
           </div>
-          <div class="sample-stat"><strong>26 giờ chế tác / thiết kế</strong>Bảo hành đường may, khuy xà cừ và chỉnh sửa số đo miễn phí trọn đời sản phẩm.</div>
+          <div class="craft-stat">
+            <strong>26 giờ chế tác / thiết kế</strong>
+            <span>Bảo hành đường may, khuy xà cừ và chỉnh sửa số đo miễn phí trọn đời sản phẩm.</span>
+          </div>
         </div>
-        <div class="sample-grid" style="margin-top:16px">
-          <article class="sample-card">
-            <span class="sample-index">01 / RẬP 3D</span>
+
+        <div class="craft-pillars">
+          <article class="craft-pillar">
+            <span class="plate-code">01 / RẬP 3D</span>
             <h3>Dựng phom trên ma-nơ-canh</h3>
             <p>Kỹ thuật draping trực tiếp trên cốt vải giúp xử lý độ chéo canh sợi và độ ôm hông tự nhiên, hạn chế tối đa đường cắt thừa.</p>
           </article>
-          <article class="sample-card">
-            <span class="sample-index">02 / LỤA BẢO LỘC</span>
+          <article class="craft-pillar">
+            <span class="plate-code">02 / LỤA BẢO LỘC</span>
             <h3>Tuyển chọn sợi tự nhiên</h3>
             <p>Làm việc trực tiếp với xưởng ươm tơ Bảo Lộc và nhà dệt Bỉ để kiểm soát mật độ sợi (GSM), độ rủ và độ bền màu hữu cơ.</p>
           </article>
-          <article class="sample-card">
-            <span class="sample-index">03 / HOÀN THIỆN THỦ CÔNG</span>
+          <article class="craft-pillar">
+            <span class="plate-code">03 / HOÀN THIỆN THỦ CÔNG</span>
             <h3>Đường may Pháp giấu mép</h3>
             <p>Mặt trong trang phục sạch sẽ tương đương mặt ngoài với đường may Pháp (French seam), khuy xà cừ thật và viền lụa khâu tay.</p>
           </article>
@@ -138,42 +188,48 @@
       </div>
     </section>
 
-    <section class="sample-section">
-      <div class="sample-shell">
-        <div class="sample-section-head">
-          <h2>Bốn dòng trang phục<br>cốt lõi trong mùa.</h2>
+    <section class="lux-section">
+      <div class="maison-shell">
+        <div class="lux-section-head">
+          <div>
+            <p class="maison-kicker">02 / DANH MỤC MÙA THU — ĐÔNG</p>
+            <h2>Bốn dòng trang phục<br>cốt lõi trong mùa.</h2>
+          </div>
           <p>Mỗi thiết kế được đánh số lô vải, hoàn thiện thủ công tại xưởng Quận 3 và chỉ nhận chỉnh sửa theo số đo cá nhân.</p>
         </div>
+
         <div class="demo-ledger">
-          <div class="demo-ledger-row">
+          <div class="demo-ledger-row is-highlighted" data-ledger-id="look-01">
             <span class="demo-ledger-code">LOOK 01</span>
             <h3 class="demo-ledger-title">Áo khoác Dáng Dài Linen Thô</h3>
             <p class="demo-ledger-desc">Dệt từ sợi lanh Bỉ 280gsm nhuộm màu cát tự nhiên, ve áo khâu tay không dựng keo, lót lụa tơ tằm Bảo Lộc thoáng khí.</p>
             <span class="demo-ledger-meta">8.400.000đ (minh họa)</span>
           </div>
-          <div class="demo-ledger-row">
+          <div class="demo-ledger-row" data-ledger-id="look-02">
             <span class="demo-ledger-code">LOOK 02</span>
             <h3 class="demo-ledger-title">Đầm Lụa Bias-Cut Cổ Đổ</h3>
             <p class="demo-ledger-desc">Lụa satin Bảo Lộc 19 momme cắt xéo 45 độ giúp tà váy rủ tự nhiên theo chuyển động cơ thể mà không cần khóa kéo kim loại.</p>
             <span class="demo-ledger-meta">6.200.000đ (minh họa)</span>
           </div>
-          <div class="demo-ledger-row">
+          <div class="demo-ledger-row" data-ledger-id="look-03">
             <span class="demo-ledger-code">LOOK 03</span>
             <h3 class="demo-ledger-title">Quần Tây Hai Ly Cạp Cao</h3>
             <p class="demo-ledger-desc">Len merino 240gsm pha tơ sống từ Ý, hai ly sâu phía trước và cạp bản vừa giữ phom thẳng suốt cả ngày di chuyển.</p>
             <span class="demo-ledger-meta">4.150.000đ (minh họa)</span>
           </div>
-          <div class="demo-ledger-row">
+          <div class="demo-ledger-row" data-ledger-id="look-04">
             <span class="demo-ledger-code">LOOK 04</span>
             <h3 class="demo-ledger-title">Sơ Mi Tơ Organza Dệt Tay</h3>
             <p class="demo-ledger-desc">Tơ organza Bảo Lộc 45gsm dệt thủ công bán xuyên thấu, nút xà cừ tự nhiên và đường may Pháp giấu mép hoàn toàn mặt trong.</p>
             <span class="demo-ledger-meta">3.650.000đ (minh họa)</span>
           </div>
         </div>
+
         <div class="demo-quote-callout">
           <blockquote>“Chúng tôi không chạy theo chu kỳ 12 bộ sưu tập một năm. Một chiếc áo khoác tốt phải mặc được mười mùa thu mà đường vai vẫn đứng nguyên vẹn.”</blockquote>
           <cite>GIÁM ĐỐC SÁNG TẠO · ATELIER VÕ (NỘI DUNG MINH HỌA)</cite>
         </div>
+
         <div class="demo-faq-list">
           <details class="demo-faq-item">
             <summary>Thời gian đặt may theo số đo riêng mất bao lâu?</summary>
@@ -192,17 +248,18 @@
     </section>
 
     <section class="sample-contact" id="atelier">
-      <div class="sample-shell sample-contact-inner">
+      <div class="maison-shell sample-contact-inner">
         <div>
           <h2>Ghé phòng thử đồ riêng tại Quận 3</h2>
           <p>Đón tiếp theo lịch hẹn từ Thứ 3 đến Chủ nhật (10:00 – 19:00). Liên hệ Mở Web Studio nếu bạn muốn xây dựng website tương tự cho nhà mốt của mình.</p>
         </div>
-        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+        <a class="maison-btn" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
       </div>
     </section>
   </main>
-  <footer class="sample-footer">
-    <div class="sample-shell sample-footer-inner">
+
+  <footer class="maison-footer">
+    <div class="maison-shell sample-footer-inner">
       <span>ATELIER VÕ — concept website · không phải thương hiệu/sản phẩm thật</span>
       <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
     </div>

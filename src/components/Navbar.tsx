@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { m, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
@@ -15,6 +15,8 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
@@ -27,8 +29,18 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
+    if (menuOpen) {
+      window.requestAnimationFrame(() => {
+        firstMobileLinkRef.current?.focus();
+      });
+    }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        window.requestAnimationFrame(() => {
+          menuToggleRef.current?.focus();
+        });
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -102,6 +114,7 @@ export function Navbar() {
           </a>
 
           <button
+            ref={menuToggleRef}
             type="button"
             className="menu-toggle"
             aria-expanded={menuOpen}
@@ -116,9 +129,10 @@ export function Navbar() {
       {menuOpen && (
         <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
           <div className="container mobile-drawer-links">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map((item, idx) => (
               <a
                 key={item.href}
+                ref={idx === 0 ? firstMobileLinkRef : undefined}
                 href={item.href}
                 onClick={(event) => handleMobileNavClick(event, item.href)}
               >

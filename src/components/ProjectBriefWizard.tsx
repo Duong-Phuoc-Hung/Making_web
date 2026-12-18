@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { m } from "framer-motion";
 import {
   ArrowDown,
@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Sparkles,
   Wrench,
+  X,
   Zap
 } from "lucide-react";
 import {
@@ -28,13 +29,15 @@ import {
   STUDIO_CONTACT,
   WIZARD_ADDONS,
   WIZARD_INDUSTRIES,
-  WIZARD_STYLES
+  WIZARD_STYLES,
+  type ConceptPreset
 } from "../data/studioData";
 
 interface ProjectBriefWizardProps {
   readonly selectedPlanId: string;
   readonly onSelectPlanId: (id: string) => void;
   readonly onApplyBrief: (summary: string) => void;
+  readonly appliedConceptPreset?: ConceptPreset | null;
 }
 
 type MotionTierId = "basic" | "interactive" | "cinematic";
@@ -82,7 +85,8 @@ function renderAddonIcon(id: string) {
 export function ProjectBriefWizard({
   selectedPlanId,
   onSelectPlanId,
-  onApplyBrief
+  onApplyBrief,
+  appliedConceptPreset
 }: ProjectBriefWizardProps) {
   const [industry, setIndustry] = useState<string>(WIZARD_INDUSTRIES[0]);
   const [customIndustry, setCustomIndustry] = useState<string>("");
@@ -93,6 +97,19 @@ export function ProjectBriefWizard({
   const [addonIds, setAddonIds] = useState<string[]>([]);
   const [customNote, setCustomNote] = useState<string>("");
   const [copyStatus, setCopyStatus] = useState("");
+  const [presetLabel, setPresetLabel] = useState<string>("");
+  const lastAppliedNonceRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!appliedConceptPreset) return;
+    if (lastAppliedNonceRef.current === appliedConceptPreset.nonce) return;
+    lastAppliedNonceRef.current = appliedConceptPreset.nonce;
+    setIndustry(appliedConceptPreset.industry);
+    setStyleId(appliedConceptPreset.styleId);
+    setCustomIndustry("");
+    setPresetLabel(appliedConceptPreset.conceptName);
+    setCopyStatus("");
+  }, [appliedConceptPreset]);
 
   const activeTier = PRICING_TIERS.find((t) => t.id === selectedPlanId) ?? PRICING_TIERS[1];
   const activeStyle = WIZARD_STYLES.find((s) => s.id === styleId) ?? WIZARD_STYLES[0];
@@ -142,6 +159,7 @@ export function ProjectBriefWizard({
     setAddonIds([]);
     setCustomIndustry("");
     setCustomNote("");
+    setPresetLabel("");
     setCopyStatus("");
   };
 
@@ -194,7 +212,7 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="section-kicker">03 / Ước tính chi phí</p>
+            <p className="section-kicker">03 / Dự trù phạm vi &amp; Chi phí</p>
             <h2 id="wizard-title">Tùy biến trọn bộ nhu cầu &amp; tính ngân sách tức thì.</h2>
           </div>
           <p className="section-intro">
@@ -205,6 +223,19 @@ export function ProjectBriefWizard({
         <div className="est-layout">
           {/* Left Ultra-Compact Full-Customization Configurator */}
           <div className="est-panel est-panel--compact">
+            {presetLabel && (
+              <div className="est-preset-banner" role="status">
+                <span>Đang áp dụng định hướng từ mẫu {presetLabel}</span>
+                <button
+                  type="button"
+                  className="est-preset-clear"
+                  onClick={() => setPresetLabel("")}
+                >
+                  <X size={12} aria-hidden="true" /> Bỏ gắn mẫu
+                </button>
+              </div>
+            )}
+
             {/* Row 1: Package + Inline Extra Pages */}
             <div className="est-section">
               <div className="est-section-head">
@@ -227,7 +258,10 @@ export function ProjectBriefWizard({
                       type="button"
                       className={`est-tier-card${active ? " is-active" : ""}`}
                       aria-pressed={active}
-                      onClick={() => onSelectPlanId(tier.id)}
+                      onClick={() => {
+                        onSelectPlanId(tier.id);
+                        setPresetLabel("");
+                      }}
                     >
                       <div className="est-tier-top">
                         <strong>{tier.name}</strong>
@@ -301,7 +335,10 @@ export function ProjectBriefWizard({
                   <div className="est-select-wrap">
                     <select
                       value={industry}
-                      onChange={(event) => setIndustry(event.target.value)}
+                      onChange={(event) => {
+                        setIndustry(event.target.value);
+                        setPresetLabel("");
+                      }}
                       className="est-select"
                     >
                       {WIZARD_INDUSTRIES.map((ind) => (
@@ -319,7 +356,10 @@ export function ProjectBriefWizard({
                   <div className="est-select-wrap">
                     <select
                       value={styleId}
-                      onChange={(event) => setStyleId(event.target.value)}
+                      onChange={(event) => {
+                        setStyleId(event.target.value);
+                        setPresetLabel("");
+                      }}
                       className="est-select"
                     >
                       {WIZARD_STYLES.map((st) => (

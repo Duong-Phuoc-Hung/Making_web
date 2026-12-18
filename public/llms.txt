@@ -1,29 +1,32 @@
 # Mở Web Studio
 
-> Studio thiết kế và phát triển website chuẩn quốc tế cho doanh nghiệp Việt Nam — báo giá trọn gói minh bạch, không chi phí ẩn, bàn giao 100% mã nguồn và tài khoản quản trị.
+> Studio thiết kế và lập trình website may đo cho doanh nghiệp Việt Nam — báo giá trọn gói minh bạch, không chi phí ẩn, bàn giao 100% mã nguồn và tài khoản quản trị.
 
 ## Dịch vụ & Bảng giá
 
-- **Landing page chuyển đổi**: Từ 5,9 triệu đồng (5–7 ngày làm việc, 1 trang dài tối ưu chuyển đổi, chuẩn SEO & di động).
-- **Website doanh nghiệp đa trang**: Từ 9,9 triệu đồng (10–14 ngày làm việc, tối đa 6 trang, thiết kế riêng theo thương hiệu, hiệu ứng 60fps).
-- **Website bán hàng trực tuyến**: Từ 18,9 triệu đồng (14–21 ngày làm việc, danh mục sản phẩm tối đa 30 SP ban đầu, bộ lọc & giỏ hàng).
-- **Thiết kế hệ thống & Web App theo yêu cầu**: Từ 40 triệu đồng (báo giá theo phạm vi kỹ thuật).
+- **Landing page**: Từ 5,9 triệu đồng (5–7 ngày làm việc, 1 trang tập trung kể chuyện và chuyển đổi, responsive di động/desktop, liên hệ trực tiếp Zalo/Hotline, SEO on-page & OpenGraph cơ bản).
+- **Website doanh nghiệp**: Từ 9,9 triệu đồng (10–14 ngày làm việc, tối đa 6 trang, kiến trúc nội dung theo mục tiêu kinh doanh, thiết kế riêng & chuyển động mượt 60fps, SEO on-page & tối ưu tốc độ tải ảnh).
+- **Website bán hàng**: Từ 18,9 triệu đồng (14–21 ngày làm việc, tối đa 30 sản phẩm, trang sản phẩm, bộ lọc danh mục, giỏ hàng & luồng đặt hàng tối ưu di động).
+- **Website dịch vụ & đặt lịch**: Báo giá theo yêu cầu (12–18 ngày làm việc, trình bày bảng liệu trình, hạng phòng và luồng nhận lịch hẹn rõ ràng).
+- **Web app theo yêu cầu**: Từ 40 triệu đồng (báo giá theo phạm vi kỹ thuật — cổng khách hàng, dashboard quản trị hoặc công cụ vận hành nội bộ chuyên biệt).
 
 ## 09 Mẫu giao diện thực tế (Live Concepts)
 
-- [FORME Studio — Kiến trúc & Nội thất](https://mo-web-studio-five.vercel.app/demos/interior.html)
-- [VECTRA Lab — AI & Công nghệ nền tối](https://mo-web-studio-five.vercel.app/demos/studio-dark.html)
-- [SÓNG Retreat — Nghỉ dưỡng & Resort](https://mo-web-studio-five.vercel.app/demos/resort.html)
-- [ATELIER VÕ — Thời trang & Luxury](https://mo-web-studio-five.vercel.app/demos/luxury.html)
-- [KHOÁI Flow — Phần mềm SaaS B2B](https://mo-web-studio-five.vercel.app/demos/saas.html)
-- [NÂU Roastery — Cà phê & F&B](https://mo-web-studio-five.vercel.app/demos/cafe.html)
-- [LÁ & HẠT — Thương mại & Bán lẻ](https://mo-web-studio-five.vercel.app/demos/store.html)
-- [AN YÊN Studio — Dịch vụ & Wellness](https://mo-web-studio-five.vercel.app/demos/wellness.html)
-- [BẾP MÙA — Nhà hàng & Ẩm thực](https://mo-web-studio-five.vercel.app/demos/restaurant.html)
+Mỗi trang mẫu là concept website độc lập về màu sắc, bộ chữ, bố cục và tính năng tương tác minh họa (không có chức năng giao dịch/gửi dữ liệu thật):
+
+- [FORME Studio — Nội thất & Kiến trúc](https://mo-web-studio-five.vercel.app/demos/interior.html): Domain minh họa `forme-studio.vn` · Gói tham khảo từ 9,9 tr · Lưới bất đối xứng, lọc loại hình công trình & tra cứu bảng mẫu vật liệu trực tiếp.
+- [VECTRA Lab — Hạ tầng AI & Dark Tech](https://mo-web-studio-five.vercel.app/demos/studio-dark.html): Domain minh họa `vectra-lab.ai` · Gói tham khảo từ 9,9 tr · Nền tối monolith, chuyển đổi chế độ Gateway & thanh trượt ước lượng độ trễ p99.
+- [SÓNG Retreat — Nghỉ dưỡng & Resort](https://mo-web-studio-five.vercel.app/demos/resort.html): Domain minh họa `song-retreat.vn` · Gói tham khảo từ 9,9 tr · Ảnh toàn khung vịnh biển, chọn phân khu biệt thự & chuyển đổi nhịp trải nghiệm theo giờ.
+- [ATELIER VÕ — Thời trang & Luxury](https://mo-web-studio-five.vercel.app/demos/luxury.html): Domain minh họa `atelier-vo.vn` · Gói tham khảo từ 18,9 tr · Lookbook nền lụa alabaster 4:5, chuyển bản in Lookbook 01–04 & đối chiếu chế độ may đo Bespoke.
+- [KHOÁI Flow — Công nghệ & SaaS](https://mo-web-studio-five.vercel.app/demos/saas.html): Domain minh họa `khoai-flow.vn` · Gói tham khảo từ 9,9 tr · Cấu trúc Bento B2B, lọc bảng Kanban theo phòng ban & chuyển đổi chu kỳ thanh toán năm (-20%).
+- [NÂU Roastery — Cà phê & F&B](https://mo-web-studio-five.vercel.app/demos/cafe.html): Domain minh họa `nau-roastery.vn` · Gói tham khảo từ 5,9 tr · Xưởng rang nền tối espresso, chuyển tab thực đơn & tính tỷ lệ pha Pour-Over theo gam hạt.
+- [LÁ & HẠT — Thương mại & Bán lẻ](https://mo-web-studio-five.vercel.app/demos/store.html): Domain minh họa `la-va-hat.vn` · Gói tham khảo từ 18,9 tr · Kệ nông sản theo mùa, lọc danh mục & ghép hộp quà minh họa (phi thương mại).
+- [AN YÊN Studio — Dịch vụ & Wellness](https://mo-web-studio-five.vercel.app/demos/wellness.html): Domain minh họa `an-yen.vn` · Gói tham khảo từ 5,9 tr · Không gian trị liệu tĩnh tại, gợi ý liệu trình theo vùng căng thẳng & bộ đếm nhịp thở 4-7-8.
+- [BẾP MÙA — Nhà hàng & Ẩm thực](https://mo-web-studio-five.vercel.app/demos/restaurant.html): Domain minh họa `bep-mua.vn` · Gói tham khảo từ 5,9 tr · Tạp chí ẩm thực khổ rộng, chuyển thực đơn theo mùa & tùy chọn ghép đồ uống kèm món.
 
 ## Chính sách & Liên hệ trực tiếp
 
 - [Trang chủ & Công cụ dự trù chi phí](https://mo-web-studio-five.vercel.app/)
-- [Thông tin quyền riêng tư (Không biểu mẫu, không lưu dữ liệu)](https://mo-web-studio-five.vercel.app/privacy.html)
+- [Thông tin quyền riêng tư (Trang tĩnh, không biểu mẫu, không lưu dữ liệu)](https://mo-web-studio-five.vercel.app/privacy.html)
 - Hotline / Zalo tư vấn trực tiếp: `0818 756 569` · https://zalo.me/0818756569
 - Giờ làm việc: Thứ 2 – Thứ 7, 8:30 – 20:00 (GMT+7)
