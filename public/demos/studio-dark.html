@@ -43,8 +43,33 @@
         <a class="sample-button pro-outline" href="#specs">Xem chỉ số vận hành</a>
       </div>
       <p class="concept-disclosure">Concept tự xây dựng · sản phẩm và thông số kỹ thuật chỉ để minh họa; ảnh sử dụng là ảnh stock.</p>
+
+      <div class="pro-console" role="region" aria-label="Bảng điều khiển telemetry cổng suy luận AI Inference Gateway">
+        <div class="pro-console-head">
+          <span>vectra-gateway · telemetry</span>
+          <span>p99 38ms | PII redaction ON | semantic-cache 38% | ap-southeast-1</span>
+        </div>
+        <div class="pro-console-body">
+          <div class="pro-console-row">
+            <span>ROUTE / PRIMARY</span>
+            <code>vllm-cluster-sg1 -&gt; 200 OK</code>
+            <span>TTFT 34ms · p99 38ms</span>
+          </div>
+          <div class="pro-console-row">
+            <span>GUARDRAIL / EDGE</span>
+            <code>pii-mask[cccd,phone,key]</code>
+            <span>PII redaction ON · 0 leaks</span>
+          </div>
+          <div class="pro-console-row">
+            <span>CACHE / SEMANTIC</span>
+            <code>redis-vec@ap-southeast-1</code>
+            <span>semantic-cache 38% hit</span>
+          </div>
+        </div>
+      </div>
+
       <figure class="pro-stage">
-                <picture>
+        <picture>
           <source type="image/webp" srcset="../images/hardware-dark.webp">
           <img src="../images/hardware-dark.jpg" alt="Ảnh stock máy tính xách tay trong không gian studio tối giản nền tối" fetchpriority="high" decoding="async" width="1200" height="800">
         </picture>
@@ -92,7 +117,6 @@
         <div class="sample-stat"><strong>99.98% Uptime · &lt; 45ms p99</strong>Tích hợp drop-in tương thích OpenAI SDK, hỗ trợ Semantic Cache giúp giảm tới 38% chi phí token cho các truy vấn lặp lại.</div>
       </div>
     </section>
-
 
     <section class="sample-section">
       <div class="sample-shell">

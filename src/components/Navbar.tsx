@@ -97,7 +97,7 @@ export function Navbar() {
           <a className="header-phone" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
             {STUDIO_CONTACT.phoneDisplay}
           </a>
-          <a className="btn btn-accent btn-sm header-cta" href="#brief">
+          <a className="btn btn-dark btn-sm header-cta" href="#brief">
             Nhận tư vấn <ArrowUpRight size={14} />
           </a>
 

@@ -76,8 +76,8 @@ export function Hero() {
               <span>Mở Web Studio</span>
             </div>
             <h1 id="hero-title" className="hero-display-title">
-              Thiết kế website{" "}
-              <span className="hero-title-em">tạo vị thế</span> cho doanh nghiệp.
+              Website may đo riêng,{" "}
+              <span className="hero-title-em">vững vàng</span> cho từng thương hiệu.
             </h1>
           </m.div>
 
@@ -88,7 +88,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
           >
             <p className="hero-manifesto-text">
-              Chúng tôi không dùng giao diện lắp ghép sẵn. Mỗi website được thiết kế riêng theo đặc thù ngành hàng, tối ưu tốc độ tải thực tế, báo giá trọn gói rõ ràng và bàn giao 100% mã nguồn.
+              Không dùng mẫu lắp ghép sẵn. Mỗi dự án được dựng từ đầu theo nhịp điệu ngành hàng, ưu tiên tốc độ tải thực tế, chi phí minh bạch và bàn giao trọn vẹn mã nguồn.
             </p>
             <div className="hero-cta-row">
               <a className="btn btn-dark btn-lg" href="#mau-thiet-ke">

@@ -17,11 +17,22 @@
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/saas-workspace.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./templates.css?v=7">
+  <link rel="stylesheet" href="./templates.css?v=8">
 </head>
 <body class="theme-saas">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="sample-header"><div class="sample-shell sample-nav"><a class="sample-brand" href="../index.html#mau-thiet-ke">KHOÁI FLOW <small>Workspace SaaS</small></a><nav class="sample-links" aria-label="Điều hướng website KHOÁI FLOW"><a href="#features">Tính năng</a><a href="#workflow">Vận hành</a><a href="#plans">Bảng gói</a><a href="../index.html#brief">Liên hệ</a></nav><a class="sample-button" href="../index.html#brief">Đặt lịch demo <span aria-hidden="true">↗</span></a></div></header>
+  <header class="sample-header">
+    <div class="sample-shell sample-nav">
+      <a class="sample-brand" href="../index.html#mau-thiet-ke">KHOÁI FLOW <small>Workspace SaaS</small></a>
+      <nav class="sample-links" aria-label="Điều hướng website KHOÁI FLOW">
+        <a href="#features">Tính năng</a>
+        <a href="#workflow">Vận hành</a>
+        <a href="#plans">Bảng gói</a>
+        <a href="../index.html#brief">Liên hệ</a>
+      </nav>
+      <a class="sample-button" href="../index.html#brief">Đặt lịch demo <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
   <main id="main">
     <section class="sample-shell saas-hero">
       <span class="saas-pill">Nền tảng điều phối quy trình B2B</span>
@@ -32,8 +43,51 @@
         <a class="sample-button" href="#plans">Xem bảng gói minh họa <span aria-hidden="true">↓</span></a>
         <a class="sample-button saas-outline" href="#features">Khám phá tính năng</a>
       </div>
+
+      <div class="saas-ui-frame" role="region" aria-label="Giao diện minh họa bảng điều phối công việc KHOÁI FLOW">
+        <div class="saas-ui-topbar">
+          <span><strong>KHOÁI FLOW</strong> · Luồng phê duyệt Q4</span>
+          <span>SLA 99.4% · 12 phiếu đang chạy</span>
+        </div>
+        <div class="saas-ui-cols">
+          <div class="saas-ui-col">
+            <p class="saas-ui-col-head">Chờ duyệt</p>
+            <article class="saas-ui-task">
+              <strong>#KF-204 · Duyệt hợp đồng NCC</strong>
+              <span>Phòng Mua hàng · Hạn SLA 14:00</span>
+            </article>
+            <article class="saas-ui-task">
+              <strong>#KF-208 · Đề xuất ngân sách Ads</strong>
+              <span>Marketing · Chờ GĐ Tài chính</span>
+            </article>
+          </div>
+          <div class="saas-ui-col">
+            <p class="saas-ui-col-head">Đang xử lý</p>
+            <article class="saas-ui-task">
+              <strong>#KF-199 · Đồng bộ hóa đơn ERP</strong>
+              <span>Kế toán · Webhook đã xác thực</span>
+            </article>
+            <article class="saas-ui-task">
+              <strong>#KF-201 · Ký số phụ lục đối tác</strong>
+              <span>Pháp chế · Còn 4 giờ theo SLA</span>
+            </article>
+          </div>
+          <div class="saas-ui-col">
+            <p class="saas-ui-col-head">Hoàn tất</p>
+            <article class="saas-ui-task">
+              <strong>#KF-195 · Nghiệm thu đợt 2</strong>
+              <span>Vận hành · Đã lưu audit log</span>
+            </article>
+            <article class="saas-ui-task">
+              <strong>#KF-196 · Cấp quyền SSO nhân sự</strong>
+              <span>IT Security · Hoàn thành đúng hạn</span>
+            </article>
+          </div>
+        </div>
+      </div>
+
       <figure class="saas-showcase-frame">
-                <picture>
+        <picture>
           <source type="image/webp" srcset="../images/saas-workspace.webp">
           <img src="../images/saas-workspace.jpg" alt="Ảnh chụp thật bàn làm việc lập trình viên và không gian phát triển phần mềm hiện đại" fetchpriority="high" decoding="async" width="960" height="640">
         </picture>
@@ -69,7 +123,7 @@
               <p>Gắn bình luận trực tiếp trên từng phiếu công việc, đính kèm hợp đồng hoặc tệp thiết kế và lưu lại toàn bộ lịch sử chỉnh sửa phục vụ đối soát.</p>
             </div>
             <div class="bento-media-img">
-                            <picture>
+              <picture>
                 <source type="image/webp" srcset="../images/saas-team.webp">
                 <img src="../images/saas-team.jpg" alt="Ảnh chụp thật nhân sự công nghệ làm việc trên máy tính xách tay tại văn phòng" loading="lazy" decoding="async" width="960" height="640">
               </picture>
@@ -90,26 +144,37 @@
             <h3>Khởi đầu</h3>
             <p class="saas-plan-price">0đ <span>/ tháng</span></p>
             <p>Cho nhóm nhỏ tối đa 5 thành viên chuẩn hóa luồng công việc đầu tiên.</p>
-            <ul><li>Tối đa 5 thành viên · 3 bảng quy trình</li><li>Nhắc hạn qua email &amp; lịch sử 30 ngày</li><li>Hỗ trợ qua tài liệu hướng dẫn &amp; cộng đồng</li></ul>
+            <ul>
+              <li>Tối đa 5 thành viên · 3 bảng quy trình</li>
+              <li>Nhắc hạn qua email &amp; lịch sử 30 ngày</li>
+              <li>Hỗ trợ qua tài liệu hướng dẫn &amp; cộng đồng</li>
+            </ul>
           </article>
           <article class="saas-plan saas-plan-featured">
             <span class="saas-plan-badge">Khuyên dùng</span>
             <h3>Đội nhóm</h3>
             <p class="saas-plan-price">199.000đ <span>/ tháng</span></p>
             <p>Cho doanh nghiệp tăng trưởng cần báo cáo SLA và tự động hóa đa kênh.</p>
-            <ul><li>Không giới hạn quy trình &amp; trường tùy biến</li><li>Cảnh báo Zalo OA, Slack &amp; báo cáo định kỳ</li><li>Phân quyền RBAC theo phòng ban</li></ul>
+            <ul>
+              <li>Không giới hạn quy trình &amp; trường tùy biến</li>
+              <li>Cảnh báo Zalo OA, Slack &amp; báo cáo định kỳ</li>
+              <li>Phân quyền RBAC theo phòng ban</li>
+            </ul>
           </article>
           <article class="saas-plan">
             <h3>Doanh nghiệp</h3>
             <p class="saas-plan-price">499.000đ <span>/ tháng</span></p>
             <p>Tùy biến quy trình riêng, tích hợp ERP nội bộ và cam kết SLA riêng.</p>
-            <ul><li>Đăng nhập SSO (Google Workspace, Entra ID)</li><li>Webhook HMAC-SHA256 &amp; đồng bộ API hai chiều</li><li>Nhật ký kiểm toán &amp; cam kết uptime 99,95%</li></ul>
+            <ul>
+              <li>Đăng nhập SSO (Google Workspace, Entra ID)</li>
+              <li>Webhook HMAC-SHA256 &amp; đồng bộ API hai chiều</li>
+              <li>Nhật ký kiểm toán &amp; cam kết uptime 99,95%</li>
+            </ul>
           </article>
         </div>
         <p class="legal-note">Gói dịch vụ và mức giá trên là dữ liệu minh họa cho thiết kế SaaS, không mở bán thật.</p>
       </div>
     </section>
-
 
     <section class="sample-section">
       <div class="sample-shell">
@@ -150,8 +215,21 @@
       </div>
     </section>
 
-    <section class="sample-contact"><div class="sample-shell sample-contact-inner"><div><h2>Sẵn sàng chuẩn hóa quy trình vận hành cho đội ngũ của bạn?</h2><p>Đặt lịch demo luồng phê duyệt thực tế hoặc trao đổi cấu trúc triển khai phù hợp.</p></div><a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a></div></section>
+    <section class="sample-contact">
+      <div class="sample-shell sample-contact-inner">
+        <div>
+          <h2>Sẵn sàng chuẩn hóa quy trình vận hành cho đội ngũ của bạn?</h2>
+          <p>Đặt lịch demo luồng phê duyệt thực tế hoặc trao đổi cấu trúc triển khai phù hợp.</p>
+        </div>
+        <a class="sample-button" href="../index.html#brief">Liên hệ Mở Web Studio ↗</a>
+      </div>
+    </section>
   </main>
-  <footer class="sample-footer"><div class="sample-shell sample-footer-inner"><span>KHOÁI FLOW — concept website SaaS · ảnh chụp stock thật · nội dung minh họa</span><a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a></div></footer>
+  <footer class="sample-footer">
+    <div class="sample-shell sample-footer-inner">
+      <span>KHOÁI FLOW — concept website SaaS · ảnh chụp stock thật · nội dung minh họa</span>
+      <a href="../index.html#mau-thiet-ke">← Quay lại bộ sưu tập mẫu</a>
+    </div>
+  </footer>
 </body>
 </html>
