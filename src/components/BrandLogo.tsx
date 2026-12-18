@@ -29,14 +29,14 @@ export function BrandLogo({ variant = "light" }: BrandLogoProps) {
           strokeLinecap="square"
           strokeLinejoin="miter"
         />
-        {/* Architectural Forest / Botanical Sage Signature Mark */}
+        {/* Warm Clay-Terracotta Architectural Mark */}
         <rect
           x="21.5"
           y="7.5"
           width="4"
           height="4"
           rx="1"
-          fill={isDark ? "#14532d" : "#74e0a0"}
+          fill={isDark ? "#8a3b22" : "#e2a58b"}
         />
       </svg>
       <span className="brand-wordmark">

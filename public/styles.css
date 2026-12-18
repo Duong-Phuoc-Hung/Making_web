@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    Mở Web Studio — Unified Privacy & Static Document Stylesheet
-   Architectural Alabaster (#FAFAF8) · Warm Obsidian (#111211) · Forest Ink (#14532D)
+   Architectural Alabaster (#FAFAF8) · Warm Obsidian (#111211) · Terracotta Bronze (#8A3B22)
    ========================================================================== */
 
 @font-face {
@@ -98,11 +98,11 @@
   --ink-muted: #585a56;
   --line: rgba(17, 18, 17, 0.12);
   --line-strong: rgba(17, 18, 17, 0.24);
-  --accent: #14532d;
-  --accent-hover: #0f3f22;
-  --accent-soft: rgba(20, 83, 45, 0.08);
+  --accent: #8a3b22;
+  --accent-hover: #6e2d18;
+  --accent-soft: rgba(138, 59, 34, 0.08);
   --dark-muted: #a6a79e;
-  --dark-accent: #74e0a0;
+  --dark-accent: #e2a58b;
   --obsidian-line: rgba(247, 247, 244, 0.13);
   --font-display: "Be Vietnam Pro", system-ui, sans-serif;
   --font-editorial: "Newsreader", "Times New Roman", serif;

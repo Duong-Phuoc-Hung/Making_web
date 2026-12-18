@@ -1,7 +1,7 @@
 /* ==========================================================================
    Mở Web Studio — Editorial & Architectural Design System
    Architectural Alabaster (#FAFAF8) · Warm Obsidian (#111211)
-   Deep Architectural Forest Ink (#14532D) · Botanical Sage (#74E0A0)
+   Terracotta Bronze (#8A3B22) · Warm Clay Sand (#E2A58B)
    ========================================================================== */
 
 @font-face {
@@ -307,16 +307,16 @@
   --ink-muted: #585a56;
   --line: rgba(17, 18, 17, 0.12);
   --line-strong: rgba(17, 18, 17, 0.24);
-  --accent: #14532d;
-  --accent-hover: #0f3f22;
-  --accent-soft: rgba(20, 83, 45, 0.08);
-  --emerald: #047857;
+  --accent: #8a3b22;
+  --accent-hover: #6e2d18;
+  --accent-soft: rgba(138, 59, 34, 0.08);
+  --emerald: #2f5e41;
   --dark-ink: #f7f7f4;
   --dark-secondary: #c8c8c0;
   --dark-muted: #a6a79e;
-  --dark-accent: #74e0a0;
-  --dark-accent-soft: rgba(116, 224, 160, 0.12);
-  --dark-accent-border: rgba(116, 224, 160, 0.36);
+  --dark-accent: #e2a58b;
+  --dark-accent-soft: rgba(226, 165, 139, 0.12);
+  --dark-accent-border: rgba(226, 165, 139, 0.36);
   --obsidian-line: rgba(247, 247, 244, 0.13);
   --obsidian-line-strong: rgba(247, 247, 244, 0.26);
   --radius-xs: 0px;
@@ -1958,8 +1958,8 @@ h3 {
 
 .comparison-table .is-col-featured {
   background: #f4f7f4;
-  border-left: 1px solid rgba(20, 83, 45, 0.16);
-  border-right: 1px solid rgba(20, 83, 45, 0.16);
+  border-left: 1px solid rgba(138, 59, 34, 0.16);
+  border-right: 1px solid rgba(138, 59, 34, 0.16);
 }
 
 .cmp-check-pill {
@@ -1977,7 +1977,7 @@ h3 {
 .cmp-check-pill.is-featured {
   background: transparent;
   color: var(--accent);
-  border-color: rgba(20, 83, 45, 0.45);
+  border-color: rgba(138, 59, 34, 0.45);
 }
 
 .cmp-minus-pill {
@@ -2124,7 +2124,7 @@ h3 {
   flex-wrap: wrap;
   gap: 10px;
   padding: 10px 14px;
-  border: 1px solid rgba(20, 83, 45, 0.28);
+  border: 1px solid rgba(138, 59, 34, 0.28);
   background: var(--accent-soft);
   font-size: 0.82rem;
   font-weight: 600;
@@ -2136,7 +2136,7 @@ h3 {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border: 1px solid rgba(20, 83, 45, 0.35);
+  border: 1px solid rgba(138, 59, 34, 0.35);
   background: var(--white);
   font-size: 0.75rem;
   font-weight: 600;

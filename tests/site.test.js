@@ -175,12 +175,12 @@ test("unified studio theme tokens are enforced across BrandLogo, favicon, index.
 
   assert.match(brandLogoTsx, /#fafaf8/i);
   assert.match(brandLogoTsx, /#111211/i);
-  assert.match(brandLogoTsx, /#74e0a0/i);
-  assert.match(brandLogoTsx, /#14532d/i);
+  assert.match(brandLogoTsx, /#e2a58b/i);
+  assert.match(brandLogoTsx, /#8a3b22/i);
 
   assert.match(faviconSvg, /#111211/i);
   assert.match(faviconSvg, /#fafaf8/i);
-  assert.match(faviconSvg, /#74e0a0/i);
+  assert.match(faviconSvg, /#e2a58b/i);
 
   assert.match(rootHtml, /<meta name="theme-color" content="#fafaf8">/i);
   assert.equal(manifest.background_color.toLowerCase(), "#fafaf8");
@@ -189,11 +189,11 @@ test("unified studio theme tokens are enforced across BrandLogo, favicon, index.
   assert.match(privacyHtml, /<meta name="theme-color" content="#fafaf8">/i);
   assert.match(privacyHtml, /#111211/i);
   assert.match(privacyHtml, /#fafaf8/i);
-  assert.match(privacyHtml, /#74e0a0/i);
+  assert.match(privacyHtml, /#e2a58b/i);
 
   assert.match(publicStyles, /--alabaster:\s*#fafaf8/i);
   assert.match(publicStyles, /--obsidian:\s*#111211/i);
-  assert.match(publicStyles, /--accent:\s*#14532d/i);
+  assert.match(publicStyles, /--accent:\s*#8a3b22/i);
 });
 
 test("LiveConceptStudio to ProjectBriefWizard R3 synchronization contract is complete and consistent", () => {
