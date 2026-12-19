@@ -7,8 +7,8 @@ import { BrandLogo } from "./BrandLogo";
 const NAV_ITEMS = [
   { num: "01", href: "#mau-thiet-ke", label: "Dự án mẫu" },
   { num: "02", href: "#dich-vu", label: "Bảng giá" },
-  { num: "03", href: "#tro-ly-du-an", label: "Dự trù" },
-  { num: "04", href: "#quy-trinh", label: "Quy trình" },
+  { num: "03", href: "#quy-trinh", label: "Quy trình" },
+  { num: "04", href: "#tro-ly-du-an", label: "Dự trù" },
   { num: "05", href: "#cau-hoi", label: "Hỏi đáp" }
 ] as const;
 
@@ -16,6 +16,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
@@ -29,22 +30,47 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
+    const mainEl = document.getElementById("main");
+    const footerEl = document.querySelector<HTMLElement>(".site-footer");
+    if (mainEl) mainEl.inert = menuOpen;
+    if (footerEl) footerEl.inert = menuOpen;
+
     if (menuOpen) {
       window.requestAnimationFrame(() => {
         firstMobileLinkRef.current?.focus();
       });
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && menuOpen) {
+      if (!menuOpen) return;
+      if (event.key === "Escape") {
         setMenuOpen(false);
         window.requestAnimationFrame(() => {
           menuToggleRef.current?.focus();
         });
+        return;
+      }
+      if (event.key === "Tab" && drawerRef.current) {
+        const focusables = [
+          ...(menuToggleRef.current ? [menuToggleRef.current] : []),
+          ...Array.from(drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
+        ];
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.classList.remove("menu-open");
+      if (mainEl) mainEl.inert = false;
+      if (footerEl) footerEl.inert = false;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -118,16 +144,24 @@ export function Navbar() {
             type="button"
             className="menu-toggle"
             aria-expanded={menuOpen}
+            aria-controls="mobile-drawer"
             aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+        <div
+          ref={drawerRef}
+          id="mobile-drawer"
+          className="mobile-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu điều hướng"
+        >
           <div className="container mobile-drawer-links">
             {NAV_ITEMS.map((item, idx) => (
               <a

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { m } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -52,6 +52,7 @@ const VIEWPORTS: readonly { id: ViewportMode; label: string; icon: typeof Laptop
 ];
 
 export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [category, setCategory] = useState<ConceptCategory>("all");
   const [query, setQuery] = useState<string>("");
   const [previewConceptId, setPreviewConceptId] = useState<string | null>(null);
@@ -132,9 +133,10 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
 
   const stepPreview = (delta: number) => {
     if (!previewConcept) return;
-    const idx = CONCEPTS.findIndex((c) => c.id === previewConcept.id);
-    const nextIdx = (idx + delta + CONCEPTS.length) % CONCEPTS.length;
-    setPreviewConceptId(CONCEPTS[nextIdx].id);
+    const idx = filtered.findIndex((c) => c.id === previewConcept.id);
+    if (idx < 0 || filtered.length < 2) return;
+    const nextIdx = (idx + delta + filtered.length) % filtered.length;
+    setPreviewConceptId(filtered[nextIdx].id);
     setOpenNonce((n) => n + 1);
     setLoadedKey("");
   };
@@ -160,11 +162,11 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
       <div className="container">
         <div className="section-head section-head--dark">
           <div>
-            <p className="section-kicker section-kicker--dark">01 / Phòng nghiên cứu giao diện</p>
-            <h2 id="work-title">Chín ngôn ngữ thiết kế riêng cho từng ngành hàng.</h2>
+            <p className="section-kicker section-kicker--dark">01 / Dự án mẫu</p>
+            <h2 id="work-title">Website mẫu theo ngành.</h2>
           </div>
           <p className="section-intro section-intro--dark">
-            Mỗi mẫu là một trang web hoàn chỉnh nhiều phân khu. Nhấn trực tiếp để mở bản đầy đủ hoặc bấm <strong>Xem thử</strong> để kiểm tra hiển thị trên Desktop, Tablet và Mobile.
+            Bấm vào ảnh để mở website hoặc chọn <strong>Xem thử</strong> để xem trên máy tính, máy tính bảng và điện thoại.
           </p>
         </div>
 
@@ -179,7 +181,10 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                   type="button"
                   className={`gallery-tab${active ? " is-active" : ""}`}
                   aria-pressed={active}
-                  onClick={() => setCategory(cat.id)}
+                  onClick={() => {
+                    setCategory(cat.id);
+                    setPreviewConceptId(null);
+                  }}
                 >
                   {active && <span className="gallery-tab-bg" aria-hidden="true" />}
                   <span className="gallery-tab-label">
@@ -199,8 +204,11 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm ngành nghề (vd: Resort, SaaS, Nội thất...)"
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPreviewConceptId(null);
+              }}
+              placeholder="Tìm theo tên hoặc ngành"
               className="gallery-search-input"
               aria-label="Tìm kiếm mẫu giao diện theo từ khóa"
             />
@@ -231,10 +239,10 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
             <div className="preview-drawer-bar">
               <div className="preview-drawer-title">
                 <div className="preview-step-arrows" role="group" aria-label="Chuyển mẫu trước hoặc sau">
-                  <button type="button" className="preview-arrow-btn" aria-label="Mẫu trước" onClick={() => stepPreview(-1)}>
+                  <button type="button" className="preview-arrow-btn" disabled={filtered.length < 2} aria-label="Mẫu trước" onClick={() => stepPreview(-1)}>
                     <ChevronLeft size={15} />
                   </button>
-                  <button type="button" className="preview-arrow-btn" aria-label="Mẫu tiếp theo" onClick={() => stepPreview(1)}>
+                  <button type="button" className="preview-arrow-btn" disabled={filtered.length < 2} aria-label="Mẫu tiếp theo" onClick={() => stepPreview(1)}>
                     <ChevronRight size={15} />
                   </button>
                 </div>
@@ -268,7 +276,7 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                   className="btn btn-dark-outline btn-sm preview-apply-btn"
                   onClick={() => handleApplyConcept(previewConcept)}
                 >
-                  Dùng phong cách này <ArrowRight size={13} />
+                  Chọn mẫu này <ArrowRight size={13} />
                 </button>
                 <a
                   className="btn btn-accent btn-sm"
@@ -289,6 +297,15 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
               </div>
             </div>
 
+            <div className="preview-details" data-concept={previewConcept.id}>
+              <span className="concept-swatches" aria-hidden="true">
+                {previewConcept.palette.map((color, index) => (
+                  <span key={`${color}-${index}`} className="concept-swatch" />
+                ))}
+              </span>
+              <span>{previewConcept.pills.join(" · ")}</span>
+              <span>{previewConcept.layoutNote}</span>
+            </div>
             <div className="preview-canvas">
               <div
                 className={`preview-frame preview-frame--${viewport}`}
@@ -310,7 +327,7 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
           </m.div>
         )}
 
-        {/* Asymmetric Editorial Gallery Grid */}
+        {/* Portfolio grid */}
         {filtered.length === 0 ? (
           <div className="filter-empty">
             <p>Không tìm thấy mẫu giao diện phù hợp với từ khóa &ldquo;{query}&rdquo;.</p>
@@ -329,17 +346,15 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
           <div className="concept-grid">
             {filtered.map((item, idx) => {
               const isPreviewing = previewConceptId === item.id;
-              const isLead = idx === 0 && category === "all" && !query.trim();
-              const numLabel = String(idx + 1).padStart(2, "0");
               return (
                 <m.article
                   key={item.id}
                   data-concept={item.id}
-                  className={`concept-card${isLead ? " concept-card--lead" : ""}${isPreviewing ? " is-active" : ""}`}
-                  initial={{ opacity: 0, y: 18 }}
+                  className={`concept-card${isPreviewing ? " is-active" : ""}`}
+                  initial={prefersReducedMotion ? false : { opacity: 1, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.45, delay: (idx % 3) * 0.05 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : (idx % 3) * 0.05 }}
                 >
                   <a
                     href={item.href}
@@ -361,8 +376,6 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                         decoding="async"
                       />
                     </picture>
-                    <span className="card-index-chip">{numLabel}</span>
-                    <span className="card-hover-domain">{item.domain} ↗</span>
                   </a>
 
                   <div className="concept-card-body">
@@ -372,38 +385,18 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                     </div>
                     <h3>
                       <a href={item.href} target="_blank" rel="noopener noreferrer">
-                        {item.name}
+                        {item.name} <ArrowUpRight size={16} aria-hidden="true" />
                       </a>
                     </h3>
                     <p>{item.summary}</p>
-                    <div className="concept-swatches" aria-hidden="true">
-                      {item.palette.map((swatchHex, swatchIdx) => (
-                        <span key={`${item.id}-${swatchIdx}-${swatchHex}`} className="concept-swatch" />
-                      ))}
-                    </div>
-                    <ul className="concept-pills">
-                      {item.pills.map((pill) => (
-                        <li key={pill} className="concept-pill">
-                          {pill}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="concept-layout-note">{item.layoutNote}</p>
                     <div className="concept-card-actions">
-                      <a
-                        className="concept-link-primary"
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Mở trang mẫu <ArrowUpRight size={14} />
-                      </a>
                       <button
                         ref={(el) => {
                           triggerRefs.current[item.id] = el;
                         }}
                         type="button"
                         className="concept-preview-trigger"
+                        aria-label={`Xem thử ${item.name}`}
                         onClick={() => openPreview(item.id)}
                       >
                         <MonitorSmartphone size={14} />
@@ -412,9 +405,10 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                       <button
                         type="button"
                         className="concept-apply-btn"
+                        aria-label={`Chọn mẫu ${item.name} để dự trù`}
                         onClick={() => handleApplyConcept(item)}
                       >
-                        <span>Dùng phong cách này</span>
+                        <span>Chọn mẫu này</span>
                         <ArrowRight size={13} />
                       </button>
                     </div>

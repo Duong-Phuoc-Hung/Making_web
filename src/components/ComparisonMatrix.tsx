@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
+import { PRICING_TIERS } from "../data/studioData";
 
 type MatrixGroup = "all" | "design" | "tech" | "delivery";
 type PlanCol = "landing" | "business" | "commerce";
@@ -25,9 +26,9 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   {
     group: "design",
     label: "Hiệu ứng chuyển động mượt (60fps)",
-    detail: "Chuyển động GPU nhẹ, tự động tiết giảm khi thiết bị bật chế độ giảm chuyển động",
-    landing: "Cuộn mượt & hover tinh gọn",
-    business: "Scroll reveal + tương tác vi mô",
+    detail: "Chuyển động nhẹ, tự giảm khi thiết bị bật chế độ giảm chuyển động",
+    landing: "Cuộn mượt & phản hồi hover",
+    business: "Hiệu ứng khi cuộn & hover",
     commerce: "Lọc nhanh, giỏ hàng & phóng ảnh"
   },
   {
@@ -40,24 +41,24 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   },
   {
     group: "design",
-    label: "Số vòng duyệt & tinh chỉnh giao diện",
+    label: "Số vòng chỉnh sửa thiết kế",
     detail: "Chốt trực quan bản thiết kế từng phần trước khi lập trình hoàn thiện",
-    landing: "1 vòng duyệt",
-    business: "2 vòng duyệt",
-    commerce: "2 vòng duyệt"
+    landing: "1 vòng chỉnh sửa",
+    business: "2 vòng chỉnh sửa",
+    commerce: "2 vòng chỉnh sửa"
   },
   {
     group: "tech",
     label: "Tốc độ tải nhanh & chuẩn SEO Google",
-    detail: "Font tiếng Việt tự host, ảnh tối ưu dung lượng, cấu trúc thẻ tiêu đề & OpenGraph",
+    detail: "Font tiếng Việt tải trực tiếp, ảnh tối ưu dung lượng, thẻ tiêu đề & OpenGraph",
     landing: true,
     business: true,
     commerce: true
   },
   {
     group: "tech",
-    label: "Bảo mật HTTPS & cấu hình chống mã độc",
-    detail: "Thiết lập sẵn header bảo mật CSP chuẩn, mã nguồn sạch không cài plugin thừa",
+    label: "Bảo mật HTTPS & header CSP cơ bản",
+    detail: "Thiết lập header CSP trên nền tảng hỗ trợ, mã nguồn tĩnh hạn chế phụ thuộc plugin",
     landing: true,
     business: true,
     commerce: true
@@ -65,7 +66,7 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   {
     group: "tech",
     label: "Danh mục sản phẩm, bộ lọc & giỏ hàng",
-    detail: "Trải nghiệm chọn biến thể và đặt hàng nhanh tối ưu cho người dùng di động",
+    detail: "Chọn biến thể và đặt hàng COD / liên hệ nhanh trên di động (chưa gồm cổng thanh toán)",
     landing: false,
     business: false,
     commerce: "Tối đa 30 SP ban đầu"
@@ -73,15 +74,15 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   {
     group: "delivery",
     label: "Thời gian hoàn thiện cam kết",
-    detail: "Chia rõ mốc nghiệm thu từng chặng ngay từ ngày khởi động dự án",
+    detail: "Chia rõ từng mốc duyệt ngay từ ngày khởi động dự án",
     landing: "5–7 ngày",
     business: "10–14 ngày",
     commerce: "14–21 ngày"
   },
   {
     group: "delivery",
-    label: "Bàn giao 100% mã nguồn & tài khoản",
-    detail: "Doanh nghiệp toàn quyền sở hữu tên miền, hosting và toàn bộ source code",
+    label: "Bàn giao 100% mã nguồn & quyền quản trị",
+    detail: "Doanh nghiệp đứng tên tên miền, hosting và giữ toàn bộ mã nguồn",
     landing: true,
     business: true,
     commerce: true
@@ -89,7 +90,7 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   {
     group: "delivery",
     label: "Hướng dẫn quản trị & hỗ trợ sau bàn giao",
-    detail: "Hỗ trợ kỹ thuật trực tiếp 1-1 qua Zalo trong suốt quá trình vận hành",
+    detail: "Hỗ trợ qua Zalo và Email trong 30 ngày sau bàn giao (có gói mở rộng 12 tháng)",
     landing: true,
     business: true,
     commerce: true
@@ -103,11 +104,17 @@ const MATRIX_TABS: readonly { id: MatrixGroup; label: string; count: number }[] 
   { id: "delivery", label: "Vận hành & Bàn giao", count: MATRIX_ROWS.filter((r) => r.group === "delivery").length }
 ];
 
-const COLUMNS: readonly { id: PlanCol; name: string; price: string; recommended?: boolean }[] = [
-  { id: "landing", name: "Landing page", price: "Từ 5,9 triệu" },
-  { id: "business", name: "Website doanh nghiệp", price: "Từ 9,9 triệu", recommended: true },
-  { id: "commerce", name: "Website bán hàng", price: "Từ 18,9 triệu" }
-];
+const COLUMNS: readonly { id: PlanCol; name: string; price: string; recommended?: boolean }[] = (
+  ["landing", "business", "commerce"] as const
+).map((id) => {
+  const tier = PRICING_TIERS.find((item) => item.id === id) ?? PRICING_TIERS[0];
+  return {
+    id,
+    name: tier.name,
+    price: `Từ ${tier.priceDisplay} triệu`,
+    recommended: tier.featured
+  };
+});
 
 function renderVal(val: string | boolean, spotlight = false) {
   if (val === true) {
@@ -149,15 +156,14 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
           <p>Chọn hoặc di chuột vào cột gói để đối chiếu quyền lợi bàn giao.</p>
         </div>
 
-        <div className="matrix-tabs" role="tablist" aria-label="Lọc nhóm tiêu chí so sánh">
+        <div className="matrix-tabs" role="group" aria-label="Lọc nhóm tiêu chí so sánh">
           {MATRIX_TABS.map((tab) => {
             const active = group === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 className={`matrix-tab${active ? " is-active" : ""}`}
                 onClick={() => setGroup(tab.id)}
               >
@@ -176,11 +182,13 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
 
       <div className="comparison-scroll" onMouseLeave={() => setHoveredCol(null)}>
         <table className="comparison-table">
+          <caption className="sr-only">So sánh chi tiết hạng mục giữa ba gói thiết kế website</caption>
           <thead>
             <tr>
               <th scope="col">Hạng mục triển khai</th>
               {COLUMNS.map((col) => {
                 const isSpotlight = activeCol === col.id;
+                const isSelected = selectedPlanId === col.id;
                 return (
                   <th
                     key={col.id}
@@ -192,7 +200,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                       type="button"
                       className="cmp-col-trigger"
                       onClick={() => onSelectPlanId(col.id)}
-                      aria-pressed={isSpotlight}
+                      aria-pressed={isSelected}
                     >
                       {col.recommended && <span className="cmp-rec-badge">Khuyên dùng</span>}
                       <span className="cmp-col-name">{col.name}</span>
@@ -229,7 +237,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
             <tr>
               <th scope="row">
                 <span className="cmp-guarantee">
-                  <ShieldCheck size={15} /> Không phát sinh ẩn · Bàn giao 100% mã nguồn
+                  <ShieldCheck size={15} aria-hidden="true" /> Không chi phí ẩn · Chưa gồm tên miền &amp; hosting
                 </span>
               </th>
               {COLUMNS.map((col) => {
@@ -245,7 +253,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                       className={`cmp-pick-link${isSpotlight ? " cmp-pick-link--primary" : ""}`}
                       onClick={() => onSelectPlanId(col.id)}
                     >
-                      {isSpotlight ? "Chọn gói này" : "Ước tính"} <ArrowRight size={13} />
+                      Chọn để dự trù <ArrowRight size={13} aria-hidden="true" />
                     </a>
                   </td>
                 );

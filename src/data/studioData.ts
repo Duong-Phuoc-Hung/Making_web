@@ -13,10 +13,10 @@ export const WIZARD_INDUSTRIES = [
 ] as const;
 
 export const WIZARD_STYLES = [
-  { id: "dark-pro", name: "Dark Obsidian Editorial", desc: "Nền tối tương phản sâu, viền mảnh và chữ hiển thị sắc nét" },
-  { id: "light-swiss", name: "Sáng tối giản Swiss Grid", desc: "Nền sáng thoáng, cấu trúc lưới rõ ràng, dễ đọc" },
-  { id: "warm-luxury", name: "Warm Luxury Lookbook", desc: "Tông kem ấm, điểm nhấn đồng cổ điển, tinh tế như tạp chí" },
-  { id: "bold-contrast", name: "Tương phản Editorial", desc: "Kết hợp xen kẽ nền sáng và băng tối nổi bật theo phân khu" },
+  { id: "dark-pro", name: "Nền tối tương phản cao", desc: "Nền tối, viền mảnh và chữ sáng rõ dễ đọc" },
+  { id: "light-swiss", name: "Nền sáng tối giản", desc: "Nền sáng thoáng, bố cục lưới gọn gàng" },
+  { id: "warm-luxury", name: "Tông kem ấm tạp chí", desc: "Nền kem ấm, điểm nhấn đồng, hình ảnh lớn" },
+  { id: "bold-contrast", name: "Xen kẽ sáng tối", desc: "Phân tách rõ từng mục bằng nền sáng và tối" },
   { id: "brand-guide", name: "Theo bộ nhận diện sẵn có", desc: "Bám sát logo, bảng màu và tài liệu thương hiệu của bạn" }
 ] as const;
 
@@ -96,6 +96,7 @@ export interface FaqItem {
 
 export const STUDIO_CONTACT = {
   brand: "Mở Web Studio",
+  email: "duongphuochung8102005@gamil.com",
   phoneDisplay: "0818 756 569",
   phoneRaw: "0818756569",
   zaloUrl: "https://zalo.me/0818756569"
@@ -115,7 +116,7 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/interior.html",
     image: "/images/interior-modern.jpg",
     alt: "Phòng khách duplex tối giản với cầu thang gỗ và ánh sáng tự nhiên",
-    summary: "Tông đá vôi ấm kết hợp sắc đất nung, hệ lưới kiến trúc bất đối xứng cho hồ sơ công trình.",
+    summary: "Hồ sơ kiến trúc với bộ lọc công trình và bảng vật liệu để khách đối chiếu.",
     layoutNote: "Lọc loại hình công trình & tra cứu bảng mẫu vật liệu trực tiếp",
     palette: ["#f1eee6", "#1f201b", "#8a442d"],
     pills: ["Lưới bất đối xứng", "Lọc & Vật liệu"]
@@ -123,7 +124,7 @@ export const CONCEPTS: readonly ConceptItem[] = [
   {
     id: "studio-dark",
     name: "VECTRA Lab",
-    tag: "Hạ tầng AI & Dark Tech",
+    tag: "Hạ tầng AI & Công nghệ",
     category: "tech",
     domain: "vectra-lab.ai",
     budgetLabel: "Từ 9,9 tr",
@@ -133,10 +134,10 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/studio-dark.html",
     image: "/images/hardware-dark.jpg",
     alt: "Không gian làm việc nền tối tối giản cho sản phẩm AI",
-    summary: "Nền tối sâu chuẩn phòng lab kỹ thuật, khối Bento chính xác 2px và bảng điều khiển luồng xử lý.",
-    layoutNote: "Chuyển đổi chế độ Gateway & thanh trượt ước lượng độ trễ p99",
+    summary: "Bảng điều khiển cho phép đổi cấu hình Gateway và xem độ trễ dự kiến.",
+    layoutNote: "Chuyển chế độ Gateway & thanh trượt ước lượng độ trễ p99",
     palette: ["#06080f", "#60a5fa", "#f8fafc"],
-    pills: ["Monolith Dark", "Telemetry Live"]
+    pills: ["Giao diện nền tối", "Số liệu tương tác"]
   },
   {
     id: "resort",
@@ -151,10 +152,10 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/resort.html",
     image: "/images/resort-villa.jpg",
     alt: "Khu nghỉ dưỡng ven biển lúc hoàng hôn với hồ bơi phản chiếu ánh đèn ấm",
-    summary: "Ảnh toàn khung kết hợp sắc xanh vịnh sâu, tôn vinh kiến trúc biệt thự ven biển tĩnh tại.",
-    layoutNote: "Chọn phân khu biệt thự & chuyển đổi nhịp trải nghiệm theo giờ",
+    summary: "Khách có thể chọn khu biệt thự và xem một ngày tại khu nghỉ dưỡng, từ sáng đến tối.",
+    layoutNote: "Chọn phân khu biệt thự & xem trải nghiệm theo khung giờ",
     palette: ["#f3efe8", "#0c1d20", "#0f5c5c"],
-    pills: ["Toàn khung", "Nhịp vịnh biển"]
+    pills: ["Ảnh toàn khung", "Lịch trình theo giờ"]
   },
   {
     id: "luxury",
@@ -170,10 +171,10 @@ export const CONCEPTS: readonly ConceptItem[] = [
     image: "/images/luxury-editorial.jpg",
     imageTop: true,
     alt: "Chân dung thời trang tối giản trên nền kem ấm",
-    summary: "Lookbook nền lụa alabaster và đồng cổ điển, cạnh sắc 0px tôn vinh phom dáng may đo thủ công.",
-    layoutNote: "Chuyển bản in Lookbook 01–04 & đối chiếu chế độ may đo Bespoke",
+    summary: "Bộ sưu tập thời trang trình bày như tạp chí, kèm lựa chọn may đo riêng.",
+    layoutNote: "Xem 4 trang Lookbook & đối chiếu chế độ may đo riêng",
     palette: ["#f8f5f0", "#141210", "#72552a"],
-    pills: ["Lookbook 4:5", "May đo Bespoke"]
+    pills: ["Lookbook 4:5", "May đo riêng"]
   },
   {
     id: "saas",
@@ -188,7 +189,7 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/saas.html",
     image: "/images/saas-workspace.jpg",
     alt: "Bàn làm việc 2 màn hình cho phát triển phần mềm và UI",
-    summary: "Xanh cobalt trên nền băng sáng, cấu trúc Bento làm rõ luồng phê duyệt B2B và bảng giá 3 tầng.",
+    summary: "Xem công việc của từng phòng ban trên bảng Kanban và so sánh giá theo tháng hoặc năm.",
     layoutNote: "Lọc bảng Kanban theo phòng ban & chuyển đổi chu kỳ thanh toán năm",
     palette: ["#f3f6fb", "#1d4ed8", "#0f172a"],
     pills: ["SaaS B2B", "Kanban & Chu kỳ"]
@@ -206,10 +207,10 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/cafe.html",
     image: "/images/cafe-espresso.jpg",
     alt: "Ly espresso nóng tại không gian quán cà phê ấm cúng",
-    summary: "Nền tối espresso tương phản đồng rang ấm, tích hợp bảng thực đơn bar và biểu đồ mức độ rang.",
+    summary: "Khách chọn cà phê từ thực đơn và tính lượng nước pha theo số gam hạt.",
     layoutNote: "Chuyển tab thực đơn & tính lượng nước pha Pour-Over theo gam hạt",
     palette: ["#171412", "#d89b52", "#f4ede2"],
-    pills: ["Xưởng rang Dark", "Tính tỷ lệ pha"]
+    pills: ["Xưởng rang nền tối", "Tính tỷ lệ pha"]
   },
   {
     id: "store",
@@ -224,7 +225,7 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/store.html",
     image: "/images/food-preserves.jpg",
     alt: "Thực phẩm hữu cơ và nguyên liệu tươi trên nền sáng tối giản",
-    summary: "Xanh tán lá trên nền yến mạch mộc mạc, trình bày kệ thực phẩm theo mùa và nhật ký thu hoạch.",
+    summary: "Cửa hàng nông sản cho phép lọc sản phẩm và tự ghép hộp quà theo mùa.",
     layoutNote: "Lọc danh mục nông sản & ghép hộp quà theo mùa minh họa",
     palette: ["#f4f5ec", "#2f5229", "#525c4f"],
     pills: ["Kệ nông sản", "Giỏ quà minh họa"]
@@ -242,10 +243,10 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/wellness.html",
     image: "/images/spa-room.jpg",
     alt: "Phòng trị liệu thư giãn ngập ánh sáng tự nhiên",
-    summary: "Nhịp chữ thư thái trên nền vải lanh, dẫn dắt không gian trị liệu tĩnh lặng và bảng thông số âm học.",
+    summary: "Khách chọn vùng cơ thể cần thư giãn, tìm liệu trình và thử bài thở 4-7-8.",
     layoutNote: "Gợi ý liệu trình theo vùng căng thẳng & bộ đếm nhịp thở 4-7-8",
     palette: ["#f3efe7", "#3b5239", "#c7dfc3"],
-    pills: ["Trị liệu tĩnh tại", "Nhịp thở 4-7-8"]
+    pills: ["Thư giãn & Spa", "Nhịp thở 4-7-8"]
   },
   {
     id: "restaurant",
@@ -260,7 +261,7 @@ export const CONCEPTS: readonly ConceptItem[] = [
     href: "/demos/restaurant.html",
     image: "/images/restaurant-wine.jpg",
     alt: "Món khai vị theo mùa được phục vụ trong không gian nhà hàng ánh nến ấm",
-    summary: "Đỏ rượu vang đất nung và bố cục trang báo khổ rộng, tôn vinh thực đơn theo mùa và bếp mở.",
+    summary: "Thực đơn thay đổi theo mùa, kèm gợi ý đồ uống cho từng món.",
     layoutNote: "Chuyển thực đơn theo mùa & tùy chọn ghép đồ uống kèm món",
     palette: ["#faf3ec", "#9a3412", "#231916"],
     pills: ["Tạp chí ẩm thực", "Tasting Menu"]
@@ -320,11 +321,11 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     scope: "Giá khởi điểm · 1 trang",
     daysMin: 5,
     daysMax: 7,
-    desc: "Một trang tập trung kể chuyện rõ ràng và chuyển đổi khách hàng tiềm năng.",
+    desc: "Một trang gọn gàng giúp khách hiểu nhanh dịch vụ và liên hệ ngay.",
     features: [
       "Thiết kế theo nhận diện thương hiệu",
       "Giao diện responsive trên di động & desktop",
-      "Nút liên hệ trực tiếp Zalo / Hotline",
+      "Nút liên hệ trực tiếp Zalo, Hotline & Email",
       "SEO on-page & OpenGraph cơ bản",
       "1 vòng chỉnh sửa thiết kế chi tiết"
     ]
@@ -339,9 +340,9 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     daysMin: 10,
     daysMax: 14,
     featured: true,
-    desc: "Website đa trang chuẩn mực giúp khách hàng tin tưởng tay nghề ngay lần đầu truy cập.",
+    desc: "Website đa trang giúp khách hàng nắm rõ năng lực và liên hệ làm việc.",
     features: [
-      "Kiến trúc nội dung theo mục tiêu kinh doanh",
+      "Sắp xếp nội dung theo mục tiêu kinh doanh",
       "Thiết kế riêng & chuyển động mượt 60fps",
       "Trang dịch vụ, giới thiệu & liên hệ rõ ràng",
       "SEO on-page & tối ưu tốc độ tải ảnh",
@@ -357,10 +358,10 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     scope: "Giá khởi điểm · tối đa 30 sản phẩm",
     daysMin: 14,
     daysMax: 21,
-    desc: "Danh mục sản phẩm, giỏ hàng và trải nghiệm mua sắm tinh gọn cho thương hiệu đang tăng trưởng.",
+    desc: "Danh mục sản phẩm, giỏ hàng và luồng đặt hàng gọn gàng trên di động.",
     features: [
       "Thiết kế trang sản phẩm & bộ lọc danh mục",
-      "Giỏ hàng & luồng đặt hàng thuận tiện",
+      "Giỏ hàng & đặt hàng COD / liên hệ (chưa gồm cổng thanh toán)",
       "Tối ưu hiển thị sản phẩm trên di động",
       "Hướng dẫn tự quản lý & cập nhật nội dung",
       "2 vòng chỉnh sửa thiết kế chi tiết"
@@ -372,11 +373,11 @@ export const WIZARD_ADDONS: readonly AddonItem[] = [
   { id: "bilingual", name: "Song ngữ Việt / Anh", desc: "Chuyển ngôn ngữ mượt cho khách quốc tế", price: 2.0, days: 3 },
   { id: "seo-speed", name: "SEO & tốc độ nâng cao", desc: "Tối ưu Core Web Vitals & dữ liệu cấu trúc", price: 1.5, days: 2 },
   { id: "copywriting", name: "Biên tập nội dung & ảnh", desc: "Tổ chức lại thông điệp bán hàng mạch lạc", price: 1.5, days: 2 },
-  { id: "booking-pay", name: "Đặt lịch / Thanh toán", desc: "Kết nối lịch hẹn hoặc cổng thanh toán trực tuyến", price: 3.0, days: 4 },
+  { id: "booking-pay", name: "Đặt lịch / Thanh toán online", desc: "Kết nối lịch hẹn hoặc cổng thanh toán trực tuyến", price: 3.0, days: 4 },
   { id: "cms-blog", name: "Blog / Tự quản trị CMS", desc: "Tự đăng bài viết, tin tức & cập nhật sản phẩm", price: 2.0, days: 3 },
-  { id: "chat-crm", name: "Chat Zalo / CRM & Analytics", desc: "Gắn nút chat trực tiếp, đo lường chuyển đổi GA4", price: 1.0, days: 1 },
-  { id: "domain-mail", name: "Cấu hình Domain & Email DN", desc: "Trỏ tên miền, SSL và email theo tên miền riêng", price: 1.5, days: 1 },
-  { id: "care-12m", name: "Bảo trì & nâng cấp 12 tháng", desc: "Sao lưu định kỳ, cập nhật kỹ thuật ưu tiên 1-1", price: 2.5, days: 0 }
+  { id: "chat-crm", name: "Kết nối CRM & đo lường GA4", desc: "Gắn sự kiện chuyển đổi và chuyển dữ liệu khách về CRM", price: 1.0, days: 1 },
+  { id: "domain-mail", name: "Cấu hình Domain & Email DN", desc: "Công thiết lập kỹ thuật (chưa gồm phí thuê tên miền/email năm)", price: 1.5, days: 1 },
+  { id: "care-12m", name: "Bảo trì & nâng cấp 12 tháng", desc: "Sao lưu định kỳ, hỗ trợ kỹ thuật ưu tiên 1-1", price: 2.5, days: 0 }
 ];
 
 export const PROCESS_STEPS: readonly ProcessStep[] = [
@@ -399,19 +400,19 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     desc: "Thống nhất giải pháp kỹ thuật, mốc duyệt giao diện, tiến độ và chi phí.",
     heading: "Báo giá minh bạch & lộ trình từng mốc duyệt",
     deliverables: [
-      "Xác nhận chi phí trọn gói, không phát sinh ẩn",
+      "Xác nhận chi phí không phát sinh ẩn (tách riêng tên miền/hosting)",
       "Lịch trình rõ ngày duyệt giao diện & ngày bàn giao",
-      "Điều khoản rõ ràng về quyền sở hữu mã nguồn & tài khoản"
+      "Thanh toán 50% khi khởi tạo và 50% khi nghiệm thu bàn giao"
     ]
   },
   {
     number: "03",
-    phase: "Theo dự án",
+    phase: "Triển khai",
     title: "Thiết kế & phát triển",
-    desc: "Triển khai giao diện tương tác, lập trình sạch và cập nhật tiến độ liên tục.",
+    desc: "Dựng giao diện tương tác, lập trình sạch và cập nhật tiến độ liên tục.",
     heading: "Bản xem trước trực tuyến trên điện thoại & máy tính",
     deliverables: [
-      "Thiết kế giao diện riêng theo màu sắc & nhịp chữ thương hiệu",
+      "Thiết kế giao diện riêng theo màu sắc và kiểu chữ thương hiệu",
       "Lập trình mã nguồn sạch, tối ưu tốc độ tải & SEO on-page",
       "Gửi link kiểm thử trực tiếp để góp ý chỉnh sửa theo từng vòng"
     ]
@@ -420,12 +421,12 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     number: "04",
     phase: "Trước khi ra mắt",
     title: "Kiểm tra & bàn giao",
-    desc: "Kiểm thử đa thiết bị, cấu hình tên miền/HTTPS và bàn giao toàn quyền.",
+    desc: "Kiểm thử đa thiết bị, kết nối tên miền/HTTPS và bàn giao toàn quyền.",
     heading: "Kiểm thử đa thiết bị & bàn giao toàn quyền vận hành",
     deliverables: [
       "Kiểm tra hiển thị trên iOS, Android, tablet và desktop",
-      "Cấu hình tên miền, HTTPS và tối ưu ảnh trước khi mở chính thức",
-      "Bàn giao mã nguồn, tài khoản quản trị và hướng dẫn sử dụng"
+      "Hỗ trợ kết nối tên miền, HTTPS và tối ưu ảnh trước khi mở chính thức",
+      "Bàn giao mã nguồn, quyền quản trị và hướng dẫn sử dụng"
     ]
   }
 ];
@@ -449,11 +450,16 @@ export const FAQS: readonly FaqItem[] = [
   {
     num: "04",
     question: "Tôi chưa có sẵn nội dung hoặc hình ảnh thì sao?",
-    answer: "Studio hỗ trợ lên khung nội dung chi tiết cần chuẩn bị. Nếu cần viết bài chuyên sâu, chụp ảnh sản phẩm hoặc mua ảnh bản quyền sẽ được báo giá tách bạch rõ ràng."
+    answer: "Studio hỗ trợ lên khung nội dung chi tiết cần chuẩn bị. Nếu cần viết bài chuyên sâu, chụp ảnh sản phẩm hoặc mua ảnh bản quyền sẽ được báo giá riêng rõ ràng."
   },
   {
     num: "05",
+    question: "Tiến độ thanh toán và hỗ trợ sau bàn giao thế nào?",
+    answer: "Thanh toán chia 2 đợt: 50% khi bắt đầu dự án và 50% sau khi nghiệm thu. Studio hỗ trợ sửa lỗi kỹ thuật qua Zalo và Email trong 30 ngày sau bàn giao; có thể chọn thêm gói bảo trì 12 tháng nếu cần theo dõi dài hạn."
+  },
+  {
+    num: "06",
     question: "Có hỗ trợ nâng cấp hoặc tích hợp đặt lịch, thanh toán không?",
-    answer: "Có. Mọi website đều được viết mã nguồn sạch, cấu trúc mô-đun dễ mở rộng thêm song ngữ, đặt lịch hẹn, thanh toán hoặc cổng quản trị khi doanh nghiệp phát triển."
+    answer: "Có. Website được viết mã nguồn sạch, dễ mở rộng thêm song ngữ, đặt lịch hẹn, thanh toán online hoặc trang quản trị khi doanh nghiệp phát triển."
   }
 ];

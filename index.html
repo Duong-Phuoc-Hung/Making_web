@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf8">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <title>Mở Web Studio — Thiết kế website chuẩn quốc tế cho doanh nghiệp</title>
-  <meta name="description" content="Mở Web Studio — Thiết kế và phát triển website chuẩn quốc tế cho doanh nghiệp Việt: landing page từ 5,9 triệu, website doanh nghiệp từ 9,9 triệu, website bán hàng từ 18,9 triệu. Báo giá minh bạch, bàn giao 100% mã nguồn.">
+  <title>Mở Web Studio — Thiết kế website riêng cho doanh nghiệp</title>
+  <meta name="description" content="Mở Web Studio — Thiết kế và phát triển website riêng cho doanh nghiệp: landing page từ 5,9 triệu, website doanh nghiệp từ 9,9 triệu, website bán hàng từ 18,9 triệu. Chưa gồm tên miền/hosting, bàn giao 100% mã nguồn.">
   <link rel="canonical" href="https://mo-web-studio-five.vercel.app/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,16 +16,18 @@
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="Mở Web Studio">
   <meta property="og:url" content="https://mo-web-studio-five.vercel.app/">
-  <meta property="og:title" content="Mở Web Studio — Thiết kế website chuẩn quốc tế cho doanh nghiệp">
-  <meta property="og:description" content="09 mẫu giao diện thực tế đa ngành, báo giá trọn gói minh bạch từ 5,9 triệu, tối ưu tốc độ &amp; bảo mật, bàn giao 100% mã nguồn.">
+  <meta property="og:title" content="Mở Web Studio — Thiết kế website riêng cho doanh nghiệp">
+  <meta property="og:description" content="9 website mẫu tương tác minh họa đa ngành, báo giá từ 5,9 triệu, tối ưu tốc độ &amp; header CSP, bàn giao 100% mã nguồn.">
   <meta property="og:image" content="https://mo-web-studio-five.vercel.app/images/resort-villa.jpg">
-  <meta property="og:image:alt" content="Mở Web Studio — Bộ sưu tập giao diện website chuẩn quốc tế">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Mở Web Studio — Bộ sưu tập 9 website mẫu tương tác đa ngành">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mở Web Studio — Thiết kế website chuẩn quốc tế cho doanh nghiệp">
-  <meta name="twitter:description" content="09 mẫu giao diện thực tế đa ngành, báo giá trọn gói minh bạch từ 5,9 triệu và bàn giao 100% mã nguồn.">
+  <meta name="twitter:title" content="Mở Web Studio — Thiết kế website riêng cho doanh nghiệp">
+  <meta name="twitter:description" content="9 website mẫu tương tác minh họa đa ngành, báo giá từ 5,9 triệu và bàn giao 100% mã nguồn.">
   <meta name="twitter:image" content="https://mo-web-studio-five.vercel.app/images/resort-villa.jpg">
+  <meta name="twitter:image:alt" content="Mở Web Studio — Bộ sưu tập 9 website mẫu tương tác đa ngành">
 
   <!-- Preload Critical Self-Hosted Vietnamese Fonts & Responsive Hero LCP Image -->
   <link rel="preload" href="/fonts/newsreader-500-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,28 +70,56 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Landing page chuyển đổi"
+                "name": "Landing page"
               },
-              "price": "5900000",
-              "priceCurrency": "VND"
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 5900000,
+                "priceCurrency": "VND"
+              }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Website doanh nghiệp đa trang"
+                "name": "Website doanh nghiệp"
               },
-              "price": "9900000",
-              "priceCurrency": "VND"
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 9900000,
+                "priceCurrency": "VND"
+              }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Website bán hàng & cửa hàng trực tuyến"
+                "name": "Website bán hàng"
               },
-              "price": "18900000",
-              "priceCurrency": "VND"
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 18900000,
+                "priceCurrency": "VND"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Website dịch vụ & đặt lịch"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Web app theo yêu cầu"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 40000000,
+                "priceCurrency": "VND"
+              }
             }
           ]
         }
@@ -112,15 +142,7 @@
             "name": "Thời gian làm website mất bao lâu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Thông thường từ 5–7 ngày cho Landing page và 10–21 ngày cho Website doanh nghiệp hoặc bán hàng, tùy độ phức tạp tính năng và tốc độ duyệt nội dung."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Tôi có được giữ toàn bộ mã nguồn website không?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Có. Quyền sở hữu 100% mã nguồn, tài khoản quản trị và tài liệu bàn giao được ghi rõ trước khi triển khai."
+              "text": "Thông thường từ 5–7 ngày cho Landing page và 10–21 ngày cho Website doanh nghiệp / bán hàng, tùy độ phức tạp tính năng và tốc độ duyệt nội dung. Mốc bàn giao cụ thể được chốt trước khi bắt đầu."
             }
           },
           {
@@ -128,7 +150,39 @@
             "name": "Giá đã gồm tên miền và hosting chưa?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Chưa. Tên miền, hosting và phí dịch vụ bên thứ ba được tách riêng để doanh nghiệp đứng tên chủ sở hữu trực tiếp."
+              "text": "Chưa. Tên miền, hosting và phí dịch vụ bên thứ ba được tách riêng để doanh nghiệp đứng tên chủ sở hữu trực tiếp và chủ động chọn nhà cung cấp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tôi có được giữ toàn bộ mã nguồn website không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Quyền sở hữu mã nguồn, tài khoản quản trị và tài liệu bàn giao được ghi rõ trong hợp đồng trước khi triển khai."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tôi chưa có sẵn nội dung hoặc hình ảnh thì sao?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Studio hỗ trợ lên khung nội dung chi tiết cần chuẩn bị. Nếu cần viết bài chuyên sâu, chụp ảnh sản phẩm hoặc mua ảnh bản quyền sẽ được báo giá riêng rõ ràng."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tiến độ thanh toán và hỗ trợ sau bàn giao thế nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Thanh toán chia 2 đợt: 50% khi bắt đầu dự án và 50% sau khi nghiệm thu. Studio hỗ trợ sửa lỗi kỹ thuật qua Zalo và Email trong 30 ngày sau bàn giao; có thể chọn thêm gói bảo trì 12 tháng nếu cần theo dõi dài hạn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Có hỗ trợ nâng cấp hoặc tích hợp đặt lịch, thanh toán không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Website được viết mã nguồn sạch, dễ mở rộng thêm song ngữ, đặt lịch hẹn, thanh toán online hoặc trang quản trị khi doanh nghiệp phát triển."
             }
           }
         ]
@@ -141,9 +195,9 @@
   <div id="root"></div>
   <noscript>
     <div style="max-width:680px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;">
-      <h1>Mở Web Studio — Thiết kế website chuẩn quốc tế</h1>
-      <p>Thiết kế Landing page (từ 5,9 triệu), Website doanh nghiệp (từ 9,9 triệu), Website bán hàng (từ 18,9 triệu) và hệ thống web theo yêu cầu (từ 40 triệu). Bàn giao 100% mã nguồn.</p>
-      <p>Liên hệ trực tiếp qua Zalo hoặc Hotline: <a href="tel:0818756569">0818 756 569</a> · <a href="https://zalo.me/0818756569">zalo.me/0818756569</a></p>
+      <h1>Mở Web Studio — Thiết kế website riêng cho doanh nghiệp</h1>
+      <p>Thiết kế Landing page (từ 5,9 triệu), Website doanh nghiệp (từ 9,9 triệu), Website bán hàng (từ 18,9 triệu), Website dịch vụ &amp; đặt lịch và Web app theo yêu cầu (từ 40 triệu). Chưa gồm tên miền/hosting; bàn giao 100% mã nguồn.</p>
+      <p>Liên hệ trực tiếp: <a href="tel:0818756569">0818 756 569</a> · <a href="https://zalo.me/0818756569">zalo.me/0818756569</a> · Thứ 2 – Thứ 7 · 8:30 – 20:00 · <a href="/privacy.html">Thông tin dữ liệu</a></p>
     </div>
   </noscript>
   <script type="module" src="/src/main.tsx"></script>

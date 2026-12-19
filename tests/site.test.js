@@ -5,6 +5,7 @@ const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const { pathToFileURL } = require("node:url");
 
 const projectRoot = path.resolve(__dirname, "..");
 const publicRoot = path.join(projectRoot, "public");
@@ -52,6 +53,7 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
   const heroTsx = readFile(srcRoot, "components/Hero.tsx");
   const studioTsx = readFile(srcRoot, "components/LiveConceptStudio.tsx");
   const wizardTsx = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
+  const navbarTsx = readFile(srcRoot, "components/Navbar.tsx");
 
   const combined = [appTsx, dataTs, heroTsx, studioTsx, wizardTsx].join("\n");
 
@@ -61,6 +63,24 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
   for (const id of ["mau-thiet-ke", "dich-vu", "bang-gia", "tro-ly-du-an", "quy-trinh", "cau-hoi", "brief"]) {
     assert.match(combined, new RegExp(`id="${id}"`), `missing section #${id}`);
   }
+
+  const pageOrder = [
+    appTsx.indexOf("<LiveConceptStudio"),
+    appTsx.indexOf('<section className="section band-alabaster" id="dich-vu"'),
+    appTsx.indexOf('<section className="section band-alabaster" id="quy-trinh"'),
+    appTsx.indexOf("<ProjectBriefWizard"),
+    appTsx.indexOf('<section className="section band-white" id="cau-hoi"'),
+    appTsx.indexOf('<section className="section band-obsidian contact-section" id="brief"')
+  ];
+  assert.ok(pageOrder.every((position) => position >= 0), "all ordered homepage sections must be present");
+  assert.deepEqual(pageOrder, [...pageOrder].sort((left, right) => left - right), "homepage sections must follow the buyer journey");
+
+  const navItems = navbarTsx.match(/const NAV_ITEMS = \[([\s\S]*?)\] as const;/)?.[1];
+  assert.ok(navItems, "Navbar.tsx should define NAV_ITEMS");
+  const navOrder = ["#mau-thiet-ke", "#dich-vu", "#quy-trinh", "#tro-ly-du-an", "#cau-hoi"]
+    .map((href) => navItems.indexOf(`href: "${href}"`));
+  assert.ok(navOrder.every((position) => position >= 0), "all buyer-journey links must be present");
+  assert.deepEqual(navOrder, [...navOrder].sort((left, right) => left - right), "navigation must follow homepage section order");
 
   for (const price of ["5,9", "9,9", "18,9", "40 triệu"]) {
     assert.ok(combined.includes(price), `missing displayed price ${price}`);
@@ -90,6 +110,274 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
     const bytes = fs.readFileSync(fullImg);
     assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${imgPath} must be a valid JPEG`);
   }
+});
+
+test("hero cycles all nine concepts without requiring playback controls", () => {
+  const heroTsx = readFile(srcRoot, "components/Hero.tsx");
+  const imageLoader = readFile(srcRoot, "utils/concept-image-loader.mjs");
+  const dataTs = readFile(srcRoot, "data/studioData.ts");
+  const concepts = dataTs.match(/export const CONCEPTS:\s*readonly ConceptItem\[\]\s*=\s*\[([\s\S]*?)\];/)?.[1];
+
+  assert.ok(concepts, "studioData.ts should declare the full concept catalog");
+  assert.equal([...concepts.matchAll(/\bid:\s*"[^"]+"/g)].length, 9, "the showcase must cycle through all nine site concepts");
+  assert.match(heroTsx, /const SHOWCASE_SLIDES\s*=\s*\[\.\.\.CONCEPTS\][\s\S]*?\.map\(/, "showcase slides must derive from the complete concept catalog");
+  assert.match(heroTsx, /window\.setTimeout\(/, "showcase should advance automatically when playback is enabled");
+  assert.match(heroTsx, /findNextAvailableIndex\(/, "failed image loads should be skipped or reported rather than silently stopping rotation");
+  assert.match(imageLoader, /signal\.addEventListener\("abort"/, "replaced or unmounted image requests must release listeners and stop loading");
+  assert.match(imageLoader, /setTimeout\(\(\) => finish\(false, true\), timeoutMs\)/, "stalled image requests must finish before blocking carousel recovery indefinitely");
+  assert.match(heroTsx, /onError=\{\(event\) => recoverFromDisplayedImageError/, "a failed visible image should trigger bounded fallback recovery");
+  assert.match(heroTsx, /preloadJpegConceptImage\(currentDisplayed, controller\.signal\)/, "visible WebP errors must retry the current concept as JPEG before skipping it");
+  assert.match(heroTsx, /currentImageSource\.webpSrcSet &&/, "WebP source should render only when the verified source descriptor supplies WebP");
+  assert.match(heroTsx, /srcSet=\{currentImageSource\.jpegSrcSet\}/, "the selected JPEG fallback descriptor must be passed to the actual image element");
+  assert.match(heroTsx, /key=\{`\$\{current\.id\}-\$\{currentImageFormat\}`\}/, "switching formats must remount the picture with the verified source");
+  const selectionHandler = heroTsx.slice(heroTsx.indexOf("const selectSlide ="), heroTsx.indexOf("const getFocusedRadioIndex ="));
+  assert.ok(selectionHandler.indexOf("shouldPreserveRecoveryOnSelect") < selectionHandler.indexOf("activeRequestRef.current?.abort()"), "reselecting the failed current sample must preserve its in-flight recovery");
+  const recoveryHandler = heroTsx.slice(heroTsx.indexOf("const recoverFromDisplayedImageError ="), heroTsx.indexOf("const handleShowcaseFocus ="));
+  assert.match(heroTsx, /shouldCancelImageRecovery\(controller\.signal\)/, "image recovery cancellation should depend on explicit abort, not tab visibility");
+  assert.doesNotMatch(recoveryHandler, /document\.visibilityState/, "backgrounding the page must not be treated as exhaustion of image alternatives");
+  assert.doesNotMatch(heroTsx, /theater-play-toggle|setUserPaused|Tạm dừng|Tự chạy|handlePlaybackToggle/);
+  assert.match(heroTsx, /const SLIDE_INTERVAL_MS = 6_500;/);
+  assert.match(selectionHandler, /restartRotation\(\);/, "manual selection must reset the dwell time, including reselecting the current sample");
+  const autoplayEffect = heroTsx.slice(heroTsx.indexOf("if (!isPageVisible"), heroTsx.indexOf("const selectSlide ="));
+  assert.match(autoplayEffect, /keyboardFocus \|\| selectedSlideIdx !== displayedSlideIdx/, "do not overwrite keyboard navigation or pending manual image requests");
+  assert.match(autoplayEffect, /canStartAutoAdvance[\s\S]*?activeRequestRef\.current\?\.abort\(\)/, "autoplay must not replace active image recovery");
+  assert.match(autoplayEffect, /SLIDE_INTERVAL_MS[\s\S]*?clearTimeout\(timer\)[\s\S]*?rotationEpoch/);
+  assert.match(recoveryHandler, /restartRotation\(\)/, "same-slide recovery must restart rotation");
+  assert.match(heroTsx, /onBlurCapture=\{\(\) => setKeyboardFocus\(false\)\}/);
+  assert.match(heroTsx, /reconcileSelectionAfterRecovery/, "image recovery must reconcile the displayed, selected, and focused radio state");
+  assert.match(heroTsx, /getGridArrowTarget\(index, SHOWCASE_SLIDES\.length, 3, event\.key\)/, "mobile arrow navigation should follow the fixed three-column visual grid");
+  assert.match(heroTsx, /aria-orientation=\{isMobileGrid \? "horizontal" : "vertical"\}/, "radio orientation should match the responsive chooser layout");
+  assert.match(heroTsx, /role="radiogroup"/, "showcase selections should use a named radio group");
+  assert.match(heroTsx, /role="radio"\s+aria-checked=\{active\}/, "showcase options should announce their current selection");
+  assert.match(heroTsx, /prefersReducedMotion/, "visual transitions should respect the reduced-motion preference");
+  assert.match(heroTsx, /transition=\{\{ duration: prefersReducedMotion \? 0 : 0\.45/, "automatic slide changes should avoid animated transitions for reduced-motion users by default");
+  assert.match(heroTsx, /initial=\{prefersReducedMotion \? false : \{ opacity: 0, y: 24 \}\}/, "hero entry motion must be disabled for reduced-motion users");
+  assert.match(heroTsx, /findNextAvailableIndex\([\s\S]*?preloadConceptImage\(SHOWCASE_SLIDES\[candidateIndex\], requestController\.signal\)/, "automatic slide changes must wait for a decoded image and skip failures");
+  assert.match(heroTsx, /setSelectedSlideIdx\(displayedSlideRef\.current\)/, "a manually selected slide that fails must roll its checked state back to the visible slide");
+  assert.match(heroTsx, /aria-live="polite"/, "manual loading and failure states should be announced politely");
+  assert.doesNotMatch(heroTsx, /onMouseEnter=\{\(\) => setPaused\(true\)\}/, "hover must not silently disable automatic playback");
+
+  const galleryTsx = readFile(srcRoot, "components/LiveConceptStudio.tsx");
+  assert.match(galleryTsx, /useReducedMotion/, "gallery animations should honor the system reduced-motion preference");
+  assert.match(galleryTsx, /initial=\{prefersReducedMotion \? false : \{ opacity: 1, y: 18 \}\}/, "scroll-reveal cards must stay visible and honor reduced motion if the observer is skipped");
+});
+
+test("contact uses one work email link instead of a duplicate Zalo address", () => {
+  const app = readFile(srcRoot, "App.tsx");
+  const contact = app.slice(app.indexOf('id="brief"'), app.indexOf("</main>"));
+  assert.match(readFile(srcRoot, "data/studioData.ts"), /email: "[^"\s@]+@[^"\s@]+\.[a-z]+"/);
+  assert.match(contact, /href=\{`mailto:\$\{STUDIO_CONTACT\.email\}`\}>\s*\{STUDIO_CONTACT\.email\}/);
+  assert.doesNotMatch(contact, /Zalo tư vấn|zalo\.me\//);
+  assert.match(contact, /href=\{STUDIO_CONTACT\.zaloUrl\}/);
+  assert.match(contact, /href=\{`tel:\$\{STUDIO_CONTACT\.phoneRaw\}`\}/);
+});
+
+test("showcase image recovery skips unavailable samples, wraps once, and stops when no alternative loads", async () => {
+  const helperUrl = pathToFileURL(path.join(srcRoot, "utils/find-next-available.mjs")).href;
+  const { findNextAvailableIndex } = await import(helperUrl);
+  const recoveryAttempts = [];
+  const recoveredIndex = await findNextAvailableIndex(3, 5, async (index) => {
+    recoveryAttempts.push(index);
+    return index === 0;
+  });
+  assert.equal(recoveredIndex, 0, "recovery should wrap around and select the first loadable next slide");
+  assert.deepEqual(recoveryAttempts, [4, 0], "unavailable WebP+JPEG candidates should be skipped without repeating them");
+
+  const failedAttempts = [];
+  const failedIndex = await findNextAvailableIndex(1, 4, async (index) => {
+    failedAttempts.push(index);
+    return false;
+  });
+  assert.equal(failedIndex, null, "all failed alternatives should return a visible stop condition");
+  assert.deepEqual(failedAttempts, [2, 3, 0], "every alternative should be attempted at most once");
+  await assert.rejects(findNextAvailableIndex(-1, 4, async () => true), RangeError);
+  await assert.rejects(findNextAvailableIndex(0, 0, async () => true), RangeError);
+
+  let cancelled = false;
+  const cancelledAttempts = [];
+  const cancelledResult = await findNextAvailableIndex(0, 4, async (index) => {
+    cancelledAttempts.push(index);
+    cancelled = true;
+    return false;
+  }, () => cancelled);
+  assert.equal(cancelledResult, null, "a cancelled recovery search should stop");
+  assert.deepEqual(cancelledAttempts, [1], "cancellation should prevent starting another image request");
+});
+
+test("image loader falls back, times out stalled requests, and cleans up on abort", async () => {
+  const loaderUrl = pathToFileURL(path.join(srcRoot, "utils/concept-image-loader.mjs")).href;
+  const { getConceptImageSource, loadImageCandidate, preloadConceptImage } = await import(loaderUrl);
+  const verifiedJpeg = getConceptImageSource({ id: "sample", image: "/images/sample.jpg" }, "jpeg");
+  assert.deepEqual(verifiedJpeg, {
+    webpSrcSet: undefined,
+    jpegSrc: "/images/sample.jpg",
+    jpegSrcSet: undefined,
+    sizes: undefined
+  }, "a verified JPEG concept must render its JPEG file and must not retain a failing WebP source");
+  const verifiedResortJpeg = getConceptImageSource({ id: "resort", image: "/images/resort-villa.jpg" }, "jpeg");
+  assert.match(verifiedResortJpeg.jpegSrcSet, /resort-villa-sm\.jpg/);
+  assert.equal(verifiedResortJpeg.webpSrcSet, undefined);
+
+  class FakeImage {
+    constructor() {
+      this.complete = false;
+      this.naturalWidth = 0;
+      this.src = "";
+      this.srcset = "";
+      this.sizes = "";
+      this.listeners = new Map();
+    }
+
+    addEventListener(type, listener) {
+      const listeners = this.listeners.get(type) ?? new Set();
+      listeners.add(listener);
+      this.listeners.set(type, listeners);
+    }
+
+    removeEventListener(type, listener) {
+      this.listeners.get(type)?.delete(listener);
+    }
+
+    removeAttribute(attribute) {
+      if (attribute === "src") this.src = "";
+      if (attribute === "srcset") this.srcset = "";
+      if (attribute === "sizes") this.sizes = "";
+    }
+
+    decode() {
+      return Promise.resolve();
+    }
+
+    emit(type) {
+      for (const listener of [...(this.listeners.get(type) ?? [])]) listener(new Event(type));
+    }
+
+    listenerCount() {
+      return [...this.listeners.values()].reduce((total, listeners) => total + listeners.size, 0);
+    }
+  }
+
+  const successfulImage = new FakeImage();
+  const successPromise = loadImageCandidate(
+    { src: "/images/ready.webp" },
+    new AbortController().signal,
+    100,
+    () => successfulImage
+  );
+  successfulImage.naturalWidth = 80;
+  successfulImage.emit("load");
+  assert.equal(await successPromise, true, "a loaded and decoded image should be accepted");
+  assert.equal(successfulImage.listenerCount(), 0, "successful loads should remove every event listener");
+
+  const stalledImage = new FakeImage();
+  const stalledResult = await loadImageCandidate(
+    { src: "/images/stalled.webp" },
+    new AbortController().signal,
+    15,
+    () => stalledImage
+  );
+  assert.equal(stalledResult, false, "a request that never emits load/error must time out");
+  assert.equal(stalledImage.src, "", "timed-out requests should release their image source");
+  assert.equal(stalledImage.listenerCount(), 0, "timed-out requests should remove every event listener");
+
+  const abortController = new AbortController();
+  const abortedImage = new FakeImage();
+  const abortedPromise = loadImageCandidate(
+    { src: "/images/aborted.webp" },
+    abortController.signal,
+    5_000,
+    () => abortedImage
+  );
+  abortController.abort();
+  assert.equal(await abortedPromise, false, "an aborted image request should settle without waiting for its timeout");
+  assert.equal(abortedImage.src, "", "aborted requests should release their image source");
+  assert.equal(abortedImage.listenerCount(), 0, "aborted requests should remove every event listener");
+
+  const webpImage = new FakeImage();
+  const jpegImage = new FakeImage();
+  webpImage.naturalWidth = 300;
+  webpImage.decode = () => Promise.reject(new Error("Corrupt WebP"));
+  const images = [webpImage, jpegImage];
+  const fallbackPromise = preloadConceptImage(
+    { id: "sample", image: "/images/sample.jpg" },
+    new AbortController().signal,
+    100,
+    () => images.shift()
+  );
+  webpImage.emit("load");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(jpegImage.src, "/images/sample.jpg", "a rejected WebP decode should start its JPEG fallback even when naturalWidth is nonzero");
+  jpegImage.naturalWidth = 120;
+  jpegImage.emit("load");
+  assert.equal(await fallbackPromise, "jpeg", "the JPEG fallback format must be reported so the component can actually render it");
+});
+
+test("mobile grid arrows stay within visual rows and recovery restores radio selection and focus", async () => {
+  const stateUrl = pathToFileURL(path.join(srcRoot, "utils/carousel-state.mjs")).href;
+  const { canStartAutoAdvance, getGridArrowTarget, reconcileSelectionAfterRecovery, shouldCancelImageRecovery, shouldPreserveRecoveryOnSelect } = await import(stateUrl);
+
+  assert.equal(getGridArrowTarget(4, 9, 3, "ArrowLeft"), 3);
+  assert.equal(getGridArrowTarget(4, 9, 3, "ArrowRight"), 5);
+  assert.equal(getGridArrowTarget(4, 9, 3, "ArrowUp"), 1);
+  assert.equal(getGridArrowTarget(4, 9, 3, "ArrowDown"), 7);
+  assert.equal(getGridArrowTarget(2, 9, 3, "ArrowRight"), null, "right from the last column should not jump to the next row");
+  assert.equal(getGridArrowTarget(3, 9, 3, "ArrowLeft"), null, "left from the first column should stay in its row");
+  assert.equal(getGridArrowTarget(0, 9, 3, "ArrowUp"), null);
+  assert.equal(getGridArrowTarget(6, 9, 3, "ArrowDown"), null);
+
+  const pendingManualChoice = reconcileSelectionAfterRecovery({
+    displayedIndex: 0,
+    selectedIndex: 4,
+    focusedIndex: 4,
+    recoveredIndex: null,
+    itemCount: 9
+  });
+  assert.deepEqual(pendingManualChoice, { displayedIndex: 0, selectedIndex: 0, focusedIndex: 0 });
+
+  const successfulRecovery = reconcileSelectionAfterRecovery({
+    displayedIndex: 0,
+    selectedIndex: 4,
+    focusedIndex: 4,
+    recoveredIndex: 6,
+    itemCount: 9
+  });
+  assert.deepEqual(successfulRecovery, { displayedIndex: 6, selectedIndex: 6, focusedIndex: 6 });
+
+  const focusOutsideChooser = reconcileSelectionAfterRecovery({
+    displayedIndex: 0,
+    selectedIndex: 4,
+    focusedIndex: null,
+    recoveredIndex: null,
+    itemCount: 9
+  });
+  assert.deepEqual(focusOutsideChooser, { displayedIndex: 0, selectedIndex: 0, focusedIndex: null });
+  assert.equal(shouldPreserveRecoveryOnSelect(0, 0, "resort", "resort"), true, "clicking the failed visible option should not abort recovery");
+  let recoveringSlideId = "resort";
+  assert.equal(canStartAutoAdvance(recoveringSlideId), false, "autoplay must defer while the current sample is recovering");
+  assert.equal(shouldPreserveRecoveryOnSelect(0, 0, "resort", recoveringSlideId), true, "reselecting the visible item during recovery must keep the request alive");
+  recoveringSlideId = null;
+  assert.equal(canStartAutoAdvance(recoveringSlideId), true, "autoplay may resume after recovery clears its marker");
+  assert.equal(shouldPreserveRecoveryOnSelect(0, 0, "resort", recoveringSlideId), false, "a cleared marker must not strand reselect handling");
+  assert.equal(shouldPreserveRecoveryOnSelect(1, 0, "interior", "resort"), false, "choosing a different sample should replace recovery with the new selection");
+
+  const helperUrl = pathToFileURL(path.join(srcRoot, "utils/find-next-available.mjs")).href;
+  const { findNextAvailableIndex } = await import(helperUrl);
+  const recoveryController = new AbortController();
+  let isPageVisible = true;
+  let resolveImage;
+  const hiddenRecovery = findNextAvailableIndex(
+    0,
+    2,
+    () => new Promise((resolve) => { resolveImage = resolve; }),
+    () => recoveryController.signal.aborted
+  );
+  isPageVisible = false;
+  assert.equal(shouldCancelImageRecovery(recoveryController.signal), false, "a hidden page should not cancel an in-flight recovery");
+  resolveImage(true);
+  assert.equal(await hiddenRecovery, 1, "a visibility change should not cancel a recovery still waiting for an image");
+  assert.equal(isPageVisible, false, "the recovery test should complete while the page is hidden");
+  recoveryController.abort();
+  assert.equal(shouldCancelImageRecovery(recoveryController.signal), true, "explicit cancellation should still stop image recovery");
 });
 
 test("self-hosted Vietnamese woff2 fonts exist, load native weights cleanly, and avoid typography regressions in studio.css", () => {
@@ -267,7 +555,25 @@ test("privacy page describes the current no-form, static-site behavior", () => {
   assert.match(privacy, /trang tĩnh/);
   assert.match(privacy, /Không có biểu mẫu/);
   assert.match(privacy, /Nhật ký máy chủ/);
-  assert.doesNotMatch(privacy, /Netlify Forms|form hiện chưa kết nối/i);
+  assert.doesNotMatch(privacy, /Netlify Forms|form hiện chưa kết nối|trước khi công bố chính thức|Khi kênh liên hệ cá nhân được cấu hình|không thay thế rà soát pháp lý/i);
+});
+
+test("contrast, warm palette tokens, rush-fee scope, and A11y regressions stay fixed", () => {
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+  const wizardTsx = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
+  const matrixTsx = readFile(srcRoot, "components/ComparisonMatrix.tsx");
+  const navbarTsx = readFile(srcRoot, "components/Navbar.tsx");
+
+  assert.doesNotMatch(studioCss, /#f4f7f4/i, "studio.css must not contain lingering greenish tint #f4f7f4");
+  const notePreviewRule = studioCss.match(/\.est-note-preview\s*\{[^}]*\}/s)?.[0] ?? "";
+  assert.match(notePreviewRule, /color:\s*var\(--accent\)/, ".est-note-preview on light surface must use --accent");
+  assert.doesNotMatch(notePreviewRule, /--dark-accent/, ".est-note-preview must not use low-contrast --dark-accent");
+
+  assert.match(wizardTsx, /rushEligibleAddonsCost/, "rush fee must exclude days === 0 maintenance retainers");
+  assert.match(wizardTsx, /htmlFor="est-extra-pages"/, "range slider must have an explicit associated label");
+  assert.match(matrixTsx, /<caption className="sr-only">/, "comparison table must provide a screen-reader caption");
+  assert.doesNotMatch(matrixTsx, /role="tablist"/, "filter buttons should not use incomplete ARIA tablist pattern");
+  assert.match(navbarTsx, /aria-controls="mobile-drawer"/, "mobile menu toggle must reference drawer id");
 });
 
 test("Vercel and Netlify publish dist/, retain security headers, and allow same-origin previews only", () => {
@@ -356,7 +662,7 @@ test("named generic divs use ARIA roles that permit accessible names", () => {
     "components/Navbar.tsx",
     "components/ProjectBriefWizard.tsx"
   ];
-  const roleWithName = /\brole\s*=\s*"(?:dialog|group|region|tablist)"/;
+  const roleWithName = /\brole\s*=\s*"(?:dialog|group|region|tablist|radiogroup)"/;
 
   for (const fileName of componentFiles) {
     const source = readFile(srcRoot, fileName);

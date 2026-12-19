@@ -45,16 +45,17 @@ type SpeedTierId = "standard" | "rush";
 
 const EXTRA_PAGE_PRICE = 0.8;
 const MAX_EXTRA_PAGES = 15;
+const CUSTOM_INDUSTRY_LABEL = WIZARD_INDUSTRIES[WIZARD_INDUSTRIES.length - 1];
 
 const MOTION_TIERS: readonly { id: MotionTierId; label: string; sub: string; price: number; days: number }[] = [
-  { id: "basic", label: "Cơ bản", sub: "Theo gói", price: 0, days: 0 },
-  { id: "interactive", label: "Mượt 60fps", sub: "+1,5 tr", price: 1.5, days: 2 },
-  { id: "cinematic", label: "3D / Cao cấp", sub: "+3,5 tr", price: 3.5, days: 4 }
+  { id: "basic", label: "Theo gói", sub: "0 tr · sẵn có", price: 0, days: 0 },
+  { id: "interactive", label: "Cuộn nâng cao", sub: "+1,5 tr · +2 ngày", price: 1.5, days: 2 },
+  { id: "cinematic", label: "Chuyển cảnh riêng", sub: "+3,5 tr · +4 ngày", price: 3.5, days: 4 }
 ];
 
 const SPEED_TIERS: readonly { id: SpeedTierId; label: string; sub: string; multiplier: number; factor: number }[] = [
   { id: "standard", label: "Tiêu chuẩn", sub: "Tối ưu chi phí", multiplier: 1, factor: 1 },
-  { id: "rush", label: "Ưu tiên gấp", sub: "-30% ngày · +20%", multiplier: 1.2, factor: 0.7 }
+  { id: "rush", label: "Ưu tiên gấp", sub: "-30% ngày · +20% phần build", multiplier: 1.2, factor: 0.7 }
 ];
 
 function formatMillions(val: number): string {
@@ -117,15 +118,23 @@ export function ProjectBriefWizard({
   const activeSpeed = SPEED_TIERS.find((s) => s.id === speedId) ?? SPEED_TIERS[0];
   const activeAddons = WIZARD_ADDONS.filter((a) => addonIds.includes(a.id));
 
+  const isCustomIndustry = industry === CUSTOM_INDUSTRY_LABEL;
   const resolvedIndustry =
-    industry.includes("khác") && customIndustry.trim()
+    isCustomIndustry && customIndustry.trim()
       ? customIndustry.trim()
       : industry;
 
   const extraPagesCost = Number((extraPages * EXTRA_PAGE_PRICE).toFixed(1));
   const addonsCost = activeAddons.reduce((sum, a) => sum + a.price, 0);
+  // Apply the +20% rush surcharge strictly to build-time scope; exclude maintenance retainers (days === 0).
+  const rushEligibleAddonsCost = activeAddons
+    .filter((a) => a.days > 0)
+    .reduce((sum, a) => sum + a.price, 0);
+  const rushEligibleSubtotal = Number(
+    (activeTier.price + extraPagesCost + activeMotion.price + rushEligibleAddonsCost).toFixed(1)
+  );
   const subtotal = Number((activeTier.price + extraPagesCost + activeMotion.price + addonsCost).toFixed(1));
-  const rushFee = activeSpeed.id === "rush" ? Number((subtotal * 0.2).toFixed(1)) : 0;
+  const rushFee = activeSpeed.id === "rush" ? Number((rushEligibleSubtotal * 0.2).toFixed(1)) : 0;
   const totalMillions = Number((subtotal + rushFee).toFixed(1));
   const depositMillions = Number((totalMillions * 0.5).toFixed(1));
   const balanceMillions = Number((totalMillions - depositMillions).toFixed(1));
@@ -191,20 +200,21 @@ export function ProjectBriefWizard({
     const ok = await copySummary();
     setCopyStatus(
       ok
-        ? "Đã sao chép bảng dự trù — dán trực tiếp vào Zalo để trao đổi."
-        : "Trình duyệt chưa cấp quyền sao chép — nhấn Gửi qua liên hệ."
+        ? "Đã sao chép bảng dự trù — dán vào Zalo hoặc email để trao đổi."
+        : "Trình duyệt chưa cấp quyền sao chép — chọn Xem tại mục liên hệ."
     );
   };
 
-  const handleCopyAndOpenZalo = async () => {
-    const ok = await copySummary();
-    onApplyBrief(buildBriefText());
-    setCopyStatus(
-      ok
-        ? "Đã sao chép & mở Zalo — chỉ cần bấm Dán (Ctrl+V) để gửi."
-        : "Đã mở Zalo — bạn có thể lấy nội dung ở phần Liên hệ bên dưới."
-    );
-    window.open(STUDIO_CONTACT.zaloUrl, "_blank", "noopener,noreferrer");
+  const handleCopyAndOpenZalo = () => {
+    const summary = buildBriefText();
+    onApplyBrief(summary);
+    void copySummary().then((ok) => {
+      setCopyStatus(
+        ok
+          ? "Đã sao chép & mở Zalo — dán nội dung vừa sao chép vào tin nhắn."
+          : "Đã mở Zalo — bạn có thể lấy nội dung tóm tắt tại mục Liên hệ bên dưới."
+      );
+    });
   };
 
   return (
@@ -212,11 +222,11 @@ export function ProjectBriefWizard({
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="section-kicker">03 / Dự trù phạm vi &amp; Chi phí</p>
-            <h2 id="wizard-title">Tùy biến trọn bộ nhu cầu &amp; tính ngân sách tức thì.</h2>
+            <p className="section-kicker">04 / Dự trù phạm vi &amp; Chi phí</p>
+            <h2 id="wizard-title">Ước tính chi phí &amp; thời gian dự kiến.</h2>
           </div>
           <p className="section-intro">
-            Tự do chọn gói nền tảng, quy mô trang, mức hiệu ứng, tiến độ gấp, 8 tính năng mở rộng và ghi chú yêu cầu riêng — phiếu dự trù bên phải tự cập nhật từng hạng mục ngay lập tức.
+            Chọn gói, số trang, tiến độ và {WIZARD_ADDONS.length} tính năng mở rộng để xem chi phí và thời gian dự kiến (chưa gồm tên miền và hosting).
           </p>
         </div>
 
@@ -280,7 +290,7 @@ export function ProjectBriefWizard({
 
               <div className="est-inline-slider">
                 <div className="est-slider-head">
-                  <span>Thêm trang nội dung phụ (+0,8 tr / trang)</span>
+                  <label htmlFor="est-extra-pages">Thêm trang nội dung phụ (+0,8 tr / trang)</label>
                   <strong className={`est-slider-badge${extraPages > 0 ? " is-active" : ""}`}>
                     {extraPages === 0
                       ? "Theo gói chuẩn"
@@ -295,9 +305,10 @@ export function ProjectBriefWizard({
                     disabled={extraPages === 0}
                     onClick={() => setExtraPages((p) => Math.max(0, p - 1))}
                   >
-                    <Minus size={13} />
+                    <Minus size={13} aria-hidden="true" />
                   </button>
                   <input
+                    id="est-extra-pages"
                     type="range"
                     min={0}
                     max={MAX_EXTRA_PAGES}
@@ -306,7 +317,11 @@ export function ProjectBriefWizard({
                     onChange={(event) => setExtraPages(Number(event.target.value))}
                     className="est-range"
                     style={{ "--slider-pct": sliderPct } as CSSProperties}
-                    aria-label="Chọn số trang nội dung phụ"
+                    aria-valuetext={
+                      extraPages === 0
+                        ? "Theo gói chuẩn, không thêm trang phụ"
+                        : `${extraPages} trang phụ, cộng ${formatMillions(extraPagesCost)} triệu đồng`
+                    }
                   />
                   <button
                     type="button"
@@ -315,7 +330,7 @@ export function ProjectBriefWizard({
                     disabled={extraPages >= MAX_EXTRA_PAGES}
                     onClick={() => setExtraPages((p) => Math.min(MAX_EXTRA_PAGES, p + 1))}
                   >
-                    <Plus size={13} />
+                    <Plus size={13} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -372,7 +387,7 @@ export function ProjectBriefWizard({
                   </div>
                 </label>
 
-                {industry.includes("khác") && (
+                {isCustomIndustry && (
                   <label className="est-field est-field--full">
                     <span>Nhập tên ngành nghề của bạn</span>
                     <input
@@ -387,10 +402,10 @@ export function ProjectBriefWizard({
                 )}
 
                 <div className="est-field">
-                  <span className="est-field-label-icon">
-                    <Sparkles size={12} /> Mức độ hiệu ứng &amp; chuyển động
+                  <span id="est-motion-label" className="est-field-label-icon">
+                    <Sparkles size={12} aria-hidden="true" /> Mức độ hiệu ứng &amp; chuyển động
                   </span>
-                  <div className="est-seg-group" role="group" aria-label="Chọn mức độ hiệu ứng">
+                  <div className="est-seg-group" role="group" aria-labelledby="est-motion-label">
                     {MOTION_TIERS.map((m) => (
                       <button
                         key={m.id}
@@ -407,10 +422,10 @@ export function ProjectBriefWizard({
                 </div>
 
                 <div className="est-field">
-                  <span className="est-field-label-icon">
-                    <Zap size={12} /> Tốc độ bàn giao
+                  <span id="est-speed-label" className="est-field-label-icon">
+                    <Zap size={12} aria-hidden="true" /> Tốc độ bàn giao
                   </span>
-                  <div className="est-seg-group est-seg-group--2" role="group" aria-label="Chọn tốc độ bàn giao">
+                  <div className="est-seg-group est-seg-group--2" role="group" aria-labelledby="est-speed-label">
                     {SPEED_TIERS.map((s) => (
                       <button
                         key={s.id}
@@ -455,7 +470,8 @@ export function ProjectBriefWizard({
                       </span>
                       <span className="addon-chip-copy">
                         <strong>{addon.name}</strong>
-                        <span>+{formatMillions(addon.price)} tr{addon.days > 0 ? ` · +${addon.days} ngày` : ""}</span>
+                        <span className="addon-chip-desc">{addon.desc}</span>
+                        <span>+{formatMillions(addon.price)} tr{addon.days > 0 ? ` · +${addon.days} ngày` : " · không tính phí gấp"}</span>
                       </span>
                       <span className="addon-chip-check" aria-hidden="true">
                         {active ? <Check size={12} strokeWidth={2.8} /> : <Plus size={12} />}
@@ -466,7 +482,7 @@ export function ProjectBriefWizard({
               </div>
 
               <label className="est-custom-note-wrap">
-                <span>Yêu cầu riêng thêm (nếu có — sẽ tự gộp vào bản sao chép gửi Zalo)</span>
+                <span>Yêu cầu riêng thêm (nếu có — tự gộp vào bản sao chép gửi Zalo hoặc email)</span>
                 <input
                   type="text"
                   value={customNote}
@@ -479,17 +495,17 @@ export function ProjectBriefWizard({
             </div>
           </div>
 
-          {/* Right Sticky Obsidian Spec Sheet */}
-          <aside className="est-quote-card" aria-live="polite">
+          {/* Right Sticky Spec Sheet */}
+          <aside className="est-quote-card">
             <div className="est-quote-top">
               <div className="est-quote-bar">
-                <span>PHIẾU DỰ TRÙ TRỌN GÓI</span>
+                <span>PHIẾU DỰ TRÙ CHI PHÍ</span>
                 <span className="est-days-pill">
-                  <Clock size={12} /> {minDays}–{maxDays} ngày
+                  <Clock size={12} aria-hidden="true" /> {minDays}–{maxDays} ngày
                 </span>
               </div>
 
-              <div className="est-price-display">
+              <div className="est-price-display" aria-live="polite" aria-atomic="true">
                 <m.strong
                   key={totalMillions}
                   initial={{ opacity: 0.4, y: 4 }}
@@ -499,6 +515,7 @@ export function ProjectBriefWizard({
                   {formatMillions(totalMillions)}
                 </m.strong>
                 <span>triệu đồng</span>
+                <span className="sr-only">, dự kiến {minDays} đến {maxDays} ngày</span>
               </div>
 
               <div className="est-payment-split">
@@ -554,23 +571,29 @@ export function ProjectBriefWizard({
             </div>
 
             <div className="est-quote-actions">
-              <button type="button" className="btn btn-accent" onClick={handleCopyAndOpenZalo}>
-                <MessageCircle size={15} /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} />
-              </button>
+              <a
+                className="btn btn-accent"
+                href={STUDIO_CONTACT.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleCopyAndOpenZalo}
+              >
+                <MessageCircle size={15} aria-hidden="true" /> Sao chép &amp; mở Zalo <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
               <div className="est-secondary-row">
                 <a
                   className="est-sub-btn"
                   href="#brief"
                   onClick={() => onApplyBrief(buildBriefText())}
                 >
-                  <ArrowDown size={13} /> Gửi qua liên hệ
+                  <ArrowDown size={13} aria-hidden="true" /> Xem tại mục liên hệ
                 </a>
                 <button type="button" className="est-sub-btn" onClick={handleCopyBrief}>
-                  <Copy size={13} /> Sao chép báo giá
+                  <Copy size={13} aria-hidden="true" /> Sao chép dự trù
                 </button>
               </div>
               <p className="est-trust-note">
-                <ShieldCheck size={13} /> Không chi phí ẩn · Bàn giao 100% mã nguồn
+                <ShieldCheck size={13} aria-hidden="true" /> Chưa gồm tên miền &amp; hosting
               </p>
               {copyStatus && (
                 <p className="summary-status" role="status" aria-live="polite">
