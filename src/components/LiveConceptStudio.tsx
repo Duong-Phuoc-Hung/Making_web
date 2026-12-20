@@ -61,6 +61,7 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
   const [loadedKey, setLoadedKey] = useState<string>("");
   const sectionRef = useRef<HTMLElement | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lastTriggerIdRef = useRef<string | null>(null);
   const applySeqRef = useRef<number>(0);
@@ -110,20 +111,24 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [previewConceptId]);
 
+  useEffect(() => {
+    if (!previewConceptId || openNonce === 0) return;
+    const rafId = window.requestAnimationFrame(() => {
+      if (!previewRef.current) return;
+      const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      const top = previewRef.current.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: Math.max(0, top), behavior });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [previewConceptId, openNonce]);
+
   const openPreview = (id: string) => {
     lastTriggerIdRef.current = id;
     setPreviewConceptId(id);
     setOpenNonce((n) => n + 1);
     setLoadedKey("");
-    window.requestAnimationFrame(() => {
-      if (previewRef.current) {
-        const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth";
-        const top = previewRef.current.getBoundingClientRect().top + window.scrollY - 88;
-        window.scrollTo({ top: Math.max(0, top), behavior });
-      }
-    });
   };
 
   const closePreview = () => {
@@ -195,33 +200,39 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
             })}
           </div>
 
-          <p className="gallery-result-count" aria-live="polite">
-            Hiển thị {filtered.length} / {CONCEPTS.length} mẫu
-          </p>
+          <div className="gallery-toolbar-right">
+            <p className="gallery-result-count" aria-live="polite">
+              Hiển thị {filtered.length} / {CONCEPTS.length} mẫu
+            </p>
 
-          <div className="gallery-search-wrap">
-            <Search size={15} className="gallery-search-icon" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPreviewConceptId(null);
-              }}
-              placeholder="Tìm theo tên hoặc ngành"
-              className="gallery-search-input"
-              aria-label="Tìm kiếm mẫu giao diện theo từ khóa"
-            />
-            {query && (
-              <button
-                type="button"
-                className="gallery-search-clear"
-                aria-label="Xóa từ khóa tìm kiếm"
-                onClick={() => setQuery("")}
-              >
-                <X size={13} />
-              </button>
-            )}
+            <div className="gallery-search-wrap">
+              <Search size={15} className="gallery-search-icon" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setPreviewConceptId(null);
+                }}
+                placeholder="Tìm theo tên hoặc ngành"
+                className="gallery-search-input"
+                aria-label="Tìm kiếm mẫu giao diện theo từ khóa"
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="gallery-search-clear"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  onClick={() => {
+                    setQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                >
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 

@@ -180,7 +180,15 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
 
       <p className="comparison-scroll-hint">Vuốt ngang bảng trên màn hình nhỏ để xem đủ 3 gói.</p>
 
-      <div className="comparison-scroll" onMouseLeave={() => setHoveredCol(null)}>
+      <div
+        className="comparison-scroll"
+        onMouseLeave={() => setHoveredCol(null)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHoveredCol(null);
+          }
+        }}
+      >
         <table className="comparison-table">
           <caption className="sr-only">So sánh chi tiết hạng mục giữa ba gói thiết kế website</caption>
           <thead>
@@ -200,6 +208,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                       type="button"
                       className="cmp-col-trigger"
                       onClick={() => onSelectPlanId(col.id)}
+                      onFocus={() => setHoveredCol(col.id)}
                       aria-pressed={isSelected}
                     >
                       {col.recommended && <span className="cmp-rec-badge">Khuyên dùng</span>}
@@ -252,6 +261,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                       href="#tro-ly-du-an"
                       className={`cmp-pick-link${isSpotlight ? " cmp-pick-link--primary" : ""}`}
                       onClick={() => onSelectPlanId(col.id)}
+                      onFocus={() => setHoveredCol(col.id)}
                     >
                       Chọn để dự trù <ArrowRight size={13} aria-hidden="true" />
                     </a>

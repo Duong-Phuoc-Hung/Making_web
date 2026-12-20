@@ -72,8 +72,15 @@
     for (const btn of selectButtons) {
       const id = btn.getAttribute("data-jar-id");
       const isSelected = id ? selectedJars.has(id) : false;
+      const isFull = !isSelected && selectedJars.size >= MAX_BOX_ITEMS;
       btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-      btn.textContent = isSelected ? "Đã chọn · Bỏ khỏi hộp mẫu" : "Chọn vào hộp mẫu";
+      if (isFull) {
+        btn.setAttribute("aria-disabled", "true");
+        btn.textContent = "Hộp mẫu đã đủ 4 hũ";
+      } else {
+        btn.removeAttribute("aria-disabled");
+        btn.textContent = isSelected ? "Đã chọn · Bỏ khỏi hộp mẫu" : "Chọn vào hộp mẫu";
+      }
     }
   };
 

@@ -145,8 +145,16 @@
       }
     });
 
+    function handleVisibilityChange() {
+      if (document.hidden && isRunning) pausePacer();
+    }
+
     resetBtn.addEventListener("click", resetPacer);
-    window.addEventListener("pagehide", clearTimer);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", function () {
+      clearTimer();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    });
 
     renderIdleState();
   }

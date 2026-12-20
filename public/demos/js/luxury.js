@@ -121,6 +121,7 @@
     for (const tab of tabButtons) {
       const isSelected = tab.getAttribute("data-plate-id") === activePlateId;
       tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
     }
 
     for (const btn of modeButtons) {
@@ -134,7 +135,7 @@
     }
   };
 
-  for (const tab of tabButtons) {
+  tabButtons.forEach((tab, index) => {
     tab.addEventListener("click", () => {
       const nextId = tab.getAttribute("data-plate-id");
       if (nextId && PLATES[nextId]) {
@@ -142,7 +143,29 @@
         renderPlate();
       }
     });
-  }
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIndex = (index + 1) % tabButtons.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabButtons.length - 1;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      const nextTab = tabButtons[nextIndex];
+      const nextId = nextTab.getAttribute("data-plate-id");
+      if (nextId && PLATES[nextId]) {
+        activePlateId = nextId;
+        renderPlate();
+      }
+      nextTab.focus();
+    });
+  });
 
   for (const btn of modeButtons) {
     btn.addEventListener("click", () => {

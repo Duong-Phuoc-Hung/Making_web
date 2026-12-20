@@ -1022,8 +1022,22 @@ button {
   }
 
   .song-hero-content {
-    padding-top: 112px;
+    padding-top: 124px;
     padding-bottom: 36px;
+  }
+
+  .song-nav {
+    gap: 10px;
+  }
+
+  .song-brand strong {
+    font-size: 19px;
+  }
+
+  .song-btn--ghost {
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 }
 

@@ -1,14 +1,16 @@
 # Mở Web Studio
 
-> Studio thiết kế và lập trình website may đo cho doanh nghiệp Việt Nam — báo giá trọn gói minh bạch, không chi phí ẩn, bàn giao 100% mã nguồn và tài khoản quản trị.
+> Studio thiết kế và lập trình website riêng cho doanh nghiệp Việt Nam — chi phí thiết kế/lập trình rõ ràng (chưa gồm tên miền và hosting), bàn giao 100% mã nguồn và hỗ trợ 30 ngày sau bàn giao.
 
 ## Dịch vụ & Bảng giá
 
-- **Landing page**: Từ 5,9 triệu đồng (5–7 ngày làm việc, 1 trang tập trung kể chuyện và chuyển đổi, responsive di động/desktop, liên hệ trực tiếp Zalo/Hotline, SEO on-page & OpenGraph cơ bản).
-- **Website doanh nghiệp**: Từ 9,9 triệu đồng (10–14 ngày làm việc, tối đa 6 trang, kiến trúc nội dung theo mục tiêu kinh doanh, thiết kế riêng & chuyển động mượt 60fps, SEO on-page & tối ưu tốc độ tải ảnh).
-- **Website bán hàng**: Từ 18,9 triệu đồng (14–21 ngày làm việc, tối đa 30 sản phẩm, trang sản phẩm, bộ lọc danh mục, giỏ hàng & luồng đặt hàng tối ưu di động).
-- **Website dịch vụ & đặt lịch**: Báo giá theo yêu cầu (12–18 ngày làm việc, trình bày bảng liệu trình, hạng phòng và luồng nhận lịch hẹn rõ ràng).
-- **Web app theo yêu cầu**: Từ 40 triệu đồng (báo giá theo phạm vi kỹ thuật — cổng khách hàng, dashboard quản trị hoặc công cụ vận hành nội bộ chuyên biệt).
+- **Landing page**: Từ 5,9 triệu đồng (5–7 ngày làm việc, 1 trang gọn gàng, responsive di động/desktop, nút liên hệ trực tiếp Zalo/Hotline/Email, SEO on-page & OpenGraph cơ bản, 1 vòng chỉnh sửa).
+- **Website doanh nghiệp**: Từ 9,9 triệu đồng (10–14 ngày làm việc, tối đa 6 trang, sắp xếp nội dung theo mục tiêu kinh doanh, thiết kế riêng & chuyển động mượt 60fps, SEO on-page & tối ưu tốc độ tải ảnh, 2 vòng chỉnh sửa).
+- **Website bán hàng**: Từ 18,9 triệu đồng (14–21 ngày làm việc, tối đa 30 sản phẩm, bộ lọc danh mục, giỏ hàng & đặt hàng COD / liên hệ tối ưu di động; chưa gồm cổng thanh toán online).
+- **Website dịch vụ & đặt lịch**: Báo giá theo yêu cầu (12–18 ngày làm việc, bảng liệu trình, hạng phòng và luồng nhận lịch hẹn rõ ràng).
+- **Web app theo yêu cầu**: Từ 40 triệu đồng (báo giá theo phạm vi kỹ thuật — cổng khách hàng, dashboard quản trị hoặc công cụ vận hành nội bộ).
+
+Thanh toán chia 2 đợt: 50% khi bắt đầu dự án và 50% sau khi nghiệm thu. Hỗ trợ kỹ thuật qua Zalo & Email trong 30 ngày sau bàn giao (tùy chọn gói bảo trì 12 tháng: +2,5 triệu).
 
 ## 09 Mẫu giao diện thực tế (Live Concepts)
 
@@ -30,3 +32,4 @@ Mỗi trang mẫu là concept website độc lập về màu sắc, bộ chữ, 
 - [Thông tin quyền riêng tư (Trang tĩnh, không biểu mẫu, không lưu dữ liệu)](https://mo-web-studio-five.vercel.app/privacy.html)
 - Hotline / Zalo tư vấn trực tiếp: `0818 756 569` · https://zalo.me/0818756569
 - Giờ làm việc: Thứ 2 – Thứ 7, 8:30 – 20:00 (GMT+7)
+- Sitemap: https://mo-web-studio-five.vercel.app/sitemap.xml

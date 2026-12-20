@@ -574,6 +574,21 @@ test("contrast, warm palette tokens, rush-fee scope, and A11y regressions stay f
   assert.match(matrixTsx, /<caption className="sr-only">/, "comparison table must provide a screen-reader caption");
   assert.doesNotMatch(matrixTsx, /role="tablist"/, "filter buttons should not use incomplete ARIA tablist pattern");
   assert.match(navbarTsx, /aria-controls="mobile-drawer"/, "mobile menu toggle must reference drawer id");
+  assert.match(studioCss, /\.est-mobile-bar\s*\{/, "mobile wizard must expose a compact sticky quote summary bar");
+  assert.match(studioCss, /\.comparison-table tbody th,\s*\.comparison-table tfoot th\s*\{\s*position:\s*sticky;/s, "comparison table must keep row labels sticky on narrow screens");
+
+  const wellnessCss = readFile(publicRoot, "demos/css/wellness.css");
+  assert.match(wellnessCss, /\[data-phase="inhale"\][\s\S]*?transition-duration:\s*4s/, "breathing orb inhale phase must animate for 4s");
+  assert.match(wellnessCss, /\[data-phase="exhale"\][\s\S]*?transition-duration:\s*8s/, "breathing orb exhale phase must animate for 8s");
+
+  for (const demoFile of ["interior.html", "resort.html", "wellness.html", "cafe.html", "restaurant.html", "luxury.html", "store.html", "saas.html", "studio-dark.html"]) {
+    const html = readFile(publicRoot, `demos/${demoFile}`);
+    const backLinks = html.match(/<a\b[^>]*href="\.\.\/index\.html(?:#[^"]*)?"[^>]*>/g) || [];
+    assert.ok(backLinks.length > 0, `${demoFile} should include at least one link back to index.html`);
+    for (const link of backLinks) {
+      assert.match(link, /target="_top"/, `${demoFile} back-link must escape preview iframe with target="_top": ${link}`);
+    }
+  }
 });
 
 test("Vercel and Netlify publish dist/, retain security headers, and allow same-origin previews only", () => {
@@ -625,6 +640,10 @@ test("technical SEO, OpenGraph, JSON-LD, sitemap.xml, robots.txt and webmanifest
   assert.ok(types.includes("ProfessionalService"));
   assert.ok(types.includes("WebSite"));
   assert.ok(types.includes("FAQPage"));
+  assert.ok(types.includes("ItemList"));
+  assert.match(rootHtml, /property="og:image:width" content="1200"/);
+  assert.match(rootHtml, /property="og:image:height" content="800"/);
+  assert.match(rootHtml, /rel="alternate" hreflang="vi"/);
   assert.doesNotMatch(ldMatch[1], /AggregateRating/i, "must not fabricate fake AggregateRating schema");
 
   const robots = readFile(publicRoot, "robots.txt");

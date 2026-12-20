@@ -479,6 +479,16 @@ export function Hero() {
                 <p>{current.summary}</p>
               </m.div>
             </a>
+            {!prefersReducedMotion && isPageVisible && !keyboardFocus && selectedSlideIdx === displayedSlideIdx && (
+              <m.div
+                key={`progress-${current.id}-${rotationEpoch}`}
+                className="theater-progress-bar"
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: SLIDE_INTERVAL_MS / 1000, ease: "linear" }}
+              />
+            )}
           </div>
 
           <div className="theater-rail" role="group" aria-label="Dự án tiêu biểu">

@@ -109,6 +109,10 @@
           nextIndex = (index + 1) % tabs.length;
         } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
           nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
         } else {
           return;
         }

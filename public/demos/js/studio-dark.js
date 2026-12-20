@@ -146,7 +146,7 @@
     }
 
     slider.addEventListener("input", () => {
-      renderMetrics(false);
+      renderMetrics(true);
     });
 
     slider.addEventListener("change", () => {

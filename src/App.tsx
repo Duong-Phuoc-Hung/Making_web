@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -33,6 +33,7 @@ import {
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function App() {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedPlanId, setSelectedPlanId] = useState<string>("business");
   const [hoveredPlanId, setHoveredPlanId] = useState<string | null>(null);
   const [appliedBrief, setAppliedBrief] = useState<string>("");
@@ -41,6 +42,24 @@ export function App() {
   const [phoneCopyStatus, setPhoneCopyStatus] = useState<string>("");
   const [emailCopyStatus, setEmailCopyStatus] = useState<string>("");
   const [briefCopyStatus, setBriefCopyStatus] = useState<string>("");
+
+  useEffect(() => {
+    if (!phoneCopyStatus) return undefined;
+    const timer = window.setTimeout(() => setPhoneCopyStatus(""), 3500);
+    return () => window.clearTimeout(timer);
+  }, [phoneCopyStatus]);
+
+  useEffect(() => {
+    if (!emailCopyStatus) return undefined;
+    const timer = window.setTimeout(() => setEmailCopyStatus(""), 3500);
+    return () => window.clearTimeout(timer);
+  }, [emailCopyStatus]);
+
+  useEffect(() => {
+    if (!briefCopyStatus) return undefined;
+    const timer = window.setTimeout(() => setBriefCopyStatus(""), 3500);
+    return () => window.clearTimeout(timer);
+  }, [briefCopyStatus]);
 
   const activePricingId = hoveredPlanId ?? selectedPlanId;
   const specializedServices = SERVICES.slice(3);
@@ -132,15 +151,19 @@ export function App() {
                 }
               }}
             >
-              {PRICING_TIERS.map((tier) => {
+              {PRICING_TIERS.map((tier, idx) => {
                 const isSpotlight = activePricingId === tier.id;
                 const isSelected = selectedPlanId === tier.id;
                 return (
-                  <article
+                  <m.article
                     key={tier.id}
                     className={`pricing-col${isSpotlight ? " is-featured" : ""}${isSelected ? " is-selected" : ""}`}
                     onMouseEnter={() => setHoveredPlanId(tier.id)}
                     onFocus={() => setHoveredPlanId(tier.id)}
+                    initial={prefersReducedMotion ? false : { opacity: 1, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.14 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : idx * 0.06, ease: EASE }}
                   >
                     <div className="pricing-top">
                       <span className="pricing-kicker">{tier.kicker}</span>
@@ -172,7 +195,7 @@ export function App() {
                     >
                       Chọn gói &amp; dự trù <ArrowRight size={14} aria-hidden="true" />
                     </a>
-                  </article>
+                  </m.article>
                 );
               })}
             </div>
@@ -220,10 +243,14 @@ export function App() {
             </div>
 
             <div className="process-ledger">
-              {PROCESS_STEPS.map((item) => (
-                <article
+              {PROCESS_STEPS.map((item, idx) => (
+                <m.article
                   key={item.number}
                   className="process-col"
+                  initial={prefersReducedMotion ? false : { opacity: 1, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.14 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.42, delay: prefersReducedMotion ? 0 : idx * 0.06, ease: EASE }}
                 >
                   <div className="process-col-head">
                     <span className="process-big-num">{item.number}</span>
@@ -239,7 +266,7 @@ export function App() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </m.article>
               ))}
             </div>
 
@@ -421,7 +448,13 @@ export function App() {
                 </div>
               </div>
 
-              <div className="contact-info-card">
+              <m.div
+                className="contact-info-card"
+                initial={prefersReducedMotion ? false : { opacity: 1, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.48, ease: EASE }}
+              >
                 <span className="contact-info-label">ĐIỆN THOẠI</span>
                 <div className="contact-phone-row">
                   <a className="contact-phone-display" href={`tel:${STUDIO_CONTACT.phoneRaw}`}>
@@ -456,7 +489,7 @@ export function App() {
                   </div>
                 </dl>
                 {emailCopyStatus && <p className="contact-status" role="status">{emailCopyStatus}</p>}
-              </div>
+              </m.div>
             </div>
           </div>
         </section>

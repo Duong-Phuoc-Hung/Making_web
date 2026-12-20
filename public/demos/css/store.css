@@ -362,6 +362,11 @@ a, button {
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
+.filter-btn:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .filter-btn[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
@@ -384,8 +389,8 @@ a, button {
 
 .shop-feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .shop-product {
@@ -412,32 +417,8 @@ a, button {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-}
-
-.product-label-plate {
-  aspect-ratio: 4 / 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px 18px;
-  background: var(--deep);
-  color: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-
-.product-label-plate span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-on-dark);
-  margin-bottom: 4px;
-}
-
-.product-label-plate strong {
-  font-family: var(--font-display);
-  font-size: 18px;
 }
 
 .shop-product-copy {
@@ -486,6 +467,15 @@ a, button {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease;
+}
+
+.jar-select-btn:hover:not([aria-pressed="true"]):not([aria-disabled="true"]) {
+  background: var(--paper);
+}
+
+.jar-select-btn[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
 }
 
 .jar-select-btn[aria-pressed="true"] {

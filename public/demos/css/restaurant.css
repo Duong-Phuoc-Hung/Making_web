@@ -249,10 +249,12 @@ a, button {
   display: grid;
   grid-template-columns: 1fr 0.72fr;
   gap: 16px;
-  align-items: end;
+  align-items: stretch;
 }
 
 .rest-plate {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   background: var(--surface);
   padding: 10px;
@@ -261,18 +263,20 @@ a, button {
 .rest-plate picture {
   display: block;
   width: 100%;
+  flex: 1;
 }
 
 .rest-plate img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
 .rest-plate--secondary img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
+  min-height: 220px;
 }
 
 .rest-plate figcaption {
@@ -370,6 +374,11 @@ a, button {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.menu-switch-btn:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .menu-switch-btn[aria-pressed="true"] {

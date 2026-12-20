@@ -461,8 +461,8 @@ a, button, input {
 .brew-metrics {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .brew-metric {
@@ -491,7 +491,7 @@ a, button, input {
 #brew-water-value,
 #brew-bloom-value,
 #brew-time-value {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .legal-note {
@@ -550,6 +550,9 @@ a, button, input {
 }
 
 .story-visual {
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -561,7 +564,6 @@ a, button, input {
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
-  max-height: 520px;
   object-fit: cover;
 }
 
@@ -726,14 +728,16 @@ a, button, input {
   }
 
   .cafe-menu-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
     gap: 6px;
   }
 
   .cafe-tab {
-    padding: 8px 6px;
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 10px;
     font-size: 12px;
     text-align: center;
     line-height: 1.25;

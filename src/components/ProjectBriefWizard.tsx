@@ -102,6 +102,12 @@ export function ProjectBriefWizard({
   const lastAppliedNonceRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!copyStatus) return undefined;
+    const timer = window.setTimeout(() => setCopyStatus(""), 3500);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
+  useEffect(() => {
     if (!appliedConceptPreset) return;
     if (lastAppliedNonceRef.current === appliedConceptPreset.nonce) return;
     lastAppliedNonceRef.current = appliedConceptPreset.nonce;
@@ -496,7 +502,7 @@ export function ProjectBriefWizard({
           </div>
 
           {/* Right Sticky Spec Sheet */}
-          <aside className="est-quote-card">
+          <aside className="est-quote-card" id="phieu-du-tru">
             <div className="est-quote-top">
               <div className="est-quote-bar">
                 <span>PHIẾU DỰ TRÙ CHI PHÍ</span>
@@ -602,6 +608,17 @@ export function ProjectBriefWizard({
               )}
             </div>
           </aside>
+        </div>
+
+        {/* Compact sticky mobile quote summary bar (hidden on desktop) */}
+        <div className="est-mobile-bar" role="region" aria-label="Tóm tắt chi phí dự kiến">
+          <div className="est-mobile-bar-meta">
+            <strong>{formatMillions(totalMillions)} tr</strong>
+            <span>{minDays}–{maxDays} ngày</span>
+          </div>
+          <a href="#phieu-du-tru" className="btn btn-accent btn-sm">
+            Xem phiếu dự trù <ArrowDown size={13} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

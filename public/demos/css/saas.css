@@ -422,7 +422,7 @@ main {
   gap: 10px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-sm);
   background: var(--paper);
 }
@@ -462,7 +462,6 @@ main {
 
 .saas-ui-task:hover {
   border-color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .saas-ui-task[hidden] {
@@ -486,7 +485,7 @@ main {
 
 .saas-ui-dept {
   padding: 2px 8px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
   color: var(--muted);
@@ -708,6 +707,7 @@ main {
 }
 
 .bento-media-img {
+  aspect-ratio: 3 / 2;
   min-height: 215px;
   height: 100%;
   overflow: hidden;
@@ -1124,6 +1124,10 @@ main {
     padding-block: 12px;
   }
 
+  html {
+    scroll-padding-top: 124px;
+  }
+
   .sample-links {
     order: 3;
     width: 100%;
@@ -1158,14 +1162,15 @@ main {
 
   .kf-billing-switch {
     display: inline-flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     max-width: 100%;
+    gap: 4px;
   }
 
   .kf-billing-btn {
     white-space: nowrap;
-    padding: 8px 11px;
-    font-size: 12.5px;
+    padding: 8px 10px;
+    font-size: 12px;
   }
 }
 
