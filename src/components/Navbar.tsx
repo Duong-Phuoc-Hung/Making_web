@@ -76,7 +76,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 861px)");
+    const mediaQuery = window.matchMedia("(min-width: 1081px)");
     const closeOnDesktop = (event: MediaQueryListEvent | MediaQueryList) => {
       if (event.matches) {
         document.body.classList.remove("menu-open");

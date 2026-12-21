@@ -147,6 +147,8 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
   const activeCol: PlanCol =
     hoveredCol ??
     (selectedPlanId === "landing" || selectedPlanId === "commerce" ? selectedPlanId : "business");
+  const mobileSelectedCol: PlanCol =
+    selectedPlanId === "landing" || selectedPlanId === "commerce" ? selectedPlanId : "business";
 
   return (
     <div className="comparison-wrap" role="region" aria-label="Bảng đối chiếu chi tiết các hạng mục giữa 3 gói">
@@ -178,6 +180,27 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
         </div>
       </div>
 
+      <div className="matrix-mobile-plan-picker" role="group" aria-label="Chọn gói hiển thị trong bảng so sánh">
+        {COLUMNS.map((col) => {
+          const isSelected = mobileSelectedCol === col.id;
+          return (
+            <button
+              key={col.id}
+              type="button"
+              className={`matrix-mobile-plan-option${isSelected ? " is-selected" : ""}`}
+              aria-pressed={isSelected}
+              onClick={() => {
+                setHoveredCol(null);
+                onSelectPlanId(col.id);
+              }}
+            >
+              <span>{col.name}</span>
+              <small>{col.price}</small>
+            </button>
+          );
+        })}
+      </div>
+
       <p className="comparison-scroll-hint">Vuốt ngang bảng trên màn hình nhỏ để xem đủ 3 gói.</p>
 
       <div
@@ -201,7 +224,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   <th
                     key={col.id}
                     scope="col"
-                    className={isSpotlight ? "is-col-featured" : undefined}
+                    className={`${isSpotlight ? "is-col-featured " : ""}cmp-mobile-plan-column${mobileSelectedCol === col.id ? " is-mobile-selected" : ""}`}
                     onMouseEnter={() => setHoveredCol(col.id)}
                   >
                     <button
@@ -232,7 +255,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                   return (
                     <td
                       key={col.id}
-                      className={isSpotlight ? "is-col-featured" : undefined}
+                      className={`${isSpotlight ? "is-col-featured " : ""}cmp-mobile-plan-column${mobileSelectedCol === col.id ? " is-mobile-selected" : ""}`}
                       onMouseEnter={() => setHoveredCol(col.id)}
                     >
                       {renderVal(row[col.id], isSpotlight)}
@@ -254,7 +277,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
                 return (
                   <td
                     key={col.id}
-                    className={isSpotlight ? "is-col-featured" : undefined}
+                    className={`${isSpotlight ? "is-col-featured " : ""}cmp-mobile-plan-column${mobileSelectedCol === col.id ? " is-mobile-selected" : ""}`}
                     onMouseEnter={() => setHoveredCol(col.id)}
                   >
                     <a

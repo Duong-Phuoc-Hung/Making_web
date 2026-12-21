@@ -122,7 +122,7 @@ export function App() {
 
       <Navbar />
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {/* 00 — Editorial Masthead + Full-Width Obsidian Showcase Theater */}
         <Hero />
 

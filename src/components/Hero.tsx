@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { findNextAvailableIndex } from "../utils/find-next-available.mjs";
 import { getConceptImageSource, preloadConceptImage, preloadJpegConceptImage } from "../utils/concept-image-loader.mjs";
 import { canStartAutoAdvance, getGridArrowTarget, reconcileSelectionAfterRecovery, shouldCancelImageRecovery, shouldPreserveRecoveryOnSelect } from "../utils/carousel-state.mjs";
@@ -42,6 +42,11 @@ export function Hero() {
       : false
   );
   const [playbackStatus, setPlaybackStatus] = useState("");
+  const [isPaused, setIsPaused] = useState<boolean>(() =>
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
   const [rotationEpoch, setRotationEpoch] = useState(0);
   const [imageFormatBySlide, setImageFormatBySlide] = useState<Partial<Record<string, ImageFormat>>>({});
   const displayedSlideRef = useRef(0);
@@ -52,6 +57,11 @@ export function Hero() {
   const currentImageSource = getConceptImageSource(current, currentImageFormat);
   // A new dwell period starts after a manual choice, including reselecting the current slide.
   const restartRotation = (): void => setRotationEpoch((previous) => previous + 1);
+  const togglePlayback = (): void => {
+    if (isPaused) restartRotation();
+    setIsPaused(!isPaused);
+    setPlaybackStatus("");
+  };
   const rememberImageFormat = useCallback((slideId: string, format: ImageFormat): void => {
     setImageFormatBySlide((previous) => previous[slideId] === format
       ? previous
@@ -68,6 +78,10 @@ export function Hero() {
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) setIsPaused(true);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return undefined;
@@ -91,7 +105,7 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!isPageVisible || keyboardFocus || selectedSlideIdx !== displayedSlideIdx || SHOWCASE_SLIDES.length < 2) return undefined;
+    if (isPaused || !isPageVisible || keyboardFocus || selectedSlideIdx !== displayedSlideIdx || SHOWCASE_SLIDES.length < 2) return undefined;
     let cancelled = false;
     let controller: AbortController | null = null;
     let deadlineTimer: number | undefined;
@@ -159,7 +173,7 @@ export function Hero() {
         activeRequestRef.current = null;
       }
     };
-  }, [displayedSlideIdx, selectedSlideIdx, keyboardFocus, isPageVisible, rotationEpoch, rememberImageFormat]);
+  }, [displayedSlideIdx, selectedSlideIdx, keyboardFocus, isPageVisible, isPaused, rotationEpoch, rememberImageFormat]);
 
   const selectSlide = (index: number): void => {
     const slide = SHOWCASE_SLIDES[index];
@@ -479,7 +493,7 @@ export function Hero() {
                 <p>{current.summary}</p>
               </m.div>
             </a>
-            {!prefersReducedMotion && isPageVisible && !keyboardFocus && selectedSlideIdx === displayedSlideIdx && (
+            {!prefersReducedMotion && !isPaused && isPageVisible && !keyboardFocus && selectedSlideIdx === displayedSlideIdx && (
               <m.div
                 key={`progress-${current.id}-${rotationEpoch}`}
                 className="theater-progress-bar"
@@ -494,7 +508,19 @@ export function Hero() {
           <div className="theater-rail" role="group" aria-label="Dự án tiêu biểu">
             <div className="theater-rail-head">
               <span>Dự án tiêu biểu</span>
-              <span aria-hidden="true">{current.index} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}</span>
+              <div className="theater-rail-actions">
+                <button
+                  type="button"
+                  className="theater-play-toggle"
+                  aria-label={isPaused ? "Bật tự động chuyển mẫu" : "Tạm dừng tự động chuyển mẫu"}
+                  aria-pressed={isPaused}
+                  onClick={togglePlayback}
+                >
+                  {isPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+                  <span>{isPaused ? "Tự chạy" : "Tạm dừng"}</span>
+                </button>
+                <span aria-hidden="true">{current.index} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}</span>
+              </div>
             </div>
             <div className="theater-rail-list" role="radiogroup" aria-label="Chọn một trong chín mẫu website" aria-orientation={isMobileGrid ? "horizontal" : "vertical"}>
               {SHOWCASE_SLIDES.map((item, idx) => {
@@ -543,8 +569,8 @@ export function Hero() {
             <dd>100% trọn vẹn</dd>
           </div>
           <div>
-            <dt>Chi phí phát sinh</dt>
-            <dd>0 đồng phát sinh</dd>
+            <dt>Báo giá thiết kế</dt>
+            <dd>Không phí ẩn</dd>
           </div>
         </dl>
       </div>

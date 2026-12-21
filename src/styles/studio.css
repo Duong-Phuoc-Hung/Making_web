@@ -1001,6 +1001,42 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
+.theater-rail-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theater-play-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theater-play-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theater-play-toggle:focus-visible,
+.theater-stage:focus-visible,
+.theater-rail-item:focus-visible {
+  outline-offset: -3px;
+}
+
 .theater-rail-list {
   display: grid;
   grid-auto-rows: 1fr;
@@ -1757,7 +1793,7 @@ h3 {
   background: transparent;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .comparison-head-bar {
@@ -1849,6 +1885,10 @@ h3 {
 
 .comparison-scroll {
   overflow-x: auto;
+}
+
+.matrix-mobile-plan-picker {
+  display: none;
 }
 
 .comparison-table {
@@ -3437,6 +3477,16 @@ h3 {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1080px) {
+  .nav-desktop,
+  .header-phone,
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
   .hero-masthead,
   .hero-theater,
   .section-head,
@@ -3500,16 +3550,6 @@ h3 {
 }
 
 @media (max-width: 860px) {
-  .nav-desktop,
-  .header-phone,
-  .header-cta {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-  }
-
   .est-layout {
     grid-template-columns: 1fr;
   }
@@ -3583,6 +3623,141 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .matrix-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .matrix-tab {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    justify-content: center;
+    padding: 8px 6px;
+  }
+
+  .matrix-mobile-plan-picker {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px 0;
+    padding: 0 8px;
+  }
+
+  .matrix-mobile-plan-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 7px 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    background: var(--white);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .matrix-mobile-plan-option small {
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .matrix-mobile-plan-option.is-selected {
+    border-color: var(--accent);
+    background: var(--alabaster-deep);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .comparison-scroll-hint {
+    display: none;
+  }
+
+  .comparison-scroll {
+    overflow: visible;
+  }
+
+  .comparison-table {
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .comparison-table .cmp-mobile-plan-column:not(.is-mobile-selected) {
+    display: none;
+  }
+
+  .comparison-table thead th {
+    position: sticky;
+    top: 70px;
+    z-index: 4;
+    padding: 10px 8px;
+  }
+
+  .comparison-table thead th:first-child {
+    left: 0;
+    z-index: 5;
+    width: 56%;
+    min-width: 0;
+  }
+
+  .comparison-table .cmp-mobile-plan-column.is-mobile-selected {
+    width: 44%;
+  }
+
+  .comparison-table tbody th,
+  .comparison-table tfoot th {
+    position: static;
+    left: auto;
+    z-index: auto;
+    width: 56%;
+    min-width: 0;
+    padding: 12px 8px;
+  }
+
+  .comparison-table tbody td,
+  .comparison-table tfoot td {
+    padding: 12px 8px;
+  }
+
+  .cmp-row-title {
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cmp-row-detail {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .cmp-pick-link {
+    min-height: 44px;
+    justify-content: center;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .theater-rail-actions {
+    gap: 6px;
+  }
+
+  .theater-play-toggle {
+    min-height: 40px;
+    padding-inline: 7px;
+  }
+
   .container {
     width: min(100% - 28px, 1280px);
   }

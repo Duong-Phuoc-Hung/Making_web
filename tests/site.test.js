@@ -112,7 +112,7 @@ test("React + TypeScript app preserves direct contact, zero forms, and all requi
   }
 });
 
-test("hero cycles all nine concepts without requiring playback controls", () => {
+test("hero cycles all nine concepts with accessible playback controls", () => {
   const heroTsx = readFile(srcRoot, "components/Hero.tsx");
   const imageLoader = readFile(srcRoot, "utils/concept-image-loader.mjs");
   const dataTs = readFile(srcRoot, "data/studioData.ts");
@@ -122,6 +122,10 @@ test("hero cycles all nine concepts without requiring playback controls", () => 
   assert.equal([...concepts.matchAll(/\bid:\s*"[^"]+"/g)].length, 9, "the showcase must cycle through all nine site concepts");
   assert.match(heroTsx, /const SHOWCASE_SLIDES\s*=\s*\[\.\.\.CONCEPTS\][\s\S]*?\.map\(/, "showcase slides must derive from the complete concept catalog");
   assert.match(heroTsx, /window\.setTimeout\(/, "showcase should advance automatically when playback is enabled");
+  assert.match(heroTsx, /className="theater-play-toggle"/, "carousel playback must have a visible pause/resume control");
+  assert.match(heroTsx, /aria-pressed=\{isPaused\}/, "playback state must be announced to assistive technology");
+  assert.match(heroTsx, /if \(isPaused \|\| !isPageVisible/, "paused carousel must not schedule another automatic slide");
+  assert.match(heroTsx, /if \(prefersReducedMotion\) setIsPaused\(true\)/, "reduced-motion preference must pause automatic rotation");
   assert.match(heroTsx, /findNextAvailableIndex\(/, "failed image loads should be skipped or reported rather than silently stopping rotation");
   assert.match(imageLoader, /signal\.addEventListener\("abort"/, "replaced or unmounted image requests must release listeners and stop loading");
   assert.match(imageLoader, /setTimeout\(\(\) => finish\(false, true\), timeoutMs\)/, "stalled image requests must finish before blocking carousel recovery indefinitely");
@@ -135,10 +139,10 @@ test("hero cycles all nine concepts without requiring playback controls", () => 
   const recoveryHandler = heroTsx.slice(heroTsx.indexOf("const recoverFromDisplayedImageError ="), heroTsx.indexOf("const handleShowcaseFocus ="));
   assert.match(heroTsx, /shouldCancelImageRecovery\(controller\.signal\)/, "image recovery cancellation should depend on explicit abort, not tab visibility");
   assert.doesNotMatch(recoveryHandler, /document\.visibilityState/, "backgrounding the page must not be treated as exhaustion of image alternatives");
-  assert.doesNotMatch(heroTsx, /theater-play-toggle|setUserPaused|Tạm dừng|Tự chạy|handlePlaybackToggle/);
+
   assert.match(heroTsx, /const SLIDE_INTERVAL_MS = 6_500;/);
   assert.match(selectionHandler, /restartRotation\(\);/, "manual selection must reset the dwell time, including reselecting the current sample");
-  const autoplayEffect = heroTsx.slice(heroTsx.indexOf("if (!isPageVisible"), heroTsx.indexOf("const selectSlide ="));
+  const autoplayEffect = heroTsx.slice(heroTsx.indexOf("if (isPaused || !isPageVisible"), heroTsx.indexOf("const selectSlide ="));
   assert.match(autoplayEffect, /keyboardFocus \|\| selectedSlideIdx !== displayedSlideIdx/, "do not overwrite keyboard navigation or pending manual image requests");
   assert.match(autoplayEffect, /canStartAutoAdvance[\s\S]*?activeRequestRef\.current\?\.abort\(\)/, "autoplay must not replace active image recovery");
   assert.match(autoplayEffect, /SLIDE_INTERVAL_MS[\s\S]*?clearTimeout\(timer\)[\s\S]*?rotationEpoch/);
@@ -550,12 +554,38 @@ test("phone copying utility validates input and reports clipboard capability", a
   assert.equal(await copyPhoneNumber("0818756569", { writeText: async () => { throw new Error("denied"); } }), "failed");
 });
 
+test("skip links can move focus to the main content landmark", () => {
+  const app = readFile(srcRoot, "App.tsx");
+  const privacy = readFile(publicRoot, "privacy.html");
+  assert.match(app, /<a className="skip-link" href="#main">/);
+  assert.match(app, /<main id="main" tabIndex=\{-1\}>/);
+  assert.match(privacy, /<a class="skip-link" href="#main">/);
+  assert.match(privacy, /<main id="main" class="section" tabindex="-1">/);
+});
+
 test("privacy page describes the current no-form, static-site behavior", () => {
   const privacy = readFile(publicRoot, "privacy.html");
   assert.match(privacy, /trang tĩnh/);
   assert.match(privacy, /Không có biểu mẫu/);
   assert.match(privacy, /Nhật ký máy chủ/);
   assert.doesNotMatch(privacy, /Netlify Forms|form hiện chưa kết nối|trước khi công bố chính thức|Khi kênh liên hệ cá nhân được cấu hình|không thay thế rà soát pháp lý/i);
+});
+
+test("narrow desktop navigation switches to the mobile drawer before wrapping", () => {
+  const navbar = readFile(srcRoot, "components/Navbar.tsx");
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+  assert.match(navbar, /matchMedia\("\(min-width: 1081px\)"\)/, "desktop drawer cleanup must match the CSS breakpoint");
+  assert.match(studioCss, /@media \(max-width: 1080px\) \{[\s\S]*?\.nav-desktop,[\s\S]*?\.menu-toggle \{\s*display: inline-flex;/, "narrow desktop should use the single-row mobile menu before nav items wrap");
+});
+
+test("mobile comparison keeps one selected tier visible without horizontal scrolling", () => {
+  const matrix = readFile(srcRoot, "components/ComparisonMatrix.tsx");
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+  assert.match(matrix, /matrix-mobile-plan-picker[\s\S]*?aria-pressed=\{isSelected\}/, "mobile tier picker must expose the selected option accessibly");
+  assert.match(matrix, /cmp-mobile-plan-column[\s\S]*?is-mobile-selected/, "table columns must identify the selected mobile tier");
+  assert.match(studioCss, /\.matrix-mobile-plan-picker\s*\{\s*display:\s*none;/, "mobile plan picker should not duplicate the desktop comparison layout");
+  assert.match(studioCss, /\.comparison-table \.cmp-mobile-plan-column:not\(\.is-mobile-selected\)\s*\{\s*display:\s*none;/, "small screens should show only the selected price tier");
+  assert.match(studioCss, /\.comparison-table thead th\s*\{\s*position:\s*sticky;\s*top:\s*70px;/, "the selected tier context should remain visible while reading comparison rows");
 });
 
 test("contrast, warm palette tokens, rush-fee scope, and A11y regressions stay fixed", () => {
@@ -583,12 +613,20 @@ test("contrast, warm palette tokens, rush-fee scope, and A11y regressions stay f
 
   for (const demoFile of ["interior.html", "resort.html", "wellness.html", "cafe.html", "restaurant.html", "luxury.html", "store.html", "saas.html", "studio-dark.html"]) {
     const html = readFile(publicRoot, `demos/${demoFile}`);
+    assert.match(html, /<nav class="studio-return-bar" aria-label="Điều hướng về website studio">/, `${demoFile} should provide an explicit top-level return affordance`);
+    assert.match(html, /href="\.\.\/index\.html#mau-thiet-ke" target="_top" aria-label="Quay lại bộ sưu tập mẫu của Mở Web Studio"/, `${demoFile} return link must escape the preview iframe`);
+    assert.match(html, /<link rel="stylesheet" href="\.\/css\/studio-return\.css">/, `${demoFile} should load the shared studio return bar styles`);
     const backLinks = html.match(/<a\b[^>]*href="\.\.\/index\.html(?:#[^"]*)?"[^>]*>/g) || [];
     assert.ok(backLinks.length > 0, `${demoFile} should include at least one link back to index.html`);
     for (const link of backLinks) {
       assert.match(link, /target="_top"/, `${demoFile} back-link must escape preview iframe with target="_top": ${link}`);
     }
   }
+  const storeHtml = readFile(publicRoot, "demos/store.html");
+  const storeCss = readFile(publicRoot, "demos/css/store.css");
+  assert.match(storeHtml, /href="#main" aria-label="LÁ &amp; HẠT, về đầu trang"/, "store logo should return to the demo top instead of silently leaving the demo");
+  assert.match(storeHtml, /aria-label="Khám phá bộ sưu tập sản phẩm">Xem sản phẩm/, "store header CTA should remain concise on mobile");
+  assert.match(storeCss, /\.pantry-header \.pantry-btn\s*\{[^}]*white-space:\s*nowrap;/s, "store header CTA must not wrap into multiple lines");
 });
 
 test("Vercel and Netlify publish dist/, retain security headers, and allow same-origin previews only", () => {
