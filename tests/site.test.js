@@ -29,6 +29,27 @@ function readFile(root, fileName) {
   return fs.readFileSync(path.join(root, fileName), "utf8");
 }
 
+test("README quick-start and architecture match the current Vite app", () => {
+  const readme = readFile(projectRoot, "README.md");
+  const projectPlan = readFile(projectRoot, "PROJECT_PLAN.md");
+  const packageJson = JSON.parse(readFile(projectRoot, "package.json"));
+
+  assert.match(readme, /npm ci/);
+  assert.match(readme, /npm run dev/);
+  assert.match(readme, /npm run typecheck/);
+  assert.match(readme, /npm run build/);
+  assert.match(readme, /npm run preview/);
+  assert.match(readme, /React, TypeScript và Vite/);
+  assert.match(readme, /9 concept/);
+  assert.doesNotMatch(readme, /```powershell\s+python -m http\.server[\s\S]*?```/, "the outdated Python server command must not appear as a setup command");
+  assert.equal(fs.existsSync(path.join(publicRoot, "index.html")), false, "the current Vite entry is at the repository root");
+  assert.equal(packageJson.scripts.dev, "vite");
+  assert.equal(packageJson.scripts.build, "vite build");
+  assert.match(projectPlan, /React, TypeScript và Vite/);
+  assert.match(projectPlan, /9 concept/);
+  assert.doesNotMatch(projectPlan, /HTML, CSS và JavaScript thuần, static hosting, không thêm dependency/);
+});
+
 test("root Vite entry and all static public pages use Vietnamese and have unique titles", () => {
   const titles = [];
   const rootHtml = readFile(projectRoot, "index.html");
@@ -594,18 +615,119 @@ test("narrow desktop navigation switches to the mobile drawer before wrapping", 
   assert.match(studioCss, /@media \(max-width: 1080px\) \{[\s\S]*?\.nav-desktop,[\s\S]*?\.menu-toggle \{\s*display: inline-flex;/, "narrow desktop should use the single-row mobile menu before nav items wrap");
 });
 
-test("mobile modal focus trap stays inside the drawer and exposes an in-dialog close button", () => {
+test("mobile modal focus trap covers the full background and exposes an in-dialog close button", () => {
   const navbar = readFile(srcRoot, "components/Navbar.tsx");
   const studioCss = readFile(srcRoot, "styles/studio.css");
 
   assert.match(navbar, /const focusables = Array\.from\(\s*drawerRef\.current\.querySelectorAll/);
   assert.match(navbar, /const focusIsOutsideDrawer = !drawerRef\.current\.contains\(document\.activeElement\)/);
   assert.match(navbar, /if \(focusIsOutsideDrawer \|\| \(event\.shiftKey && document\.activeElement === first\)\)/);
-  assert.doesNotMatch(navbar, /menuToggleRef\.current \? \[menuToggleRef\.current\]/, "the outside trigger must not be in the modal focus cycle");
-  assert.match(navbar, /tabIndex=\{menuOpen \? -1 : undefined\}/, "the outside toggle must leave sequential focus while the modal is open");
+  assert.match(navbar, /useLayoutEffect\(\(\) => \{/);
+  assert.match(navbar, /setMobileNavigationBackgroundInert\(\s*\[\s*headerInnerRef\.current,[\s\S]*?querySelector<HTMLElement>\("\.skip-link"\)[\s\S]*?getElementById\("main"\)[\s\S]*?querySelector<HTMLElement>\("\.site-footer"\)[\s\S]*?\],\s*isInert\s*\)/);
+  assert.match(navbar, /const closeMobileMenu = \(transferFocusToDesktopNavigation = false\): void => \{[\s\S]*?setMobileMenuBackgroundInert\(false\);[\s\S]*?setMenuOpen\(false\);/);
+  assert.match(navbar, /const handleMobileNavClick[\s\S]*?closeMobileMenu\(\)/);
+  assert.match(navbar, /tabIndex=\{menuOpen \? -1 : undefined\}/, "the menu trigger must leave sequential focus while the modal is open");
   assert.match(navbar, /className="mobile-drawer-close"[\s\S]*?aria-label="Đóng menu"[\s\S]*?menuToggleRef\.current\?\.focus\(\)/);
+  assert.match(navbar, /focusNavigationDestination\(target, menuToggleRef\.current\)/);
   assert.match(studioCss, /\.mobile-drawer-close\s*\{[^}]*min-height:\s*44px;/s, "the in-dialog close control must have a mobile-sized hit target");
   assert.match(studioCss, /\.mobile-drawer-close:focus-visible\s*\{/);
+});
+
+test("mobile navigation accessibility helpers focus destinations and toggle all background regions", async () => {
+  const helperUrl = pathToFileURL(path.join(srcRoot, "utils/mobile-navigation-accessibility.mjs")).href;
+  const { focusNavigationDestination, setMobileNavigationBackgroundInert } = await import(helperUrl);
+
+  const createElement = ({ isHeading = false, isFocusable = false, child = null } = {}) => {
+    const attributes = new Map();
+    const element = {
+      focused: false,
+      focusOptions: undefined,
+      matches(selector) {
+        if (isHeading) return selector.includes("h2");
+        return isFocusable;
+      },
+      querySelector() {
+        return child;
+      },
+      hasAttribute(name) {
+        return attributes.has(name);
+      },
+      setAttribute(name, value) {
+        attributes.set(name, value);
+      },
+      getAttribute(name) {
+        return attributes.get(name) ?? null;
+      },
+      focus(options) {
+        this.focused = true;
+        this.focusOptions = options;
+      }
+    };
+    return element;
+  };
+
+  const heading = createElement({ isHeading: true });
+  const section = createElement({ child: heading });
+  assert.equal(focusNavigationDestination(section, null), true);
+  assert.equal(heading.focused, true, "the section heading should receive focus after navigation");
+  assert.equal(heading.getAttribute("tabindex"), "-1", "a non-interactive heading should become programmatically focusable");
+  assert.deepEqual(heading.focusOptions, { preventScroll: true });
+  assert.equal(section.focused, false, "focus should target the heading rather than the section wrapper");
+
+  const fallback = createElement();
+  assert.equal(focusNavigationDestination(null, fallback), false);
+  assert.equal(fallback.focused, true, "a missing target should restore focus to the safe trigger");
+
+  const nativeButton = createElement({ isFocusable: true });
+  const buttonContainer = createElement({ child: nativeButton });
+  assert.equal(focusNavigationDestination(buttonContainer, null), true);
+  assert.equal(nativeButton.hasAttribute("tabindex"), false, "native controls must keep their existing tab order");
+
+  const header = { inert: false };
+  const skipLink = { inert: false };
+  const main = { inert: false };
+  const footer = { inert: false };
+  setMobileNavigationBackgroundInert([header, skipLink, main, footer, null], true);
+  assert.deepEqual([header.inert, skipLink.inert, main.inert, footer.inert], [true, true, true, true]);
+  setMobileNavigationBackgroundInert([header, skipLink, main, footer], false);
+  assert.deepEqual([header.inert, skipLink.inert, main.inert, footer.inert], [false, false, false, false]);
+});
+
+test("mobile drawer focus transfers to desktop navigation when the drawer owns focus", async () => {
+  const helperUrl = pathToFileURL(path.join(srcRoot, "utils/mobile-navigation-accessibility.mjs")).href;
+  const { focusDesktopNavigationIfDrawerHasFocus } = await import(helperUrl);
+  const activeInDrawer = {};
+  const activeOutsideDrawer = {};
+  const drawer = { contains: (element) => element === activeInDrawer };
+  const desktopNavigation = {
+    focused: false,
+    focusOptions: undefined,
+    focus(options) {
+      this.focused = true;
+      this.focusOptions = options;
+    }
+  };
+
+  assert.equal(focusDesktopNavigationIfDrawerHasFocus(drawer, desktopNavigation, activeInDrawer), true);
+  assert.equal(desktopNavigation.focused, true, "focused drawer content should transfer focus to desktop navigation before unmount");
+  assert.deepEqual(desktopNavigation.focusOptions, { preventScroll: true });
+  assert.equal(focusDesktopNavigationIfDrawerHasFocus(drawer, desktopNavigation, activeOutsideDrawer), false);
+  assert.equal(focusDesktopNavigationIfDrawerHasFocus(drawer, null, activeInDrawer), false);
+
+  const navbar = readFile(srcRoot, "components/Navbar.tsx");
+  assert.match(navbar, /closeMobileMenu\(true\)/, "desktop breakpoint closure should request focus transfer");
+  assert.match(navbar, /focusDesktopNavigationIfDrawerHasFocus\(drawerRef\.current,[\s\S]*?document\.activeElement\)/);
+  assert.ok(
+    navbar.indexOf("setMobileMenuBackgroundInert(false);") < navbar.indexOf("focusDesktopNavigationIfDrawerHasFocus("),
+    "the header must be made interactive before transferring focus to it"
+  );
+});
+
+test("customer-facing motion copy avoids unmeasured FPS guarantees", () => {
+  const comparison = readFile(srcRoot, "components/ComparisonMatrix.tsx");
+  const data = readFile(srcRoot, "data/studioData.ts");
+  assert.doesNotMatch(`${comparison}\n${data}`, /\b60\s?fps\b/i);
+  assert.match(comparison, /Các hiệu ứng chính tôn trọng thiết lập giảm chuyển động của thiết bị/);
 });
 
 test("mobile comparison keeps one selected tier visible without horizontal scrolling", () => {

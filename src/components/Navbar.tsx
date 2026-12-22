@@ -1,8 +1,13 @@
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { STUDIO_CONTACT } from "../data/studioData";
 import { BrandLogo } from "./BrandLogo";
+import {
+  focusDesktopNavigationIfDrawerHasFocus,
+  focusNavigationDestination,
+  setMobileNavigationBackgroundInert
+} from "../utils/mobile-navigation-accessibility.mjs";
 
 const NAV_ITEMS = [
   { num: "01", href: "#mau-thiet-ke", label: "Dự án mẫu" },
@@ -15,11 +20,37 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerInnerRef = useRef<HTMLDivElement | null>(null);
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
+  const setMobileMenuBackgroundInert = (isInert: boolean): void => {
+    setMobileNavigationBackgroundInert(
+      [
+        headerInnerRef.current,
+        document.querySelector<HTMLElement>(".skip-link"),
+        document.getElementById("main"),
+        document.querySelector<HTMLElement>(".site-footer")
+      ],
+      isInert
+    );
+  };
+  const closeMobileMenu = (transferFocusToDesktopNavigation = false): void => {
+    document.body.classList.remove("menu-open");
+    setMobileMenuBackgroundInert(false);
+
+    if (transferFocusToDesktopNavigation) {
+      const desktopTarget =
+        document.querySelector<HTMLElement>(".nav-desktop a[href]") ??
+        headerInnerRef.current?.querySelector<HTMLElement>(".brand") ??
+        null;
+      focusDesktopNavigationIfDrawerHasFocus(drawerRef.current, desktopTarget, document.activeElement);
+    }
+
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -28,12 +59,9 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
-    const mainEl = document.getElementById("main");
-    const footerEl = document.querySelector<HTMLElement>(".site-footer");
-    if (mainEl) mainEl.inert = menuOpen;
-    if (footerEl) footerEl.inert = menuOpen;
+    setMobileMenuBackgroundInert(menuOpen);
 
     if (menuOpen) {
       window.requestAnimationFrame(() => {
@@ -43,7 +71,7 @@ export function Navbar() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!menuOpen) return;
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        closeMobileMenu();
         window.requestAnimationFrame(() => {
           menuToggleRef.current?.focus();
         });
@@ -70,8 +98,7 @@ export function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.classList.remove("menu-open");
-      if (mainEl) mainEl.inert = false;
-      if (footerEl) footerEl.inert = false;
+      setMobileMenuBackgroundInert(false);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -80,8 +107,7 @@ export function Navbar() {
     const mediaQuery = window.matchMedia("(min-width: 1081px)");
     const closeOnDesktop = (event: MediaQueryListEvent | MediaQueryList) => {
       if (event.matches) {
-        document.body.classList.remove("menu-open");
-        setMenuOpen(false);
+        closeMobileMenu(true);
       }
     };
 
@@ -91,8 +117,7 @@ export function Navbar() {
   }, []);
 
   const handleMobileNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    document.body.classList.remove("menu-open");
-    setMenuOpen(false);
+    closeMobileMenu();
 
     if (!href.startsWith("#")) {
       return;
@@ -103,7 +128,10 @@ export function Navbar() {
 
     window.requestAnimationFrame(() => {
       const target = targetId ? document.getElementById(targetId) : null;
-      if (!target) return;
+      if (!target) {
+        focusNavigationDestination(null, menuToggleRef.current);
+        return;
+      }
 
       const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
@@ -113,12 +141,13 @@ export function Navbar() {
 
       window.scrollTo({ top: Math.max(0, top), behavior });
       window.history.replaceState(null, "", href);
+      focusNavigationDestination(target, menuToggleRef.current);
     });
   };
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <div className="container header-inner">
+      <div ref={headerInnerRef} className="container header-inner">
         <a className="brand" href="#top" aria-label="Mở Web Studio, về đầu trang">
           <BrandLogo variant="light" />
         </a>
@@ -170,7 +199,7 @@ export function Navbar() {
               className="mobile-drawer-close"
               aria-label="Đóng menu"
               onClick={() => {
-                setMenuOpen(false);
+                closeMobileMenu();
                 window.requestAnimationFrame(() => {
                   menuToggleRef.current?.focus();
                 });

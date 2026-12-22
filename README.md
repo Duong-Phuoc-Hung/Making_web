@@ -1,94 +1,73 @@
-# Mở Web Studio — website dịch vụ thiết kế web
+# Mở Web Studio — website dịch vụ thiết kế website
 
-Website tiếng Việt giới thiệu dịch vụ thiết kế website, bảng giá và showroom gồm sáu concept. Người xem có thể mở preview trực tiếp, đổi Desktop/Tablet/Mobile, so sánh hai concept và nhận gợi ý theo ngành nghề/mục tiêu. Dự án dùng HTML/CSS/JavaScript thuần, không cần dependency bên thứ ba. “Mở Web Studio” và các thương hiệu trong trang mẫu là tên khởi tạo/concept, chưa xác nhận là thương hiệu hoặc dự án khách hàng thật.
+Ứng dụng tiếng Việt giới thiệu dịch vụ thiết kế website, giá tham khảo và showroom gồm **9 concept**. Trang chính dùng React, TypeScript và Vite; các trang concept trong `public/demos/` là HTML/CSS/JavaScript độc lập để mở trong preview cùng origin.
 
-## Chạy và kiểm thử
+Tên Mở Web Studio và tên thương hiệu trong demo là tên concept/khởi tạo, không phải bằng chứng về khách hàng thật. Ảnh demo là ảnh stock có nguồn trong `public/IMAGE-CREDITS.md`; không có testimonial hoặc kết quả kinh doanh giả.
 
-Yêu cầu Node.js 20+. Mở PowerShell ở thư mục dự án:
+## Yêu cầu
+
+- Node.js theo `engines` trong `package.json`.
+- npm đi kèm Node.js.
+
+## Chạy ứng dụng
+
+Tại thư mục repo:
+
+```powershell
+npm ci
+npm run dev
+```
+
+Mở URL local do Vite hiển thị trong terminal. Không dùng `python -m http.server --directory public` cho trang chính: entry của ứng dụng là `index.html` ở thư mục gốc, còn `public/` chỉ chứa assets và các trang tĩnh được Vite copy sang `dist/`.
+
+## Kiểm tra và build
 
 ```powershell
 npm test
-python -m http.server 8000 --directory public
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-Mở `http://localhost:8000`. Các mẫu đầy đủ có thể xem trực tiếp tại:
+`npm run preview` dùng để xem bản build local sau khi `npm run build` thành công. Test hiện chạy bằng Node.js `node --test`; test suite có kiểm tra source, logic tiện ích và asset/config nhưng không thay thế kiểm thử trình duyệt production.
 
-- `http://localhost:8000/demos/interior.html`
-- `http://localhost:8000/demos/store.html`
-- `http://localhost:8000/demos/wellness.html`
+## Chức năng hiện tại
 
-Đây là trang thiết kế tĩnh để xem bố cục và nội dung; không có mua hàng, thanh toán, đặt lịch, gửi brief hoặc API.
+- Trang chính giới thiệu dịch vụ, phạm vi giá khởi điểm, quy trình và FAQ.
+- Showroom 9 concept có lọc/tìm kiếm, mở preview nội bộ, chọn viewport Desktop/Tablet/Mobile và xem riêng từng demo.
+- Bộ dự trù ước tính phạm vi/chi phí; người dùng có thể sao chép tóm tắt hoặc mở Zalo để tự gửi. Website không tự submit brief.
+- Liên hệ trực tiếp bằng điện thoại, email hoặc Zalo theo cấu hình trong `src/data/studioData.ts`.
+- Không có form thu lead, backend, database, analytics, thanh toán hoặc đặt lịch trong phạm vi hiện tại.
 
-## Cấu trúc
+## Cấu trúc chính
 
 ```text
-Making_web-main/
-├── public/
-│   ├── index.html            # Trang dịch vụ, giá, mẫu và contact
-│   ├── styles.css            # Giao diện studio responsive
-│   ├── script.js             # Menu di động và năm hiện tại
-│   ├── contact.mjs           # Hiển thị kênh liên hệ và ngữ cảnh showroom
-│   ├── contact-utils.mjs     # Tạo link contact hợp lệ, an toàn
-│   ├── showroom.mjs          # Preview, so sánh, đổi viewport và gợi ý concept
-│   ├── design-atlas.mjs      # Danh mục sáu concept được cho phép
-│   ├── site-config.mjs       # Điện thoại/Zalo đã cấu hình; kênh khác tùy chọn
-│   ├── privacy.html          # Thông tin hiện trạng xử lý dữ liệu
-│   ├── IMAGE-CREDITS.md      # Nguồn và giấy phép ảnh stock thật
-│   ├── images/               # Ảnh JPEG stock Pexels, lưu cục bộ
-│   └── demos/
-│       ├── interior.html     # Concept nội thất FORME
-│       ├── store.html        # Concept cửa hàng LÁ & HẠT
-│       ├── wellness.html     # Concept wellness AN YÊN
-│       ├── cafe.html         # Concept quán cà phê NÂU
-│       ├── saas.html         # Concept phần mềm KHOÁI FLOW
-│       ├── restaurant.html   # Concept nhà hàng BẾP MÙA
-│       └── templates.css     # Kiểu dùng chung cho các mẫu
-├── tests/
-│   ├── site.test.js          # Trang chính, contact, liên kết và cấu hình
-│   ├── showroom.test.js      # Preview, recommendation và ranh giới iframe
-│   └── templates.test.js     # Cấu trúc và ranh giới của các trang mẫu
-├── netlify.toml              # Build, thư mục publish và security headers
-├── vercel.json               # Cấu hình deploy và security headers trên Vercel
-├── package.json              # Lệnh test, không có dependencies
-└── PROJECT_PLAN.md           # Kế hoạch và checklist go-live
+index.html                       # Vite entry document
+src/
+  App.tsx                         # Trang chính, dịch vụ, dự trù và contact
+  components/                     # Navbar, Hero, showroom, comparison, FAQ...
+  data/studioData.ts              # Concept, pricing và contact constants
+  styles/studio.css               # Giao diện ứng dụng React
+  utils/                          # Helpers có test độc lập
+public/
+  privacy.html                    # Thông tin quyền riêng tư
+  images/                         # Ảnh demo/local assets
+  demos/                          # 9 trang HTML demo và assets riêng
+  fonts/                          # Font tự lưu trữ
+  sitemap.xml, robots.txt         # SEO/static metadata
+  styles.css                      # Styles cho các trang static
+  favicon.svg, site.webmanifest   # Static public assets
+ tests/
+  site.test.js                    # App, content, navigation, metadata và helper checks
+  demo-a11y-performance.test.js   # Contrast, assets, reduced motion và source checks
 ```
 
-## Mẫu website
+## Liên hệ và dữ liệu
 
-| Concept | Nội dung hiển thị |
-|---|---|
-| FORME | Trang studio nội thất: hero, dịch vụ, gallery portfolio và quy trình |
-| LÁ & HẠT | Trang cửa hàng: bộ sưu tập sản phẩm, câu chuyện và giá trị thương hiệu |
-| AN YÊN | Trang wellness: triết lý, dịch vụ, không gian và nội dung có trách nhiệm |
-| NÂU | Concept quán cà phê: menu và câu chuyện rang xay |
-| KHOÁI FLOW | Concept SaaS: sản phẩm và các tính năng phần mềm |
-| BẾP MÙA | Concept nhà hàng: thực đơn, không gian và câu chuyện bếp |
+Liên hệ là các đường dẫn trực tiếp trên trình duyệt; không có endpoint nhận lead. Bộ dự trù chỉ tạo tóm tắt để người dùng tự sao chép/chia sẻ, và privacy page nêu hiện trạng static-site. **Xác nhận chính tả và quyền truy cập của mọi kênh contact với chủ website trước khi công bố hoặc chạy traffic.** Không tự đổi địa chỉ email nếu chưa được chủ website xác nhận.
 
-Thương hiệu, sản phẩm, giá và nội dung trong các trang mẫu là concept để trình bày thiết kế; không đại diện doanh nghiệp, hàng hóa, địa điểm, khách hàng hoặc dự án thật. Hình ảnh là ảnh chụp stock thật có nguồn và giấy phép ghi trong `public/IMAGE-CREDITS.md`; không phải ảnh dự án khách hàng. Không có testimonial giả. Gợi ý trong showroom là tra cứu cố định theo thư viện mẫu, không phải AI hay dự báo hiệu quả kinh doanh. Preview chỉ nạp đường dẫn nội bộ đã cho phép; iframe không được cấp quyền chạy script, gửi form, mở popup hoặc điều hướng trang cha.
+## Deploy
 
-## Contact cá nhân
+Vercel và Netlify được cấu hình để publish `dist/`. Dùng Vercel làm môi trường production chuẩn vì preview iframe cần chính sách response headers/CSP; GitHub Pages mirror không đảm bảo các headers tương đương. Trước khi công bố thay đổi, kiểm tra deploy production, HTTPS, metadata, favicon, security headers và trải nghiệm browser desktop/mobile. Không tuyên bố production QA PASS chỉ từ build/test local.
 
-Nút “Liên hệ” mở hộp thoại truy cập được bằng bàn phím với các kênh trong `public/site-config.mjs`; hiện số điện thoại `0818 756 569` và Zalo `0818756569` theo thông tin chủ website cung cấp. Các kênh email/mạng xã hội/địa chỉ khác để trống. Hộp thoại không thu lead, không gửi form và không cần backend. Có thể cấu hình `email`, `phone`, `zaloUrl`, `facebookUrl`, `instagramUrl`, `websiteUrl` và `address`.
-
-## Deploy production
-
-Production hiện được triển khai trên Vercel: <https://mo-web-studio-five.vercel.app/>. `vercel.json` publish thư mục `public` và cấu hình CSP cùng các security headers cần để trang chính nhúng các demo cùng origin. Netlify cũng được cấu hình trong `netlify.toml` nếu cần dùng làm hosting thay thế.
-
-Repo có workflow GitHub Pages tại `.github/workflows/deploy-pages.yml`; GitHub Pages không áp dụng các response headers trong `vercel.json` hoặc `netlify.toml`. Vì vậy hãy dùng Vercel làm bản production chuẩn cho preview iframe; không xem bản Pages là nơi đã xác minh cùng chính sách bảo vệ framing.
-
-Trước khi công bố thay đổi: chạy `npm test`, kiểm tra deploy production trên Vercel, HTTPS, title/description, favicon và security headers. Đây là website tĩnh; không có form gửi yêu cầu để cấu hình hoặc kiểm thử. Nếu sau này bổ sung thu thập dữ liệu, cần thiết kế consent, nơi nhận, lưu trữ và chính sách trước khi bật.
-
-## Mức giá đề xuất trong bản dựng
-
-| Dịch vụ | Giá hiển thị | Phạm vi mô tả |
-|---|---:|---|
-| Landing page | 5.900.000đ | 1 trang |
-| Website doanh nghiệp | 9.900.000đ | Tối đa 6 trang |
-| Website bán hàng | 18.900.000đ | Tối đa 30 sản phẩm |
-| Web app theo yêu cầu | Từ 40.000.000đ | Báo giá sau khi làm rõ phạm vi |
-
-Giá là đề xuất khởi điểm, không phải báo giá ràng buộc; chưa gồm VAT, domain, hosting, phí nền tảng, nội dung có bản quyền hay dịch vụ bên thứ ba. Mốc tham khảo công khai được kiểm tra ngày 03/12/2026 từ [K-TECH](https://k-tech.net.vn/) và [MONA Media](https://mona.media/); [Sapo](https://www.sapo.vn/) chỉ dùng để đối chiếu mô hình nền tảng thuê bao, không so sánh trực tiếp với dịch vụ thiết kế theo dự án. Rà soát lại theo chi phí và năng lực thực tế trước khi công bố.
-
-## Quyền sở hữu
-
-Không thêm framework/theme trả phí hoặc thành phần thương mại bên thứ ba. Các ảnh stock JPEG trong `public/images/` được dùng theo Pexels License; nguồn ảnh được ghi tại `public/IMAGE-CREDITS.md`. Chúng chỉ là ảnh minh họa giao diện, không phải tư liệu của dự án khách hàng. Quyền sở hữu logo, ảnh riêng, nội dung và mã nguồn của dự án tương lai cần được xác định riêng.
+Giá hiện là mức khởi điểm tham khảo; xác nhận lại phạm vi, thuế, domain, hosting, nội dung, quyền sở hữu và điều kiện hợp đồng trước khi báo giá ràng buộc.

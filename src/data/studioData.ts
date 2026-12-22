@@ -343,7 +343,7 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     desc: "Website đa trang giúp khách hàng nắm rõ năng lực và liên hệ làm việc.",
     features: [
       "Sắp xếp nội dung theo mục tiêu kinh doanh",
-      "Thiết kế riêng & chuyển động mượt 60fps",
+      "Thiết kế riêng & chuyển động hỗ trợ giảm chuyển động",
       "Trang dịch vụ, giới thiệu & liên hệ rõ ràng",
       "SEO on-page & tối ưu tốc độ tải ảnh",
       "2 vòng chỉnh sửa thiết kế chi tiết"

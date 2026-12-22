@@ -25,8 +25,8 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
   },
   {
     group: "design",
-    label: "Hiệu ứng chuyển động mượt (60fps)",
-    detail: "Chuyển động nhẹ, tự giảm khi thiết bị bật chế độ giảm chuyển động",
+    label: "Chuyển động & hỗ trợ giảm chuyển động",
+    detail: "Các hiệu ứng chính tôn trọng thiết lập giảm chuyển động của thiết bị",
     landing: "Cuộn mượt & phản hồi hover",
     business: "Hiệu ứng khi cuộn & hover",
     commerce: "Lọc nhanh, giỏ hàng & phóng ảnh"
