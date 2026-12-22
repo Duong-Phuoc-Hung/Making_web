@@ -3711,11 +3711,17 @@ h3 {
     display: none;
   }
 
+  /* Keep native-table intrinsic width inside the matrix rather than the page. */
   .comparison-scroll {
-    overflow: visible;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
   }
 
-  .comparison-table {
+  .comparison-scroll > .comparison-table {
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
     table-layout: fixed;
     border-collapse: separate;

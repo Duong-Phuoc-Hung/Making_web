@@ -740,6 +740,24 @@ test("mobile comparison keeps one selected tier visible without horizontal scrol
   assert.match(studioCss, /\.comparison-table thead th\s*\{\s*position:\s*sticky;\s*top:\s*70px;/, "the selected tier context should remain visible while reading comparison rows");
 });
 
+test("mobile comparison overflow stays bounded inside the comparison wrapper", () => {
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+  const mobileRuleStart = studioCss.indexOf("@media (max-width: 640px)");
+  assert.notEqual(mobileRuleStart, -1, "phone-width comparison rules must be present");
+  const mobileCss = studioCss.slice(mobileRuleStart);
+
+  assert.match(
+    mobileCss,
+    /\.comparison-scroll\s*\{[^}]*?width:\s*100%;[^}]*?max-width:\s*100%;[^}]*?min-width:\s*0;[^}]*?overflow-x:\s*auto;/,
+    "the comparison wrapper must contain any residual table overflow rather than expanding the page"
+  );
+  assert.match(
+    mobileCss,
+    /\.comparison-scroll\s*>\s*\.comparison-table\s*\{[^}]*?width:\s*100%;[^}]*?max-width:\s*100%;[^}]*?min-width:\s*0;[^}]*?table-layout:\s*fixed;/,
+    "the single-selected-plan table must be width-bounded at phone widths"
+  );
+});
+
 test("contrast, warm palette tokens, rush-fee scope, and A11y regressions stay fixed", () => {
   const studioCss = readFile(srcRoot, "styles/studio.css");
   const wizardTsx = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
