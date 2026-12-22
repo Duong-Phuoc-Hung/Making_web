@@ -571,11 +571,41 @@ test("privacy page describes the current no-form, static-site behavior", () => {
   assert.doesNotMatch(privacy, /Netlify Forms|form hiện chưa kết nối|trước khi công bố chính thức|Khi kênh liên hệ cá nhân được cấu hình|không thay thế rà soát pháp lý/i);
 });
 
+test("privacy page provides Twitter/X metadata matching its Open Graph preview", () => {
+  const privacy = readFile(publicRoot, "privacy.html");
+  const ogTitle = privacy.match(/<meta property="og:title" content="([^"]+)">/)?.[1];
+  const ogDescription = privacy.match(/<meta property="og:description" content="([^"]+)">/)?.[1];
+  const ogImage = privacy.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
+  const twitterTitle = privacy.match(/<meta name="twitter:title" content="([^"]+)">/)?.[1];
+  const twitterDescription = privacy.match(/<meta name="twitter:description" content="([^"]+)">/)?.[1];
+  const twitterImage = privacy.match(/<meta name="twitter:image" content="([^"]+)">/)?.[1];
+
+  assert.match(privacy, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.ok(ogTitle && ogDescription && ogImage, "privacy page should retain its Open Graph title, description, and image");
+  assert.equal(twitterTitle, ogTitle);
+  assert.equal(twitterDescription, ogDescription);
+  assert.equal(twitterImage, ogImage);
+});
+
 test("narrow desktop navigation switches to the mobile drawer before wrapping", () => {
   const navbar = readFile(srcRoot, "components/Navbar.tsx");
   const studioCss = readFile(srcRoot, "styles/studio.css");
   assert.match(navbar, /matchMedia\("\(min-width: 1081px\)"\)/, "desktop drawer cleanup must match the CSS breakpoint");
   assert.match(studioCss, /@media \(max-width: 1080px\) \{[\s\S]*?\.nav-desktop,[\s\S]*?\.menu-toggle \{\s*display: inline-flex;/, "narrow desktop should use the single-row mobile menu before nav items wrap");
+});
+
+test("mobile modal focus trap stays inside the drawer and exposes an in-dialog close button", () => {
+  const navbar = readFile(srcRoot, "components/Navbar.tsx");
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+
+  assert.match(navbar, /const focusables = Array\.from\(\s*drawerRef\.current\.querySelectorAll/);
+  assert.match(navbar, /const focusIsOutsideDrawer = !drawerRef\.current\.contains\(document\.activeElement\)/);
+  assert.match(navbar, /if \(focusIsOutsideDrawer \|\| \(event\.shiftKey && document\.activeElement === first\)\)/);
+  assert.doesNotMatch(navbar, /menuToggleRef\.current \? \[menuToggleRef\.current\]/, "the outside trigger must not be in the modal focus cycle");
+  assert.match(navbar, /tabIndex=\{menuOpen \? -1 : undefined\}/, "the outside toggle must leave sequential focus while the modal is open");
+  assert.match(navbar, /className="mobile-drawer-close"[\s\S]*?aria-label="Đóng menu"[\s\S]*?menuToggleRef\.current\?\.focus\(\)/);
+  assert.match(studioCss, /\.mobile-drawer-close\s*\{[^}]*min-height:\s*44px;/s, "the in-dialog close control must have a mobile-sized hit target");
+  assert.match(studioCss, /\.mobile-drawer-close:focus-visible\s*\{/);
 });
 
 test("mobile comparison keeps one selected tier visible without horizontal scrolling", () => {
@@ -688,8 +718,18 @@ test("technical SEO, OpenGraph, JSON-LD, sitemap.xml, robots.txt and webmanifest
   assert.match(robots, /Sitemap:\s*https:\/\/mo-web-studio-five\.vercel\.app\/sitemap\.xml/);
 
   const sitemap = readFile(publicRoot, "sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/mo-web-studio-five\.vercel\.app\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/mo-web-studio-five\.vercel\.app\/demos\/resort\.html<\/loc>/);
+  const sitemapBaseUrl = "https://mo-web-studio-five.vercel.app";
+  const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort();
+  const expectedSitemapLocs = [
+    `${sitemapBaseUrl}/`,
+    ...staticHtmlFiles.map((fileName) => `${sitemapBaseUrl}/${fileName}`)
+  ].sort();
+  assert.deepEqual(sitemapLocs, expectedSitemapLocs, "sitemap must list exactly the homepage, privacy page, and all nine demos");
+
+  const sitemapLastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+  assert.equal(sitemapLastmods.length, expectedSitemapLocs.length, "every sitemap URL must have one lastmod value");
+  assert.ok(sitemapLastmods.every((value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))), "every lastmod must be an ISO calendar date");
+  assert.ok(sitemapLastmods.every((value) => value === "2026-12-22"), "changed page content should use the verified 2026-12-22 update date");
 
   const manifest = JSON.parse(readFile(publicRoot, "site.webmanifest"));
   assert.equal(manifest.lang, "vi");

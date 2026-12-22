@@ -50,16 +50,17 @@ export function Navbar() {
         return;
       }
       if (event.key === "Tab" && drawerRef.current) {
-        const focusables = [
-          ...(menuToggleRef.current ? [menuToggleRef.current] : []),
-          ...Array.from(drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
-        ];
+        const focusables = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+        );
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const focusIsOutsideDrawer = !drawerRef.current.contains(document.activeElement);
+
+        if (focusIsOutsideDrawer || (event.shiftKey && document.activeElement === first)) {
           event.preventDefault();
-          last.focus();
+          (event.shiftKey ? last : first).focus();
         } else if (!event.shiftKey && document.activeElement === last) {
           event.preventDefault();
           first.focus();
@@ -146,6 +147,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-drawer"
             aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
+            tabIndex={menuOpen ? -1 : undefined}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
@@ -163,6 +165,20 @@ export function Navbar() {
           aria-label="Menu điều hướng"
         >
           <div className="container mobile-drawer-links">
+            <button
+              type="button"
+              className="mobile-drawer-close"
+              aria-label="Đóng menu"
+              onClick={() => {
+                setMenuOpen(false);
+                window.requestAnimationFrame(() => {
+                  menuToggleRef.current?.focus();
+                });
+              }}
+            >
+              <X size={16} aria-hidden="true" />
+              <span>Đóng menu</span>
+            </button>
             {NAV_ITEMS.map((item, idx) => (
               <a
                 key={item.href}

@@ -773,6 +773,34 @@ h3 {
   gap: 14px;
 }
 
+.mobile-drawer-close {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-drawer-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mobile-drawer-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .mobile-drawer-links > a.btn {
   min-height: 46px;
 }
