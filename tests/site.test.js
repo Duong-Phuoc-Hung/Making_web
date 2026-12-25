@@ -753,7 +753,8 @@ test("mobile comparison keeps one selected tier visible without horizontal scrol
   assert.match(matrix, /cmp-mobile-plan-column[\s\S]*?is-mobile-selected/, "table columns must identify the selected mobile tier");
   assert.match(studioCss, /\.matrix-mobile-plan-picker\s*\{\s*display:\s*none;/, "mobile plan picker should not duplicate the desktop comparison layout");
   assert.match(studioCss, /\.comparison-table \.cmp-mobile-plan-column:not\(\.is-mobile-selected\)\s*\{\s*display:\s*none;/, "small screens should show only the selected price tier");
-  assert.match(studioCss, /\.comparison-table thead th\s*\{\s*position:\s*sticky;\s*top:\s*70px;/, "the selected tier context should remain visible while reading comparison rows");
+  assert.match(studioCss, /\.comparison-table thead th\s*\{\s*position:\s*sticky;\s*top:\s*71px;/, "the selected tier context should sit cleanly below the 70px header + 1px border while reading comparison rows");
+  assert.match(studioCss, /\.comparison-table tbody tr\s*\{\s*scroll-margin-top:\s*124px;/, "scrolled comparison rows should clear the sticky header");
 });
 
 test("comparison scroller focusability follows measured horizontal overflow", () => {
@@ -843,10 +844,17 @@ test("Vercel and Netlify publish dist/, retain security headers, and allow same-
   for (const [name, config] of [["Netlify", netlify], ["Vercel", vercel]]) {
     assert.match(config, /X-Content-Type-Options[^\n]*nosniff/);
     assert.match(config, /X-Frame-Options[^\n]*SAMEORIGIN/);
+    assert.match(config, /Strict-Transport-Security[^\n]*max-age=31536000;\s*includeSubDomains/);
     assert.match(config, /frame-ancestors 'self'/);
     assert.doesNotMatch(config, /frame-ancestors 'none'/, `${name} must allow same-origin iframe previews`);
     assert.doesNotMatch(config, /frame-ancestors[^;]*https?:\/\//, `${name} must not allow third-party embedding origins`);
   }
+
+  const dataTs = readFile(srcRoot, "data/studioData.ts");
+  const siteConfig = readFile(publicRoot, "site-config.mjs");
+  const studioEmail = dataTs.match(/email:\s*"([^"]+)"/)?.[1];
+  assert.ok(studioEmail, "studioData.ts should define a contact email");
+  assert.ok(siteConfig.includes(`email: "${studioEmail}"`), "public/site-config.mjs email must stay in sync with studioData.ts");
 
   const ciWorkflow = readFile(projectRoot, ".github/workflows/deploy-pages.yml");
   assert.doesNotMatch(ciWorkflow, /upload-pages-artifact|deploy-pages|path:\s*public\b/, "workflow must not deploy bare public/ without root index.html or CSP headers");

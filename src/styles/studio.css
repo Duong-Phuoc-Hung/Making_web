@@ -3745,9 +3745,14 @@ h3 {
 
   .comparison-table thead th {
     position: sticky;
-    top: 70px;
+    top: 71px;
     z-index: 4;
     padding: 10px 8px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  .comparison-table tbody tr {
+    scroll-margin-top: 124px;
   }
 
   .comparison-table thead th:first-child {
