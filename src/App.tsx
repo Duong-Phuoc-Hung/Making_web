@@ -300,7 +300,7 @@ export function App() {
                   </span>
                   <div>
                     <h3>Tối ưu tốc độ &amp; header CSP</h3>
-                    <p>Tối ưu tải trang, chuẩn SEO on-page và thiết lập HTTPS/CSP trên nền tảng hỗ trợ.</p>
+                    <p>Font WOFF2 tiếng Việt tự host, ảnh WebP/JPEG tối ưu, HTTPS/HSTS và header CSP &apos;self&apos; đã kiểm chứng trên bản live.</p>
                   </div>
                 </div>
                 <div className="deliverable-item">

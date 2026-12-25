@@ -619,6 +619,13 @@ test("privacy page provides Twitter/X metadata matching its Open Graph preview",
 
   assert.match(privacy, /<meta name="twitter:card" content="summary_large_image">/);
   assert.ok(ogTitle && ogDescription && ogImage, "privacy page should retain its Open Graph title, description, and image");
+  assert.match(ogImage, /\/images\/privacy-og\.jpg$/, "privacy page must use its dedicated OG card image rather than a concept photo");
+  assert.doesNotMatch(privacy, /resort-villa\.jpg/, "privacy page must not reuse the resort concept image for social previews");
+  assert.match(privacy, /property="og:image:width" content="1200"/);
+  assert.match(privacy, /property="og:image:height" content="630"/);
+  const privacyOgPath = path.join(publicRoot, "images", "privacy-og.jpg");
+  assert.ok(fs.existsSync(privacyOgPath), "public/images/privacy-og.jpg must exist");
+  assert.deepEqual([...fs.readFileSync(privacyOgPath).subarray(0, 3)], [0xff, 0xd8, 0xff], "privacy-og.jpg must be a valid JPEG");
   assert.equal(twitterTitle, ogTitle);
   assert.equal(twitterDescription, ogDescription);
   assert.equal(twitterImage, ogImage);
