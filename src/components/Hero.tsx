@@ -42,11 +42,7 @@ export function Hero() {
       : false
   );
   const [playbackStatus, setPlaybackStatus] = useState("");
-  const [isPaused, setIsPaused] = useState<boolean>(() =>
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [isPaused, setIsPaused] = useState<boolean>(true);
   const [rotationEpoch, setRotationEpoch] = useState(0);
   const [imageFormatBySlide, setImageFormatBySlide] = useState<Partial<Record<string, ImageFormat>>>({});
   const displayedSlideRef = useRef(0);
@@ -511,13 +507,12 @@ export function Hero() {
               <div className="theater-rail-actions">
                 <button
                   type="button"
-                  className="theater-play-toggle"
-                  aria-label="Tạm dừng tự động chuyển mẫu"
-                  aria-pressed={isPaused}
+                  className={`theater-play-toggle${!isPaused ? " is-active" : ""}`}
+                  aria-pressed={!isPaused}
                   onClick={togglePlayback}
                 >
                   {isPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-                  <span>{isPaused ? "Tự chạy" : "Tạm dừng"}</span>
+                  <span>Tự chạy</span>
                 </button>
                 <span aria-hidden="true">{current.index} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}</span>
               </div>

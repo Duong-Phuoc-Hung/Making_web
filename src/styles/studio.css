@@ -1056,9 +1056,14 @@ h3 {
   cursor: pointer;
 }
 
-.theater-play-toggle:hover {
+.theater-play-toggle:hover,
+.theater-play-toggle.is-active {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.theater-play-toggle.is-active {
+  background: var(--alabaster-deep);
 }
 
 .theater-play-toggle:focus-visible,
