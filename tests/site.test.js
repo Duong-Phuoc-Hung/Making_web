@@ -143,10 +143,8 @@ test("hero cycles all nine concepts with accessible playback controls", () => {
   assert.equal([...concepts.matchAll(/\bid:\s*"[^"]+"/g)].length, 9, "the showcase must cycle through all nine site concepts");
   assert.match(heroTsx, /const SHOWCASE_SLIDES\s*=\s*\[\.\.\.CONCEPTS\][\s\S]*?\.map\(/, "showcase slides must derive from the complete concept catalog");
   assert.match(heroTsx, /window\.setTimeout\(/, "showcase should advance automatically when playback is enabled");
-  assert.match(heroTsx, /const \[isPaused, setIsPaused\] = useState<boolean>\(true\);/, "showcase must stay paused on initial load until the user opts in");
-  assert.match(heroTsx, /className=\{`theater-play-toggle\$\{!isPaused \? " is-active" : ""\}`\}/, "carousel playback must have a visible opt-in toggle control");
-  assert.match(heroTsx, /aria-pressed=\{!isPaused\}/, "playback toggle pressed state must reflect active auto-advance");
-  assert.match(heroTsx, /<span>Tự chạy<\/span>/, "toggle button must keep a stable visible label matching its accessible name");
+  assert.doesNotMatch(heroTsx, /theater-play-toggle/, "manual autoplay toggle button should be removed for a clean automatic showcase");
+  assert.match(heroTsx, /const \[isPaused, setIsPaused\] = useState<boolean>\(\(\) =>[\s\S]*?prefers-reduced-motion: reduce/, "showcase should auto-rotate by default while still honoring reduced-motion");
   assert.match(heroTsx, /if \(isPaused \|\| !isPageVisible/, "paused carousel must not schedule another automatic slide");
   assert.match(heroTsx, /if \(prefersReducedMotion\) setIsPaused\(true\)/, "reduced-motion preference must pause automatic rotation");
   assert.match(heroTsx, /findNextAvailableIndex\(/, "failed image loads should be skipped or reported rather than silently stopping rotation");

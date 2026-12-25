@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { findNextAvailableIndex } from "../utils/find-next-available.mjs";
 import { getConceptImageSource, preloadConceptImage, preloadJpegConceptImage } from "../utils/concept-image-loader.mjs";
 import { canStartAutoAdvance, getGridArrowTarget, reconcileSelectionAfterRecovery, shouldCancelImageRecovery, shouldPreserveRecoveryOnSelect } from "../utils/carousel-state.mjs";
@@ -42,7 +42,11 @@ export function Hero() {
       : false
   );
   const [playbackStatus, setPlaybackStatus] = useState("");
-  const [isPaused, setIsPaused] = useState<boolean>(true);
+  const [isPaused, setIsPaused] = useState<boolean>(() =>
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
   const [rotationEpoch, setRotationEpoch] = useState(0);
   const [imageFormatBySlide, setImageFormatBySlide] = useState<Partial<Record<string, ImageFormat>>>({});
   const displayedSlideRef = useRef(0);
@@ -53,11 +57,6 @@ export function Hero() {
   const currentImageSource = getConceptImageSource(current, currentImageFormat);
   // A new dwell period starts after a manual choice, including reselecting the current slide.
   const restartRotation = (): void => setRotationEpoch((previous) => previous + 1);
-  const togglePlayback = (): void => {
-    if (isPaused) restartRotation();
-    setIsPaused(!isPaused);
-    setPlaybackStatus("");
-  };
   const rememberImageFormat = useCallback((slideId: string, format: ImageFormat): void => {
     setImageFormatBySlide((previous) => previous[slideId] === format
       ? previous
@@ -504,18 +503,7 @@ export function Hero() {
           <div className="theater-rail" role="group" aria-label="Dự án tiêu biểu">
             <div className="theater-rail-head">
               <span>Dự án tiêu biểu</span>
-              <div className="theater-rail-actions">
-                <button
-                  type="button"
-                  className={`theater-play-toggle${!isPaused ? " is-active" : ""}`}
-                  aria-pressed={!isPaused}
-                  onClick={togglePlayback}
-                >
-                  {isPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-                  <span>Tự chạy</span>
-                </button>
-                <span aria-hidden="true">{current.index} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}</span>
-              </div>
+              <span aria-hidden="true">{current.index} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}</span>
             </div>
             <div className="theater-rail-list" role="radiogroup" aria-label="Chọn một trong chín mẫu website" aria-orientation={isMobileGrid ? "horizontal" : "vertical"}>
               {SHOWCASE_SLIDES.map((item, idx) => {
