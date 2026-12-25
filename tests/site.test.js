@@ -785,6 +785,7 @@ test("comparison scroller focusability follows measured horizontal overflow", ()
   assert.match(studioCss, /\.comparison-scroll\s*\{[^}]*scrollbar-width:\s*thin;/s, "horizontal comparison scroller should use a refined thin scrollbar on tablet widths");
   assert.match(studioCss, /@media \(max-width: 640px\)[\s\S]*?\.section\s*\{\s*padding:\s*52px 0;/s, "mobile section spacing should stay compact for comfortable scrolling");
   assert.match(studioCss, /\.section\s*\{[^}]*content-visibility:\s*auto;/s, "below-the-fold sections should skip offscreen style/layout on initial mobile load");
+  assert.match(studioCss, /\.specialized-cta\s*\{[^}]*min-height:\s*44px;/s, "specialized service links must meet accessible touch-target height");
 });
 
 test("mobile comparison overflow stays bounded inside the comparison wrapper", () => {

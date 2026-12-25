@@ -2204,7 +2204,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 8px;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 6px 0;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
