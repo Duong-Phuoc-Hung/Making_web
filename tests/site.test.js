@@ -782,6 +782,8 @@ test("comparison scroller focusability follows measured horizontal overflow", ()
   assert.match(studioCss, /\.cmp-guarantee svg\s*\{[^}]*flex-shrink:\s*0;/s, "guarantee shield icon must not squish in narrow table cells");
   assert.match(studioCss, /\.cmp-pick-link\s*\{[^}]*white-space:\s*nowrap;/s, "comparison pick links must stay on one line on tablet widths");
   assert.match(studioCss, /\.cmp-pick-link svg\s*\{[^}]*flex-shrink:\s*0;/s, "comparison pick link arrow icon must keep its size");
+  assert.match(studioCss, /\.comparison-scroll\s*\{[^}]*scrollbar-width:\s*thin;/s, "horizontal comparison scroller should use a refined thin scrollbar on tablet widths");
+  assert.match(studioCss, /@media \(max-width: 640px\)[\s\S]*?\.section\s*\{\s*padding:\s*52px 0;/s, "mobile section spacing should stay compact for comfortable scrolling");
 });
 
 test("mobile comparison overflow stays bounded inside the comparison wrapper", () => {

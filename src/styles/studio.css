@@ -1033,7 +1033,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -1043,8 +1043,8 @@ h3 {
   justify-content: center;
   gap: 5px;
   min-height: 38px;
-  padding: 6px 9px;
-  border: 1px solid var(--line-strong);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   background: var(--white);
   color: var(--ink);
@@ -1913,6 +1913,24 @@ h3 {
 
 .comparison-scroll {
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 59, 34, 0.35) transparent;
+}
+
+.comparison-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.comparison-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comparison-scroll::-webkit-scrollbar-thumb {
+  background: rgba(138, 59, 34, 0.32);
+}
+
+.comparison-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
 .comparison-scroll:focus-visible {
@@ -3799,13 +3817,17 @@ h3 {
     text-align: center;
   }
 
+  .section {
+    padding: 52px 0;
+  }
+
   .theater-rail-actions {
-    gap: 6px;
+    gap: 10px;
   }
 
   .theater-play-toggle {
     min-height: 40px;
-    padding-inline: 7px;
+    padding-inline: 9px;
   }
 
   .container {
