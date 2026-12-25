@@ -2084,18 +2084,24 @@ h3 {
 
 .cmp-guarantee svg {
   color: var(--emerald);
+  flex-shrink: 0;
 }
 
 .cmp-pick-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--line-strong);
   background: var(--white);
   font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.cmp-pick-link svg {
+  flex-shrink: 0;
 }
 
 .cmp-pick-link:hover {

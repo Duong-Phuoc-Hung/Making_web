@@ -770,6 +770,9 @@ test("comparison scroller focusability follows measured horizontal overflow", ()
   assert.match(matrix, /aria-label=\{comparisonOverflows \? "Bảng so sánh các hạng mục giữa ba gói; có thể cuộn ngang" : undefined\}/, "the scroll region must have a meaningful name only when it overflows");
   assert.match(matrix, /tabIndex=\{comparisonOverflows \? 0 : undefined\}/, "a fitting table must not add a redundant tab stop");
   assert.match(studioCss, /\.comparison-scroll:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent\)/s, "keyboard focus on the scroller must be visibly indicated");
+  assert.match(studioCss, /\.cmp-guarantee svg\s*\{[^}]*flex-shrink:\s*0;/s, "guarantee shield icon must not squish in narrow table cells");
+  assert.match(studioCss, /\.cmp-pick-link\s*\{[^}]*white-space:\s*nowrap;/s, "comparison pick links must stay on one line on tablet widths");
+  assert.match(studioCss, /\.cmp-pick-link svg\s*\{[^}]*flex-shrink:\s*0;/s, "comparison pick link arrow icon must keep its size");
 });
 
 test("mobile comparison overflow stays bounded inside the comparison wrapper", () => {
