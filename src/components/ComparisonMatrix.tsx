@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
 import { PRICING_TIERS } from "../data/studioData";
 
@@ -145,7 +145,7 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
   const [comparisonOverflows, setComparisonOverflows] = useState(false);
   const comparisonScrollRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const scrollRegion = comparisonScrollRef.current;
     if (!scrollRegion) return;
 
@@ -153,9 +153,8 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
       setComparisonOverflows(scrollRegion.scrollWidth > scrollRegion.clientWidth);
     };
 
-    updateOverflowState();
-
     if (typeof ResizeObserver !== "undefined") {
+      // Rely on ResizeObserver's async callback to avoid a synchronous forced reflow on mount.
       const observer = new ResizeObserver(updateOverflowState);
       observer.observe(scrollRegion);
       const table = scrollRegion.querySelector(".comparison-table");
@@ -163,8 +162,12 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
       return () => observer.disconnect();
     }
 
+    const frame = window.requestAnimationFrame(updateOverflowState);
     window.addEventListener("resize", updateOverflowState);
-    return () => window.removeEventListener("resize", updateOverflowState);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updateOverflowState);
+    };
   }, [group, selectedPlanId]);
   const rows = group === "all" ? MATRIX_ROWS : MATRIX_ROWS.filter((r) => r.group === group);
 

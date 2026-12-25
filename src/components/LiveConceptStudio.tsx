@@ -382,6 +382,8 @@ export function LiveConceptStudio({ onApplyConcept }: LiveConceptStudioProps) {
                       <img
                         src={item.image}
                         alt={item.alt}
+                        width={1200}
+                        height={750}
                         className={item.imageTop ? "img-top" : undefined}
                         loading="lazy"
                         decoding="async"

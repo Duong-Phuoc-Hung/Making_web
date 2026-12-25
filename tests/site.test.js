@@ -768,7 +768,8 @@ test("comparison scroller focusability follows measured horizontal overflow", ()
   const matrix = readFile(srcRoot, "components/ComparisonMatrix.tsx");
   const studioCss = readFile(srcRoot, "styles/studio.css");
 
-  assert.match(matrix, /useLayoutEffect\(/, "overflow must be measured before paint");
+  assert.match(matrix, /useEffect\(/, "overflow measurement must run asynchronously after layout to avoid forced synchronous reflow on mount");
+  assert.doesNotMatch(matrix, /useLayoutEffect\(/, "ComparisonMatrix must not trigger synchronous layout reads during hydration");
   assert.match(matrix, /scrollRegion\.scrollWidth > scrollRegion\.clientWidth/, "focusability must reflect actual horizontal overflow");
   assert.match(matrix, /new ResizeObserver\(updateOverflowState\)[\s\S]*?observer\.observe\(scrollRegion\)[\s\S]*?observer\.observe\(table\)/, "observe both the viewport and table so size changes are detected");
   assert.match(matrix, /observer\.disconnect\(\)/, "the ResizeObserver must be disconnected on cleanup");
