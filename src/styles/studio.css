@@ -452,6 +452,8 @@ h3 {
    ========================================================================== */
 .section {
   padding: clamp(72px, 8vw, 118px) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 .band-alabaster {
@@ -3480,6 +3482,8 @@ h3 {
   color: var(--dark-muted);
   border-top: 1px solid var(--obsidian-line);
   padding: 42px 0 32px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 .footer-inner {
