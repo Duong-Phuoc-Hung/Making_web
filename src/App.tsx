@@ -377,10 +377,10 @@ export function App() {
                             id={panelId}
                             role="region"
                             aria-labelledby={triggerId}
-                            initial={{ height: 0, opacity: 0 }}
+                            initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.22, ease: EASE }}
+                            transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EASE }}
                             className="faq-body-wrap"
                           >
                             <p className="faq-answer">{item.answer}</p>

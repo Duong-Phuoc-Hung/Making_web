@@ -144,6 +144,7 @@ test("hero cycles all nine concepts with accessible playback controls", () => {
   assert.match(heroTsx, /const SHOWCASE_SLIDES\s*=\s*\[\.\.\.CONCEPTS\][\s\S]*?\.map\(/, "showcase slides must derive from the complete concept catalog");
   assert.match(heroTsx, /window\.setTimeout\(/, "showcase should advance automatically when playback is enabled");
   assert.match(heroTsx, /className="theater-play-toggle"/, "carousel playback must have a visible pause/resume control");
+  assert.match(heroTsx, /aria-label="Tạm dừng tự động chuyển mẫu"/, "toggle button with aria-pressed must keep a stable accessible name");
   assert.match(heroTsx, /aria-pressed=\{isPaused\}/, "playback state must be announced to assistive technology");
   assert.match(heroTsx, /if \(isPaused \|\| !isPageVisible/, "paused carousel must not schedule another automatic slide");
   assert.match(heroTsx, /if \(prefersReducedMotion\) setIsPaused\(true\)/, "reduced-motion preference must pause automatic rotation");
@@ -185,6 +186,21 @@ test("hero cycles all nine concepts with accessible playback controls", () => {
   const galleryTsx = readFile(srcRoot, "components/LiveConceptStudio.tsx");
   assert.match(galleryTsx, /useReducedMotion/, "gallery animations should honor the system reduced-motion preference");
   assert.match(galleryTsx, /initial=\{prefersReducedMotion \? false : \{ opacity: 1, y: 18 \}\}/, "scroll-reveal cards must stay visible and honor reduced motion if the observer is skipped");
+});
+
+test("FAQ and live estimate transitions disable motion when reduced motion is preferred", () => {
+  const app = readFile(srcRoot, "App.tsx");
+  const wizard = readFile(srcRoot, "components/ProjectBriefWizard.tsx");
+  const faqMotion = app.slice(app.indexOf("<AnimatePresence initial={false}>", app.indexOf('id="cau-hoi"')), app.indexOf("className=\"faq-body-wrap\""));
+  const estimateMotion = wizard.slice(wizard.indexOf("<m.strong"), wizard.indexOf("</m.strong>"));
+
+  assert.match(app, /const prefersReducedMotion = useReducedMotion\(\)/, "FAQ motion must use the system preference");
+  assert.match(faqMotion, /initial=\{prefersReducedMotion \? false : \{ height: 0, opacity: 0 \}\}/, "reduced-motion FAQ panels must not start hidden");
+  assert.match(faqMotion, /exit=\{\{ height: 0, opacity: 0 \}\}/, "FAQ exit must still remove collapsed content");
+  assert.match(faqMotion, /duration: prefersReducedMotion \? 0 : 0\.22/, "FAQ transitions should be immediate only under reduced motion");
+  assert.match(wizard, /const prefersReducedMotion = useReducedMotion\(\)/, "estimate motion must use the system preference");
+  assert.match(estimateMotion, /initial=\{prefersReducedMotion \? false : \{ opacity: 0\.4, y: 4 \}\}/, "reduced-motion estimate changes must not flash at an intermediate state");
+  assert.match(estimateMotion, /duration: prefersReducedMotion \? 0 : 0\.2/, "estimate transitions should be immediate only under reduced motion");
 });
 
 test("contact uses one work email link instead of a duplicate Zalo address", () => {
@@ -740,6 +756,22 @@ test("mobile comparison keeps one selected tier visible without horizontal scrol
   assert.match(studioCss, /\.comparison-table thead th\s*\{\s*position:\s*sticky;\s*top:\s*70px;/, "the selected tier context should remain visible while reading comparison rows");
 });
 
+test("comparison scroller focusability follows measured horizontal overflow", () => {
+  const matrix = readFile(srcRoot, "components/ComparisonMatrix.tsx");
+  const studioCss = readFile(srcRoot, "styles/studio.css");
+
+  assert.match(matrix, /useLayoutEffect\(/, "overflow must be measured before paint");
+  assert.match(matrix, /scrollRegion\.scrollWidth > scrollRegion\.clientWidth/, "focusability must reflect actual horizontal overflow");
+  assert.match(matrix, /new ResizeObserver\(updateOverflowState\)[\s\S]*?observer\.observe\(scrollRegion\)[\s\S]*?observer\.observe\(table\)/, "observe both the viewport and table so size changes are detected");
+  assert.match(matrix, /observer\.disconnect\(\)/, "the ResizeObserver must be disconnected on cleanup");
+  assert.match(matrix, /window\.addEventListener\("resize", updateOverflowState\)[\s\S]*?window\.removeEventListener\("resize", updateOverflowState\)/, "resize fallback must also clean up when ResizeObserver is unavailable");
+  assert.match(matrix, /\}, \[group, selectedPlanId\]\)/, "filter and selected-plan changes must trigger a fresh measurement");
+  assert.match(matrix, /role=\{comparisonOverflows \? "region" : undefined\}/);
+  assert.match(matrix, /aria-label=\{comparisonOverflows \? "Bảng so sánh các hạng mục giữa ba gói; có thể cuộn ngang" : undefined\}/, "the scroll region must have a meaningful name only when it overflows");
+  assert.match(matrix, /tabIndex=\{comparisonOverflows \? 0 : undefined\}/, "a fitting table must not add a redundant tab stop");
+  assert.match(studioCss, /\.comparison-scroll:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent\)/s, "keyboard focus on the scroller must be visibly indicated");
+});
+
 test("mobile comparison overflow stays bounded inside the comparison wrapper", () => {
   const studioCss = readFile(srcRoot, "styles/studio.css");
   const mobileRuleStart = studioCss.indexOf("@media (max-width: 640px)");
@@ -899,7 +931,7 @@ test("named generic divs use ARIA roles that permit accessible names", () => {
     "components/Navbar.tsx",
     "components/ProjectBriefWizard.tsx"
   ];
-  const roleWithName = /\brole\s*=\s*"(?:dialog|group|region|tablist|radiogroup)"/;
+  const roleWithName = /\brole\s*=\s*(?:"(?:dialog|group|region|tablist|radiogroup)"|\{comparisonOverflows\s*\?\s*"region"\s*:\s*undefined\})/;
 
   for (const fileName of componentFiles) {
     const source = readFile(srcRoot, fileName);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
 import { PRICING_TIERS } from "../data/studioData";
 
@@ -142,6 +142,30 @@ interface ComparisonMatrixProps {
 export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonMatrixProps) {
   const [group, setGroup] = useState<MatrixGroup>("all");
   const [hoveredCol, setHoveredCol] = useState<PlanCol | null>(null);
+  const [comparisonOverflows, setComparisonOverflows] = useState(false);
+  const comparisonScrollRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const scrollRegion = comparisonScrollRef.current;
+    if (!scrollRegion) return;
+
+    const updateOverflowState = (): void => {
+      setComparisonOverflows(scrollRegion.scrollWidth > scrollRegion.clientWidth);
+    };
+
+    updateOverflowState();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateOverflowState);
+      observer.observe(scrollRegion);
+      const table = scrollRegion.querySelector(".comparison-table");
+      if (table) observer.observe(table);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener("resize", updateOverflowState);
+    return () => window.removeEventListener("resize", updateOverflowState);
+  }, [group, selectedPlanId]);
   const rows = group === "all" ? MATRIX_ROWS : MATRIX_ROWS.filter((r) => r.group === group);
 
   const activeCol: PlanCol =
@@ -204,7 +228,11 @@ export function ComparisonMatrix({ selectedPlanId, onSelectPlanId }: ComparisonM
       <p className="comparison-scroll-hint">Vuốt ngang bảng trên màn hình nhỏ để xem đủ 3 gói.</p>
 
       <div
+        ref={comparisonScrollRef}
         className="comparison-scroll"
+        role={comparisonOverflows ? "region" : undefined}
+        aria-label={comparisonOverflows ? "Bảng so sánh các hạng mục giữa ba gói; có thể cuộn ngang" : undefined}
+        tabIndex={comparisonOverflows ? 0 : undefined}
         onMouseLeave={() => setHoveredCol(null)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {

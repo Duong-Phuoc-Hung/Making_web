@@ -512,7 +512,7 @@ export function Hero() {
                 <button
                   type="button"
                   className="theater-play-toggle"
-                  aria-label={isPaused ? "Bật tự động chuyển mẫu" : "Tạm dừng tự động chuyển mẫu"}
+                  aria-label="Tạm dừng tự động chuyển mẫu"
                   aria-pressed={isPaused}
                   onClick={togglePlayback}
                 >

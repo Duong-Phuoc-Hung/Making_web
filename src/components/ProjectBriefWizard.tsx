@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { m } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -89,6 +89,7 @@ export function ProjectBriefWizard({
   onApplyBrief,
   appliedConceptPreset
 }: ProjectBriefWizardProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [industry, setIndustry] = useState<string>(WIZARD_INDUSTRIES[0]);
   const [customIndustry, setCustomIndustry] = useState<string>("");
   const [styleId, setStyleId] = useState<string>(WIZARD_STYLES[0].id);
@@ -514,9 +515,9 @@ export function ProjectBriefWizard({
               <div className="est-price-display" aria-live="polite" aria-atomic="true">
                 <m.strong
                   key={totalMillions}
-                  initial={{ opacity: 0.4, y: 4 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0.4, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                 >
                   {formatMillions(totalMillions)}
                 </m.strong>
