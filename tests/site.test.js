@@ -847,6 +847,13 @@ test("Vercel and Netlify publish dist/, retain security headers, and allow same-
     assert.doesNotMatch(config, /frame-ancestors 'none'/, `${name} must allow same-origin iframe previews`);
     assert.doesNotMatch(config, /frame-ancestors[^;]*https?:\/\//, `${name} must not allow third-party embedding origins`);
   }
+
+  const ciWorkflow = readFile(projectRoot, ".github/workflows/deploy-pages.yml");
+  assert.doesNotMatch(ciWorkflow, /upload-pages-artifact|deploy-pages|path:\s*public\b/, "workflow must not deploy bare public/ without root index.html or CSP headers");
+  assert.match(ciWorkflow, /permissions:\s*\n\s*contents:\s*read/, "CI workflow should use least-privilege read-only permissions");
+  assert.match(ciWorkflow, /npm run typecheck/);
+  assert.match(ciWorkflow, /npm run build/);
+  assert.match(ciWorkflow, /npm test/);
 });
 
 test("Vite production build output exists in dist/ when built", () => {
